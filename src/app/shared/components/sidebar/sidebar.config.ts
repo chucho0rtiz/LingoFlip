@@ -19,43 +19,94 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
   { view: 'practice-all', label: 'Practica General', icon: 'Languages' },
   { view: 'grammar-rules', label: 'Reglas Gramaticales', icon: 'BookOpen' },
   {
-    label: 'Verbos Regulares',
+    label: 'Verbos',
     icon: 'BookText',
     items: [
-      { view: 'verbs-regular-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
-      { view: 'verbs-regular-rules', label: 'Reglas', icon: 'BookText', indent: 1 },
-      { view: 'verbs-regular-practice', label: 'Practicar', icon: 'Dumbbell', indent: 1 },
-    ]
-  },
-  {
-    label: 'Verbos Irregulares',
-    icon: 'BookText',
-    items: [
-      { view: 'verbs-irregular-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
-      { view: 'verbs-irregular-rules', label: 'Reglas', icon: 'BookText', indent: 1 },
-      { view: 'verbs-irregular-practice', label: 'Practicar', icon: 'Dumbbell', indent: 1 },
+      { view: 'verbs-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'verbs-regular-practice', label: 'Verbos Regulares', icon: 'Dumbbell', indent: 1 },
+      { view: 'verbs-irregular-practice', label: 'Verbos Irregulares', icon: 'Dumbbell', indent: 1 },
       { view: 'verbs-irregular-practice-past', label: 'Pasado', icon: 'RotateCcw', indent: 2 },
       { view: 'verbs-irregular-practice-participle', label: 'Participio', icon: 'RotateCcw', indent: 2 },
+      { view: 'phrasal-verbs-practice', label: 'Phrasal Verbs', icon: 'Dumbbell', indent: 1 },
+      { view: 'modal-verbs-practice', label: 'Verbos Modales', icon: 'Dumbbell', indent: 1 },
     ]
   },
   {
-    label: 'Animales',
-    icon: 'Dog',
+    label: 'Gramática',
+    icon: 'BookOpen',
     items: [
-      { view: 'animals-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
-      { view: 'animals-practice', label: 'Practicar', icon: 'PawPrint', indent: 1 },
+      { view: 'grammar-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'adjectives-practice', label: 'Adjetivos', icon: 'Dumbbell', indent: 1 },
+      { view: 'adverbs-practice', label: 'Adverbios', icon: 'Dumbbell', indent: 1 },
+      { view: 'prepositions-practice', label: 'Preposiciones', icon: 'Dumbbell', indent: 1 },
+      { view: 'conjunctions-practice', label: 'Conectores', icon: 'Dumbbell', indent: 1 },
+      { view: 'conditionals-practice', label: 'Condicionales', icon: 'Dumbbell', indent: 1 },
     ]
   },
   {
-    label: 'Cocina',
+    label: 'Números y Colores',
+    icon: 'Palette',
+    items: [
+      { view: 'numbers-colors-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'numbers-practice', label: 'Números', icon: 'Dumbbell', indent: 1 },
+      { view: 'colors-practice', label: 'Colores', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
+    label: 'Alimentación y Cocina',
     icon: 'Utensils',
     items: [
-      { view: 'kitchen-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
-      { view: 'kitchen-practice-utensils', label: 'Utensilios', icon: 'Utensils', indent: 1 },
+      { view: 'food-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'kitchen-practice-utensils', label: 'Utensilios', icon: 'ChefHat', indent: 1 },
       { view: 'kitchen-practice-vegetables', label: 'Verduras', icon: 'Carrot', indent: 1 },
       { view: 'kitchen-practice-fruits', label: 'Frutas', icon: 'Grape', indent: 1 },
       { view: 'kitchen-practice-meats', label: 'Carnes', icon: 'Beef', indent: 1 },
       { view: 'kitchen-practice-grains', label: 'Granos', icon: 'Wheat', indent: 1 },
+      { view: 'food-drinks-practice', label: 'Comidas y Bebidas', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
+    label: 'Naturaleza y Geografía',
+    icon: 'Mountain',
+    items: [
+      { view: 'nature-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'animals-practice', label: 'Animales', icon: 'PawPrint', indent: 1 },
+      { view: 'geography-nature-practice', label: 'Geografía y Naturaleza', icon: 'Dumbbell', indent: 1 },
+      { view: 'time-weather-practice', label: 'Tiempo y Clima', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
+    label: 'Vida Diaria',
+    icon: 'Sun',
+    items: [
+      { view: 'daily-life-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'daily-routine-practice', label: 'Rutina Diaria', icon: 'Dumbbell', indent: 1 },
+      { view: 'clothing-practice', label: 'Ropa', icon: 'Dumbbell', indent: 1 },
+      { view: 'house-furniture-practice', label: 'Casa y Muebles', icon: 'Dumbbell', indent: 1 },
+      { view: 'family-practice', label: 'Familia', icon: 'Dumbbell', indent: 1 },
+      { view: 'body-parts-practice', label: 'Partes del Cuerpo', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
+    label: 'Profesiones y Educación',
+    icon: 'Briefcase',
+    items: [
+      { view: 'professional-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'business-practice', label: 'Negocios', icon: 'Dumbbell', indent: 1 },
+      { view: 'professions-practice', label: 'Profesiones', icon: 'Dumbbell', indent: 1 },
+      { view: 'technology-practice', label: 'Tecnología', icon: 'Dumbbell', indent: 1 },
+      { view: 'school-education-practice', label: 'Escuela y Educación', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
+    label: 'Viajes y Salud',
+    icon: 'Plane',
+    items: [
+      { view: 'travel-health-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'travel-practice', label: 'Viajes', icon: 'Dumbbell', indent: 1 },
+      { view: 'health-practice', label: 'Salud', icon: 'Dumbbell', indent: 1 },
+      { view: 'sports-hobbies-practice', label: 'Deportes y Hobbies', icon: 'Dumbbell', indent: 1 },
+      { view: 'transportation-practice', label: 'Transporte', icon: 'Dumbbell', indent: 1 },
     ]
   },
   {

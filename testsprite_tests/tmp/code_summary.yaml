@@ -1,0 +1,308 @@
+version: "2"
+type: frontend
+tech_stack:
+  - Angular 21
+  - TypeScript
+  - Tailwind CSS
+  - Lucide Angular
+routes:
+  - path: /
+    file: src/app/features/dashboard/dashboard.component.ts
+    auth_required: false
+    description: Dashboard with learning stats and quick actions
+  - path: /practice/all
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Full vocabulary practice with flashcards
+  - path: /practice/verbs/regular
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Regular verbs practice
+  - path: /practice/verbs/irregular
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Irregular verbs practice
+  - path: /practice/verbs/irregular/past
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Irregular verbs past tense practice
+  - path: /practice/verbs/irregular/participle
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Irregular verbs participle practice
+  - path: /practice/animals
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Animals vocabulary practice
+  - path: /practice/kitchen/utensils
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Kitchen utensils practice
+  - path: /practice/kitchen/vegetables
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Vegetables practice
+  - path: /practice/kitchen/fruits
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Fruits practice
+  - path: /practice/kitchen/meats
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Meats practice
+  - path: /practice/kitchen/grains
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Grains practice
+  - path: /practice/phrasal-verbs
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Phrasal verbs practice
+  - path: /practice/modal-verbs
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Modal verbs practice
+  - path: /practice/adjectives
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Adjectives practice
+  - path: /practice/adverbs
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Adverbs practice
+  - path: /practice/prepositions
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Prepositions practice
+  - path: /practice/conjunctions
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Conjunctions practice
+  - path: /practice/conditionals
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Conditionals practice
+  - path: /practice/numbers
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Numbers practice
+  - path: /practice/colors
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Colors practice
+  - path: /practice/food-drinks
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Food and drinks practice
+  - path: /practice/geography-nature
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Geography and nature practice
+  - path: /practice/time-weather
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Time and weather practice
+  - path: /practice/daily-routine
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Daily routine practice
+  - path: /practice/clothing
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Clothing practice
+  - path: /practice/house-furniture
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: House and furniture practice
+  - path: /practice/family
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Family vocabulary practice
+  - path: /practice/body-parts
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Body parts practice
+  - path: /practice/business
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Business vocabulary practice
+  - path: /practice/professions
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Professions practice
+  - path: /practice/technology
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Technology vocabulary practice
+  - path: /practice/school-education
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: School and education practice
+  - path: /practice/travel
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Travel vocabulary practice
+  - path: /practice/health
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Health vocabulary practice
+  - path: /practice/sports-hobbies
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Sports and hobbies practice
+  - path: /practice/transportation
+    file: src/app/features/practice/practice.component.ts
+    auth_required: false
+    description: Transportation vocabulary practice
+  - path: /mistakes
+    file: src/app/features/mistakes/mistakes.component.ts
+    auth_required: false
+    description: Mistakes summary view
+  - path: /mistakes/practice
+    file: src/app/features/mistakes/mistakes-practice.component.ts
+    auth_required: false
+    description: Mistakes correction practice
+  - path: /grammar
+    file: src/app/features/grammar/grammar.component.ts
+    auth_required: false
+    description: Grammar rules overview
+  - path: /grammar/verbs/regular
+    file: src/app/features/grammar/grammar.component.ts
+    auth_required: false
+    description: Regular verbs grammar rules
+  - path: /grammar/verbs/irregular
+    file: src/app/features/grammar/grammar.component.ts
+    auth_required: false
+    description: Irregular verbs grammar rules
+  - path: /vocabulary/verbs
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Verb vocabulary list with filters
+  - path: /vocabulary/grammar
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Grammar vocabulary list
+  - path: /vocabulary/numbers-colors
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Numbers and colors vocabulary list
+  - path: /vocabulary/food
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Food and kitchen vocabulary list
+  - path: /vocabulary/nature
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Nature and geography vocabulary list
+  - path: /vocabulary/daily-life
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Daily life vocabulary list
+  - path: /vocabulary/professional
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Professional vocabulary list
+  - path: /vocabulary/travel-health
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Travel and health vocabulary list
+  - path: /vocabulary/verbs/regular
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Regular verbs vocabulary list
+  - path: /vocabulary/verbs/irregular
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Irregular verbs vocabulary list
+  - path: /vocabulary/animals
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Animals vocabulary list
+  - path: /vocabulary/kitchen
+    file: src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+    auth_required: false
+    description: Kitchen vocabulary list
+features:
+  - name: Flashcard Practice
+    description: Interactive flashcard system with typing-based answer verification
+    files:
+      - src/app/features/practice/practice.component.ts
+      - src/app/shared/components/flashcard/flashcard.component.ts
+      - src/app/shared/components/input-area/input-area.component.ts
+      - src/app/core/services/flashcards.service.ts
+    entry_route: /practice/all
+    user_interactions:
+      - Click a vocabulary category in sidebar
+      - Type answer in text input
+      - Press Enter to submit
+      - See result (correct/incorrect)
+      - Click Siguiente for next word
+    api_calls: []
+    auth_required: false
+  - name: Vocabulary List Browser
+    description: Browse and filter vocabulary words with search and category filters
+    files:
+      - src/app/features/vocabulary/vocabulary-list-wrapper.component.ts
+      - src/app/shared/components/vocabulary-list/vocabulary-list.component.ts
+    entry_route: /vocabulary/verbs
+    user_interactions:
+      - Click a section in sidebar
+      - Filter by subcategory using buttons
+      - Search by typing in search box
+      - Scroll through word list
+    api_calls: []
+    auth_required: false
+  - name: Sidebar Navigation
+    description: Collapsible sidebar with accordion groups and practice mode selector
+    files:
+      - src/app/shared/components/sidebar/sidebar.component.ts
+      - src/app/shared/components/sidebar/sidebar.config.ts
+      - src/app/shared/components/sidebar/nav-item.component.ts
+    entry_route: /
+    user_interactions:
+      - Click hamburger icon to toggle sidebar
+      - Click section group to expand/collapse
+      - Click practice mode buttons (EN→ES, ES→EN, Mixed)
+      - Click nav item to navigate
+    api_calls: []
+    auth_required: false
+  - name: Mistakes Tracking
+    description: Track incorrect answers and allow focused practice on mistakes
+    files:
+      - src/app/features/mistakes/mistakes.component.ts
+      - src/app/features/mistakes/mistakes-practice.component.ts
+      - src/app/core/services/storage.service.ts
+    entry_route: /mistakes
+    user_interactions:
+      - See list of incorrect answers
+      - Click Practicar to review mistakes
+    api_calls: []
+    auth_required: false
+  - name: Grammar Rules Viewer
+    description: View grammar rules for regular and irregular verbs
+    files:
+      - src/app/features/grammar/grammar.component.ts
+      - src/app/shared/components/grammar-rules/grammar-rules.component.ts
+    entry_route: /grammar
+    user_interactions:
+      - Click grammar nav item
+      - Select verb type tab
+      - Scroll through grammar rules
+    api_calls: []
+    auth_required: false
+  - name: Dashboard
+    description: Main dashboard with learning statistics
+    files:
+      - src/app/features/dashboard/dashboard.component.ts
+    entry_route: /
+    user_interactions:
+      - View stats summary
+    api_calls: []
+    auth_required: false
+known_limitations:
+  - issue: No backend API - all data is client-side from static JSON
+    location: src/app/core/services/vocabulary.service.ts
+    impact: Vocabulary cannot be updated without rebuilding the app
+  - issue: Mistakes are stored in localStorage only
+    location: src/app/core/services/storage.service.ts
+    impact: Mistakes are lost if user clears browser data

@@ -10,14 +10,14 @@ import { Word } from '@app/core/models';
            [style.transform]="isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)'"
            [style.transition]="'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)'">
         
-        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center"
+        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center dark:bg-slate-800 dark:border-slate-600 dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
              style="backface-visibility: hidden; z-index: {{ isFlipped() ? 0 : 1 }}">
           <div class="absolute top-6 left-8">
-            <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-blue-50 text-[8px] md:text-[10px] font-bold text-blue-600 rounded-lg uppercase tracking-wider border border-blue-100">
+            <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-blue-50 text-[8px] md:text-[10px] font-bold text-blue-600 rounded-lg uppercase tracking-wider border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
               {{ getTypeLabel(currentWord()) }}
             </span>
           </div>
-          <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight">{{ getFrontText() }}</h2>
+          <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight dark:text-blue-200">{{ getFrontText() }}</h2>
         </div>
 
         <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white

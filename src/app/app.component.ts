@@ -17,12 +17,14 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
   standalone: true,
   imports: [CommonModule, RouterOutlet, NavbarComponent, SidebarComponent, MistakesColumnComponent, FooterComponent,],
   template: `
-    <div class="h-[100dvh] bg-[#F0F9FF] text-slate-800 flex flex-col overflow-hidden select-none">
+    <div class="h-[100dvh] bg-[#F0F9FF] text-slate-800 flex flex-col overflow-hidden select-none dark:bg-slate-950 dark:text-slate-200">
       <app-navbar 
         [stats]="flashcardsService.stats()" 
         [isSidebarOpen]="isSidebarOpen()" 
         (toggleSidebar)="toggleSidebar()" 
-        [currentView]="currentView()" />
+        [currentView]="currentView()"
+        [isDarkMode]="storageService.isDarkMode()"
+        (toggleTheme)="storageService.toggleTheme()" />
       
       <div class="flex-1 flex overflow-hidden relative">
         <app-sidebar 
@@ -41,19 +43,19 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
         
         @if (isSidebarOpen()) {
           <div 
-            class="fixed inset-0 bg-blue-900/10 backdrop-blur-[2px] z-30" 
+            class="fixed inset-0 bg-blue-900/10 backdrop-blur-[2px] z-30 dark:bg-black/40" 
             (click)="closeSidebar()">
           </div>
         }
         
-        <main class="flex-1 relative overflow-y-auto select-text custom-scrollbar">
-          <div class="w-full max-w-4xl mx-auto px-5 pt-3">
+        <main class="flex-1 relative flex flex-col overflow-y-auto select-text custom-scrollbar">
+          <div class="w-full max-w-4xl mx-auto px-5 pt-3 shrink-0">
             <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em]">
               {{ getViewPath() }}
             </span>
           </div>
           
-          <div class="w-full h-full flex flex-col">
+          <div class="w-full flex-1 flex flex-col">
             <div class="w-full max-w-4xl mx-auto p-5 pt-1 pb-24">
               <router-outlet />
             </div>
@@ -98,6 +100,64 @@ export class AppComponent {
     'verbs-irregular-list': { path: 'vocabulary/verbs/irregular', label: 'VERBOS IRREGULARES / LISTA' },
     'animals-list': { path: 'vocabulary/animals', label: 'ANIMALES / LISTA' },
     'kitchen-list': { path: 'vocabulary/kitchen', label: 'COCINA / LISTA' },
+    'phrasal-verbs-practice': { path: 'practice/phrasal-verbs', label: 'PHRASAL VERBS / PRACTICA' },
+    'phrasal-verbs-list': { path: 'vocabulary/phrasal-verbs', label: 'PHRASAL VERBS / LISTA' },
+    'modal-verbs-practice': { path: 'practice/modal-verbs', label: 'VERBOS MODALES / PRACTICA' },
+    'modal-verbs-list': { path: 'vocabulary/modal-verbs', label: 'VERBOS MODALES / LISTA' },
+    'adjectives-practice': { path: 'practice/adjectives', label: 'ADJETIVOS / PRACTICA' },
+    'adjectives-list': { path: 'vocabulary/adjectives', label: 'ADJETIVOS / LISTA' },
+    'adverbs-practice': { path: 'practice/adverbs', label: 'ADVERBIOS / PRACTICA' },
+    'adverbs-list': { path: 'vocabulary/adverbs', label: 'ADVERBIOS / LISTA' },
+    'prepositions-practice': { path: 'practice/prepositions', label: 'PREPOSICIONES / PRACTICA' },
+    'prepositions-list': { path: 'vocabulary/prepositions', label: 'PREPOSICIONES / LISTA' },
+    'conjunctions-practice': { path: 'practice/conjunctions', label: 'CONECTORES / PRACTICA' },
+    'conjunctions-list': { path: 'vocabulary/conjunctions', label: 'CONECTORES / LISTA' },
+    'conditionals-practice': { path: 'practice/conditionals', label: 'CONDICIONALES / PRACTICA' },
+    'conditionals-list': { path: 'vocabulary/conditionals', label: 'CONDICIONALES / LISTA' },
+    'numbers-practice': { path: 'practice/numbers', label: 'NUMEROS / PRACTICA' },
+    'numbers-list': { path: 'vocabulary/numbers', label: 'NUMEROS / LISTA' },
+    'colors-practice': { path: 'practice/colors', label: 'COLORES / PRACTICA' },
+    'colors-list': { path: 'vocabulary/colors', label: 'COLORES / LISTA' },
+    'food-drinks-practice': { path: 'practice/food-drinks', label: 'COMIDAS Y BEBIDAS / PRACTICA' },
+    'food-drinks-list': { path: 'vocabulary/food-drinks', label: 'COMIDAS Y BEBIDAS / LISTA' },
+    'geography-nature-practice': { path: 'practice/geography-nature', label: 'GEOGRAFIA Y NATURALEZA / PRACTICA' },
+    'geography-nature-list': { path: 'vocabulary/geography-nature', label: 'GEOGRAFIA Y NATURALEZA / LISTA' },
+    'time-weather-practice': { path: 'practice/time-weather', label: 'TIEMPO Y CLIMA / PRACTICA' },
+    'time-weather-list': { path: 'vocabulary/time-weather', label: 'TIEMPO Y CLIMA / LISTA' },
+    'daily-routine-practice': { path: 'practice/daily-routine', label: 'RUTINA DIARIA / PRACTICA' },
+    'daily-routine-list': { path: 'vocabulary/daily-routine', label: 'RUTINA DIARIA / LISTA' },
+    'clothing-practice': { path: 'practice/clothing', label: 'ROPA / PRACTICA' },
+    'clothing-list': { path: 'vocabulary/clothing', label: 'ROPA / LISTA' },
+    'house-furniture-practice': { path: 'practice/house-furniture', label: 'CASA Y MUEBLES / PRACTICA' },
+    'house-furniture-list': { path: 'vocabulary/house-furniture', label: 'CASA Y MUEBLES / LISTA' },
+    'family-practice': { path: 'practice/family', label: 'FAMILIA / PRACTICA' },
+    'family-list': { path: 'vocabulary/family', label: 'FAMILIA / LISTA' },
+    'body-parts-practice': { path: 'practice/body-parts', label: 'PARTES DEL CUERPO / PRACTICA' },
+    'body-parts-list': { path: 'vocabulary/body-parts', label: 'PARTES DEL CUERPO / LISTA' },
+    'business-practice': { path: 'practice/business', label: 'NEGOCIOS / PRACTICA' },
+    'business-list': { path: 'vocabulary/business', label: 'NEGOCIOS / LISTA' },
+    'professions-practice': { path: 'practice/professions', label: 'PROFESIONES / PRACTICA' },
+    'professions-list': { path: 'vocabulary/professions', label: 'PROFESIONES / LISTA' },
+    'technology-practice': { path: 'practice/technology', label: 'TECNOLOGIA / PRACTICA' },
+    'technology-list': { path: 'vocabulary/technology', label: 'TECNOLOGIA / LISTA' },
+    'school-education-practice': { path: 'practice/school-education', label: 'ESCUELA Y EDUCACION / PRACTICA' },
+    'school-education-list': { path: 'vocabulary/school-education', label: 'ESCUELA Y EDUCACION / LISTA' },
+    'travel-practice': { path: 'practice/travel', label: 'VIAJES / PRACTICA' },
+    'travel-list': { path: 'vocabulary/travel', label: 'VIAJES / LISTA' },
+    'health-practice': { path: 'practice/health', label: 'SALUD / PRACTICA' },
+    'health-list': { path: 'vocabulary/health', label: 'SALUD / LISTA' },
+    'sports-hobbies-practice': { path: 'practice/sports-hobbies', label: 'DEPORTES Y HOBBIES / PRACTICA' },
+    'sports-hobbies-list': { path: 'vocabulary/sports-hobbies', label: 'DEPORTES Y HOBBIES / LISTA' },
+    'transportation-practice': { path: 'practice/transportation', label: 'TRANSPORTE / PRACTICA' },
+    'transportation-list': { path: 'vocabulary/transportation', label: 'TRANSPORTE / LISTA' },
+    'verbs-list': { path: 'vocabulary/verbs', label: 'VERBOS / LISTA' },
+    'grammar-list': { path: 'vocabulary/grammar', label: 'GRAMÁTICA / LISTA' },
+    'numbers-colors-list': { path: 'vocabulary/numbers-colors', label: 'NÚMEROS Y COLORES / LISTA' },
+    'food-list': { path: 'vocabulary/food', label: 'ALIMENTACIÓN Y COCINA / LISTA' },
+    'nature-list': { path: 'vocabulary/nature', label: 'NATURALEZA Y GEOGRAFÍA / LISTA' },
+    'daily-life-list': { path: 'vocabulary/daily-life', label: 'VIDA DIARIA / LISTA' },
+    'professional-list': { path: 'vocabulary/professional', label: 'PROFESIONAL Y EDUCACIÓN / LISTA' },
+    'travel-health-list': { path: 'vocabulary/travel-health', label: 'VIAJES Y SALUD / LISTA' },
   };
 
   flashcardsService = inject(FlashcardsService);
@@ -129,15 +189,19 @@ export class AppComponent {
       const result = this.flashcardsService.result();
       const isFlipped = this.flashcardsService.isFlipped();
       const currentWord = this.flashcardsService.currentWord();
-      if (!currentWord) return;
+      if (!currentWord || result === 'idle') return;
 
-      if (result === 'incorrect' && isFlipped) {
-        const word: GeneralMistake = { ...currentWord, count: 1 };
-        this.storageService.addMistake(word);
-      }
+      if (isFlipped) {
+        this.storageService.recordResult(currentWord.en, result === 'correct');
 
-      if (result === 'correct' && isFlipped) {
-        this.storageService.removeMistake(currentWord.en);
+        if (result === 'incorrect') {
+          const word: GeneralMistake = { ...currentWord, count: 1 };
+          this.storageService.addMistake(word);
+        }
+
+        if (result === 'correct') {
+          this.storageService.removeMistake(currentWord.en);
+        }
       }
     });
   }

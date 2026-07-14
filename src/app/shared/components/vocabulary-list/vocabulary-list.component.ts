@@ -4,6 +4,12 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
 import { Search, AlertCircle } from 'lucide-angular';
 
+interface SubFilter {
+  id: string;
+  label: string;
+  category: Word['category'];
+}
+
 @Component({
   selector: 'app-vocabulary-list',
   standalone: true,
@@ -11,36 +17,39 @@ import { Search, AlertCircle } from 'lucide-angular';
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
       <div class="flex flex-col gap-4 mb-8">
-        <!-- Search Bar -->
         <div class="relative group">
           <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
             <lucide-icon [img]="Search" class="w-4 h-4 text-slate-300 group-focus-within:text-blue-500 transition-colors" />
           </div>
           <input
             type="text"
+            maxlength="120"
             placeholder="Buscar por palabra, traducción, pasado o participio..."
             [value]="searchTerm()"
             (input)="searchTerm.set($any($event.target).value)"
-            class="w-full bg-white border border-blue-50 rounded-[24px] py-4 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 shadow-sm focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all"
+            class="w-full bg-white border border-blue-50 rounded-[24px] py-4 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 shadow-sm focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:shadow-slate-900/50 dark:focus:border-blue-600"
           />
         </div>
 
-        <!-- Kitchen Filters -->
-        @if (showKitchenFilters()) {
+        @if (showSubFilters()) {
           <div class="flex flex-wrap gap-2 justify-center">
-            @for (filter of kitchenFilters; track filter.id) {
+            @for (filter of subFilters(); track filter.id) {
               <button
-                (click)="kitchenFilter.set(filter.id)"
+                (click)="activeFilter.set(filter.id)"
                 class="px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all"
-                [class.bg-blue-600]="kitchenFilter() === filter.id"
-                [class.text-white]="kitchenFilter() === filter.id"
-                [class.shadow-lg]="kitchenFilter() === filter.id"
-                [class.shadow-blue-200]="kitchenFilter() === filter.id"
-                [class.bg-white]="kitchenFilter() !== filter.id"
-                [class.text-slate-400]="kitchenFilter() !== filter.id"
-                [class.hover:bg-slate-50]="kitchenFilter() !== filter.id"
-                [class.border]="kitchenFilter() !== filter.id"
-                [class.border-slate-100]="kitchenFilter() !== filter.id"
+                [class.bg-blue-600]="activeFilter() === filter.id"
+                [class.text-white]="activeFilter() === filter.id"
+                [class.shadow-lg]="activeFilter() === filter.id"
+                [class.shadow-blue-200]="activeFilter() === filter.id"
+                [class.bg-white]="activeFilter() !== filter.id"
+                [class.dark:bg-slate-800]="activeFilter() !== filter.id"
+                [class.text-slate-400]="activeFilter() !== filter.id"
+                [class.dark:text-slate-400]="activeFilter() !== filter.id"
+                [class.hover:bg-slate-50]="activeFilter() !== filter.id"
+                [class.dark:hover:bg-slate-700]="activeFilter() !== filter.id"
+                [class.border]="activeFilter() !== filter.id"
+                [class.border-slate-100]="activeFilter() !== filter.id"
+                [class.dark:border-slate-600]="activeFilter() !== filter.id"
               >
                 {{ filter.label }}
               </button>
@@ -61,7 +70,7 @@ import { Search, AlertCircle } from 'lucide-angular';
               <div class="flex justify-between items-start mb-3">
                 <div>
                   <span class="text-xl font-black text-blue-900 block">{{ v.en }}</span>
-                  @if (v.category?.startsWith('kitchen-')) {
+                  @if (showSubFilters()) {
                     <span class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em]">
                       {{ getCategoryLabel(v.category) }}
                     </span>
@@ -96,25 +105,20 @@ import { Search, AlertCircle } from 'lucide-angular';
 export class VocabularyListComponent {
   baseItems = input.required<Word[]>();
   title = input.required<string>();
-  showKitchenFilters = input<boolean>(false);
+  showSubFilters = input<boolean>(false);
+  subFilters = input<SubFilter[]>([]);
 
   searchTerm = signal('');
-  kitchenFilter = signal<'all' | 'utensils' | 'vegetables' | 'fruits' | 'meats' | 'grains'>('all');
-
-  kitchenFilters = [
-    { id: 'all' as const, label: 'Todos' },
-    { id: 'utensils' as const, label: 'Utensilios' },
-    { id: 'vegetables' as const, label: 'Verduras' },
-    { id: 'fruits' as const, label: 'Frutas' },
-    { id: 'meats' as const, label: 'Carnes' },
-    { id: 'grains' as const, label: 'Granos' }
-  ];
+  activeFilter = signal<string>('all');
 
   filteredItems = computed(() => {
     let result = this.baseItems();
     
-    if (this.showKitchenFilters() && this.kitchenFilter() !== 'all') {
-      result = result.filter(w => w.category === `kitchen-${this.kitchenFilter()}`);
+    if (this.showSubFilters() && this.activeFilter() !== 'all') {
+      const filter = this.subFilters().find(f => f.id === this.activeFilter());
+      if (filter?.category) {
+        result = result.filter(w => w.category === filter.category);
+      }
     }
     
     if (this.searchTerm().trim()) {
@@ -134,6 +138,6 @@ export class VocabularyListComponent {
   AlertCircle = AlertCircle;
 
   getCategoryLabel(cat?: string): string {
-    return cat?.replace('kitchen-', '') || '';
+    return cat?.replace(/^(kitchen-|)/, '') || '';
   }
 }

@@ -1,0 +1,17 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:4200",
+  "executionArgs": {
+    "projectName": "Prueba",
+    "projectPath": "C:\\Proyectos\\Prueba",
+    "testIds": [],
+    "additionalInstruction": "",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-IU0JxYWhW6Cr0nAi3-dCIFn-lukCqcjlsTnygTwz0D_54nbETRBg-aFvpY1f2MtxAB8VyU3QLkqiEYQFwCex1HOyThFi47sCSREXe140MFAzcwGDRT_cXABER-hfq71mStU"
+    }
+  },
+  "serverPort": 55332
+}

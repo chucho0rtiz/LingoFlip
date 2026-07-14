@@ -1018,7 +1018,7 @@
             ]
         },
         {
-            "nombre": "Alimentación",
+            "nombre": "Alimentación y Cocina",
             "categorias": [
                 {
                     "nombre": "vegetables",
@@ -1851,7 +1851,7 @@
             ]
         },
         {
-            "nombre": "Profesional y Educación",
+            "nombre": "Profesiones y Educación",
             "categorias": [
                 {
                     "nombre": "business",

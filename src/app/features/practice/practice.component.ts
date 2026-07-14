@@ -25,17 +25,17 @@ import { Word, PracticeMode, View } from '../../core/models';
     } @else {
       <div class="flex flex-col items-center justify-center gap-5 w-full pt-0">
         <div aria-live="polite" class="flex flex-wrap justify-center gap-2 md:gap-4 shrink-0">
-          <div class="px-3 md:px-5 py-1 md:py-2 bg-emerald-50 border border-emerald-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-emerald-50 border border-emerald-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 dark:bg-emerald-900/20 dark:border-emerald-800/30">
             <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-emerald-500"></div>
-            <span class="text-[10px] md:text-sm font-bold text-emerald-700">{{ flashcardsService.stats().correct }} <span class="hidden md:inline">Correctas</span></span>
+            <span class="text-[10px] md:text-sm font-bold text-emerald-700 dark:text-emerald-300">{{ flashcardsService.stats().correct }} <span class="hidden md:inline">Correctas</span></span>
           </div>
-          <div class="px-3 md:px-5 py-1 md:py-2 bg-rose-50 border border-rose-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-rose-50 border border-rose-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 dark:bg-rose-900/20 dark:border-rose-800/30">
             <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-rose-500"></div>
-            <span class="text-[10px] md:text-sm font-bold text-rose-700">{{ flashcardsService.stats().mistakes }} <span class="hidden md:inline">Errores</span></span>
+            <span class="text-[10px] md:text-sm font-bold text-rose-700 dark:text-rose-300">{{ flashcardsService.stats().mistakes }} <span class="hidden md:inline">Errores</span></span>
           </div>
-          <div class="px-3 md:px-5 py-1 md:py-2 bg-amber-50 border border-amber-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-amber-50 border border-amber-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 dark:bg-amber-900/20 dark:border-amber-800/30">
             <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-amber-500"></div>
-            <span class="text-[10px] md:text-sm font-bold text-amber-700 italic">{{ flashcardsService.stats().streak }} <span class="hidden md:inline">Racha</span></span>
+            <span class="text-[10px] md:text-sm font-bold text-amber-700 italic dark:text-amber-300">{{ flashcardsService.stats().streak }} <span class="hidden md:inline">Racha</span></span>
           </div>
         </div>
         
@@ -149,6 +149,31 @@ export class PracticeComponent {
     if (path.includes('kitchen/fruits')) return allVocab.filter(w => w.category === 'kitchen-fruits');
     if (path.includes('kitchen/meats')) return allVocab.filter(w => w.category === 'kitchen-meats');
     if (path.includes('kitchen/grains')) return allVocab.filter(w => w.category === 'kitchen-grains');
+    if (path.includes('phrasal-verbs')) return allVocab.filter(w => w.category === 'phrasal-verbs');
+    if (path.includes('modal-verbs')) return allVocab.filter(w => w.category === 'modal-verbs');
+    if (path.includes('adjectives')) return allVocab.filter(w => w.category === 'adjectives');
+    if (path.includes('adverbs')) return allVocab.filter(w => w.category === 'adverbs');
+    if (path.includes('prepositions')) return allVocab.filter(w => w.category === 'prepositions');
+    if (path.includes('conjunctions')) return allVocab.filter(w => w.category === 'conjunctions');
+    if (path.includes('conditionals')) return allVocab.filter(w => w.category === 'conditionals');
+    if (path.includes('numbers')) return allVocab.filter(w => w.category === 'numbers');
+    if (path.includes('colors')) return allVocab.filter(w => w.category === 'colors');
+    if (path.includes('food-drinks')) return allVocab.filter(w => w.category === 'food-drinks');
+    if (path.includes('geography-nature')) return allVocab.filter(w => w.category === 'geography-nature');
+    if (path.includes('time-weather')) return allVocab.filter(w => w.category === 'time-weather');
+    if (path.includes('daily-routine')) return allVocab.filter(w => w.category === 'daily-routine');
+    if (path.includes('clothing')) return allVocab.filter(w => w.category === 'clothing');
+    if (path.includes('house-furniture')) return allVocab.filter(w => w.category === 'house-furniture');
+    if (path.includes('family')) return allVocab.filter(w => w.category === 'family');
+    if (path.includes('body-parts')) return allVocab.filter(w => w.category === 'body-parts');
+    if (path.includes('business')) return allVocab.filter(w => w.category === 'business');
+    if (path.includes('professions')) return allVocab.filter(w => w.category === 'professions');
+    if (path.includes('technology')) return allVocab.filter(w => w.category === 'technology');
+    if (path.includes('school-education')) return allVocab.filter(w => w.category === 'school-education');
+    if (path.includes('travel')) return allVocab.filter(w => w.category === 'travel');
+    if (path.includes('health')) return allVocab.filter(w => w.category === 'health');
+    if (path.includes('sports-hobbies')) return allVocab.filter(w => w.category === 'sports-hobbies');
+    if (path.includes('transportation')) return allVocab.filter(w => w.category === 'transportation');
     if (path.includes('mistakes/practice')) return null;
     
     return null;

@@ -9,19 +9,19 @@ import { Clock, Globe } from 'lucide-angular';
   imports: [CommonModule, LucideAngularModule],
   template: `
 <div class="grid gap-6">
-  <div class="bg-white p-6 rounded-[32px] border border-blue-50 shadow-sm">
+  <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">
     <div class="flex items-center gap-3 mb-6">
       <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-100"><lucide-icon [img]="Clock" class="w-5 h-5" /></div>
-      <h4 class="text-xl font-black text-blue-900 uppercase tracking-tight">#1. Was / Were (Fui o Estuve)</h4>
+      <h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#1. Was / Were (Fui o Estuve)</h4>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="p-6 bg-indigo-50/50 rounded-3xl border border-indigo-100">
+      <div class="p-6 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-3xl border border-indigo-100">
         <div class="flex justify-between items-center mb-4"><span class="text-[10px] font-black text-indigo-500 uppercase">I / He / She / It</span><span class="bg-indigo-600 text-white px-4 py-1 rounded-xl text-xs font-black tracking-widest shadow-md shadow-indigo-100">WAS</span></div>
-        <p class="text-xs text-slate-500 font-bold italic">Example: "He <span class="text-indigo-600">was</span> at the party"</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold italic">Example: "He <span class="text-indigo-600">was</span> at the party"</p>
       </div>
-      <div class="p-6 bg-indigo-50/50 rounded-3xl border border-indigo-100">
+      <div class="p-6 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-3xl border border-indigo-100">
         <div class="flex justify-between items-center mb-4"><span class="text-[10px] font-black text-indigo-500 uppercase">You / We / They</span><span class="bg-indigo-600 text-white px-4 py-1 rounded-xl text-xs font-black tracking-widest shadow-md shadow-indigo-100">WERE</span></div>
-        <p class="text-xs text-slate-500 font-bold italic">Example: "We <span class="text-indigo-600">were</span> friends"</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold italic">Example: "We <span class="text-indigo-600">were</span> friends"</p>
       </div>
     </div>
   </div>
@@ -39,13 +39,13 @@ import { Clock, Globe } from 'lucide-angular';
     </div>
   </div>
 
-  <div class="bg-white p-6 rounded-[32px] border border-blue-50 shadow-sm">
-    <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-100"><lucide-icon [img]="Clock" class="w-5 h-5" /></div><h4 class="text-xl font-black text-blue-900 uppercase tracking-tight">#3. Pasado Continuo</h4></div>
-    <p class="text-xs text-slate-500 font-medium mb-6">Escenas en progreso: <span class="text-amber-600 font-bold">"Yo estaba haciendo..."</span></p>
+  <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">
+    <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-100"><lucide-icon [img]="Clock" class="w-5 h-5" /></div><h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#3. Pasado Continuo</h4></div>
+    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-6">Escenas en progreso: <span class="text-amber-600 font-bold">"Yo estaba haciendo..."</span></p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100"><span class="text-[10px] font-black text-amber-500 block mb-1">Estructura (+)</span><p class="text-sm font-bold text-slate-700">Was/Were + Verb-ING</p><p class="text-[10px] text-slate-400 mt-2">I was cooking when you called</p></div>
-      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100"><span class="text-[10px] font-black text-rose-400 block mb-1">Negativo (-)</span><p class="text-sm font-bold text-slate-700">Wasn't/Weren't + ING</p><p class="text-[10px] text-slate-400 mt-2">They weren't paying attention</p></div>
-      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100"><span class="text-[10px] font-black text-blue-400 block mb-1">Uso de "WHEN"</span><p class="text-xs font-bold text-slate-700">...when [Pasado Simple]</p><p class="text-[10px] text-slate-400 mt-2">I was sleeping when it happened</p></div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 dark:border-slate-700"><span class="text-[10px] font-black text-amber-500 block mb-1">Estructura (+)</span><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Was/Were + Verb-ING</p><p class="text-[10px] text-slate-400 dark:text-slate-500 mt-2">I was cooking when you called</p></div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 dark:border-slate-700"><span class="text-[10px] font-black text-rose-400 block mb-1">Negativo (-)</span><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Wasn't/Weren't + ING</p><p class="text-[10px] text-slate-400 dark:text-slate-500 mt-2">They weren't paying attention</p></div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 dark:border-slate-700"><span class="text-[10px] font-black text-blue-400 block mb-1">Uso de "WHEN"</span><p class="text-xs font-bold text-slate-700 dark:text-slate-300">...when [Pasado Simple]</p><p class="text-[10px] text-slate-400 dark:text-slate-500 mt-2">I was sleeping when it happened</p></div>
     </div>
   </div>
 </div>

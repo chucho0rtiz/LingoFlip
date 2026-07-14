@@ -7,7 +7,7 @@ import { Keyboard, Shuffle, Volume2, VolumeX } from 'lucide-angular';
   standalone: true,
   imports: [LucideAngularModule],
   template: `
-    <footer class="h-12 bg-blue-950 text-white/50 flex items-center justify-between px-4 md:px-8 text-[8px] md:text-[9px] font-bold uppercase tracking-wider shrink-0">
+    <footer class="min-h-12 bg-blue-950 text-white/50 flex items-center justify-between px-4 md:px-8 text-[8px] md:text-[9px] font-bold uppercase tracking-wider shrink-0 safe-area-bottom dark:bg-slate-950">
       <div class="flex items-center gap-4 md:gap-12">
         <button (click)="onSkip.emit()" class="flex items-center gap-2 hover:text-white transition-colors group">
           <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:bg-white/20 transition-all">

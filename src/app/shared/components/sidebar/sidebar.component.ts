@@ -1,11 +1,12 @@
-import { Component, input, output, signal, inject, ChangeDetectionStrategy, Type } from '@angular/core';
+import { Component, input, output, signal, computed, inject, ChangeDetectionStrategy, Type } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { Word, View, GeneralMistake, PracticeMode } from '@app/core/models';
 import { 
   RotateCcw, LayoutDashboard, Languages, BookText, BookOpen, Dumbbell,
-  ChevronDown, ChevronRight, AlertCircle, Dog, Utensils, Carrot,
-  Beef, Wheat, Grape, PawPrint
+  ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
+  Carrot, Beef, Wheat, Grape, PawPrint,
+  Mountain, Sun, Briefcase, Plane, ChefHat
 } from 'lucide-angular';
 import { NavItemComponent } from './nav-item.component';
 
@@ -15,6 +16,7 @@ const ICONS: Record<string, any> = {
   RotateCcw, LayoutDashboard, Languages, BookText, BookOpen, Dumbbell,
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
+  Mountain, Sun, Briefcase, Plane, ChefHat,
 };
 
 function icon(name: string): any {
@@ -30,11 +32,11 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
   standalone: true,
   imports: [CommonModule, LucideAngularModule, NavItemComponent],
   template: `
-    <aside class="fixed inset-y-0 left-0 w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-300"
+    <aside class="fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-300 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
          [class.translate-x-0]="isOpen()"
          [class.-translate-x-full]="!isOpen()">
       <div class="flex flex-col p-3 gap-0.5 shrink-0">
-        <span class="px-4 py-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Modo de Práctica</span>
+        <span class="px-4 py-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1 dark:text-slate-500">Modo de Práctica</span>
         <div class="grid grid-cols-3 gap-1 px-1 mb-4">
           @for (mode of practiceModes; track mode.value) {
             <button
@@ -47,9 +49,13 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
               [class.shadow-md]="practiceMode() === mode.value"
               [class.shadow-blue-100]="practiceMode() === mode.value"
               [class.bg-white]="practiceMode() !== mode.value"
+              [class.dark:bg-slate-800]="practiceMode() !== mode.value"
               [class.border-slate-100]="practiceMode() !== mode.value"
+              [class.dark:border-slate-600]="practiceMode() !== mode.value"
               [class.text-slate-400]="practiceMode() !== mode.value"
+              [class.dark:text-slate-400]="practiceMode() !== mode.value"
               [class.hover:bg-slate-50]="practiceMode() !== mode.value"
+              [class.dark:hover:bg-slate-800]="practiceMode() !== mode.value"
             >
               @if (mode.icon) {
                 <lucide-icon [img]="mode.icon" class="w-3 h-3 mb-0.5" />
@@ -66,7 +72,7 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
       </div>
 
       <div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col p-3 pt-0 gap-0.5">
-        @for (item of navItems; track trackItem(item)) {
+        @for (item of topItems(); track trackItem(item)) {
           @if (isGroup(item)) {
             <div class="mt-2">
               <button 
@@ -74,21 +80,8 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
                 class="w-full flex items-center justify-between px-4 py-2 text-slate-500 hover:text-blue-600 transition-colors"
               >
                 <div class="flex items-center gap-2">
-                  @if (isMistakesGroup(item)) {
-                    <lucide-icon 
-                      [img]="icon(item.icon)" 
-                      [class.text-rose-500]="generalMistakes().length > 0"
-                      [class.font-bold]="generalMistakes().length > 0"
-                      class="w-4 h-4" />
-                  } @else {
-                    <lucide-icon [img]="icon(item.icon)" class="w-4 h-4 text-slate-400" />
-                  }
+                  <lucide-icon [img]="icon(item.icon)" class="w-4 h-4 text-slate-400" />
                   <span class="text-[10px] font-black uppercase tracking-wider">{{ item.label }}</span>
-                  @if (isMistakesGroup(item) && generalMistakes().length > 0) {
-                    <span class="ml-1 bg-rose-500 text-white px-1.5 py-0.5 rounded-full text-[8px] font-black shadow-sm shadow-rose-100">
-                      {{ generalMistakes().length }}
-                    </span>
-                  }
                 </div>
                 <lucide-icon [img]="chevronIcon(item)" class="w-3 h-3" />
               </button>
@@ -101,7 +94,6 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
                       [label]="sub.label" 
                       [active]="currentView() === sub.view" 
                       [indent]="sub.indent ?? 0"
-                      [disabled]="sub.view === 'mistakes-practice' && generalMistakes().length === 0"
                       (viewChange)="onViewChange.emit($event)" />
                   }
                 </div>
@@ -114,6 +106,47 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
               [label]="item.label" 
               [active]="currentView() === item.view" 
               (viewChange)="onViewChange.emit($event)" />
+          }
+        }
+      </div>
+
+      <div class="shrink-0 border-t border-slate-200 p-3 dark:border-slate-700">
+        @let mistakesGroup = mistakesGroupItem();
+        @if (mistakesGroup) {
+          <button 
+            (click)="toggleGroup(mistakesGroup)"
+            class="w-full flex items-center justify-between px-4 py-2 text-slate-500 hover:text-blue-600 transition-colors rounded-lg"
+            [class.bg-rose-50]="generalMistakes().length > 0"
+          >
+            <div class="flex items-center gap-2">
+              <lucide-icon 
+                [img]="icon(mistakesGroup.icon)" 
+                class="w-4 h-4"
+                [class.text-rose-500]="generalMistakes().length > 0"
+                [class.text-slate-400]="generalMistakes().length === 0"
+              />
+              <span class="text-[10px] font-black uppercase tracking-wider">{{ mistakesGroup.label }}</span>
+              @if (generalMistakes().length > 0) {
+                <span class="ml-1 bg-rose-500 text-white px-1.5 py-0.5 rounded-full text-[8px] font-black shadow-sm shadow-rose-100">
+                  {{ generalMistakes().length }}
+                </span>
+              }
+            </div>
+            <lucide-icon [img]="chevronIcon(mistakesGroup)" class="w-3 h-3" />
+          </button>
+          @if (openGroups().has(mistakesGroup.label)) {
+            <div class="flex flex-col gap-0 mt-0.5">
+              @for (sub of mistakesGroup.items; track sub.view) {
+                <app-nav-item 
+                  [view]="sub.view" 
+                  [icon]="icon(sub.icon)" 
+                  [label]="sub.label" 
+                  [active]="currentView() === sub.view" 
+                  [indent]="sub.indent ?? 0"
+                  [disabled]="sub.view === 'mistakes-practice' && generalMistakes().length === 0"
+                  (viewChange)="onViewChange.emit($event)" />
+              }
+            </div>
           }
         }
       </div>
@@ -138,6 +171,15 @@ export class SidebarComponent {
   protected readonly isGroup = isNavGroup;
   protected readonly icon = icon;
   protected readonly ChevronRight = ChevronRight;
+
+  protected readonly topItems = computed(() =>
+    this.navItems.filter(item => !isNavGroup(item) || !this.isMistakesGroup(item))
+  );
+
+  protected readonly mistakesGroupItem = computed(() => {
+    const item = this.navItems.find(item => isNavGroup(item) && this.isMistakesGroup(item));
+    return item && isNavGroup(item) ? item : undefined;
+  });
   readonly practiceModes: { value: PracticeMode; labels: string[]; icon?: any }[] = [
     { value: 'en-es', labels: ['EN', 'ES'] },
     { value: 'es-en', labels: ['ES', 'EN'] },
@@ -154,13 +196,12 @@ export class SidebarComponent {
 
   protected toggleGroup(item: NavGroupConfig): void {
     this.openGroups.update(s => {
-      const next = new Set(s);
-      if (next.has(item.label)) {
+      if (s.has(item.label)) {
+        const next = new Set(s);
         next.delete(item.label);
-      } else {
-        next.add(item.label);
+        return next;
       }
-      return next;
+      return new Set([item.label]);
     });
   }
 

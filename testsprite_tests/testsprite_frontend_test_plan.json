@@ -1,0 +1,822 @@
+[
+  {
+    "id": "TC001",
+    "title": "Answer flashcards and move through a full practice session",
+    "description": "This verifies a learner can type answers, submit them, receive feedback, and progress through multiple cards in the full practice flow.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer for the current flashcard into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Type an incorrect answer for the next flashcard into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify answer feedback is shown for correct and incorrect responses"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the practice session advances to the next card"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Practice only missed words and continue the review loop",
+    "description": "This verifies a learner can start focused practice from the mistakes page and continue answering missed items in a dedicated review session.",
+    "category": "Mistakes Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes"
+      },
+      {
+        "type": "action",
+        "description": "Click the option to practice mistakes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the focused mistake practice session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify only missed items are being practiced"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Complete a practice session from the sidebar",
+    "description": "A learner can open full practice from the dashboard sidebar, answer flashcards, and advance through the session with feedback and recorded mistakes.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the sidebar toggle"
+      },
+      {
+        "type": "action",
+        "description": "Click the practice section in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Click the entry for full practice"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer into the flashcard input"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Type an incorrect answer into the flashcard input"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify answer feedback is shown and the session advances to the next card"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Save mistakes when answers are incorrect during practice",
+    "description": "This verifies a learner’s incorrect answers are captured so they can be reviewed later from the mistakes area.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Type an incorrect answer for the current flashcard into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the missed word appears in the mistakes list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the mistake is available for later review"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Review previously missed words from the mistakes list",
+    "description": "This verifies a learner can open the mistakes summary and see the list of previously missed words for review.",
+    "category": "Mistakes Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the mistakes summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify previously missed words are listed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Re-answer missed items in mistake practice",
+    "description": "A learner can work through mistake practice and reduce the remaining missed set by answering items correctly.",
+    "category": "Mistakes Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes/practice"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer into the mistake practice input"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Answer the next missed item correctly"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the remaining mistakes set is reduced or cleared"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Switch practice mode and open an irregular verbs session",
+    "description": "This verifies a learner can change practice mode from the sidebar and continue into an irregular verbs session.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Open the practice mode selector in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Select mixed practice mode"
+      },
+      {
+        "type": "action",
+        "description": "Click the irregular verbs practice link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the irregular verbs practice session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the prompt set matches irregular verbs practice"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Practice irregular verbs past tense",
+    "description": "A learner can open irregular verbs past tense practice, answer cards, and continue through the set with immediate feedback.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/verbs/irregular/past"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer into the flashcard input"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Type another answer for the next card"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify feedback is shown for the attempt and the next flashcard appears"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Clear the mistake set by answering missed words correctly",
+    "description": "This verifies a learner can work through the mistake practice session until the reviewed set is reduced or cleared.",
+    "category": "Mistakes Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes"
+      },
+      {
+        "type": "action",
+        "description": "Click the option to practice mistakes"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer for the current mistake into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the mistake set is reduced or cleared"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the session advances to the next missed item or completion state"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Review mistake summary and start mistake practice",
+    "description": "A learner can open the mistakes page, review the summary, and launch the mistake-practice loop for missed items.",
+    "category": "Mistakes Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistakes"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to start mistake practice"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the mistake summary is shown and mistake practice begins"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Complete the last practice card and see the end state",
+    "description": "This verifies a learner can finish the final flashcard in a practice session and reach the completion state.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Continue answering cards until the last card is reached"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer for the final card into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the session completion state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no additional cards remain"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Switch practice mode from the sidebar",
+    "description": "A learner can change the practice mode from the sidebar and continue studying in the updated mode on the current practice page.",
+    "category": "Sidebar Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Click the sidebar toggle"
+      },
+      {
+        "type": "action",
+        "description": "Select Mixed practice mode in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the practice mode changes and the practice route remains available"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Filter vocabulary by subcategory and search term",
+    "description": "This verifies a learner can narrow a vocabulary list using subcategory filters and search to find matching entries.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/verbs"
+      },
+      {
+        "type": "action",
+        "description": "Select a subcategory filter"
+      },
+      {
+        "type": "action",
+        "description": "Fill a search term into the vocabulary search field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed list updates to matching vocabulary entries"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify non-matching entries are hidden"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Browse verbs with filters and search",
+    "description": "A learner can open the verbs vocabulary list, narrow it with a subcategory filter and search term, and see the displayed words update to matching results.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/verbs"
+      },
+      {
+        "type": "action",
+        "description": "Select a subcategory filter"
+      },
+      {
+        "type": "action",
+        "description": "Type a search term into the vocabulary search field"
+      },
+      {
+        "type": "action",
+        "description": "Scroll through the word list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the vocabulary list shows only matching entries"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Open a dashboard and start full practice",
+    "description": "This verifies a learner can open the dashboard and launch the full flashcard practice session from the main entry point.",
+    "category": "Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the shortcut to start full practice"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the full practice session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify flashcards are available to review"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Practice kitchen vegetables with an incorrect answer",
+    "description": "A learner can practice kitchen vegetables, receive incorrect feedback for a wrong translation, and continue to the reviewed word later in the session.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/kitchen/vegetables"
+      },
+      {
+        "type": "action",
+        "description": "Type an incorrect answer into the flashcard input"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "action",
+        "description": "Answer the next prompt correctly"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify incorrect feedback is shown and the session continues to another word"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Open a vocabulary list and see matching entries",
+    "description": "This verifies a learner can browse a vocabulary category list and see the corresponding word entries.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/food"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the food vocabulary list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify vocabulary entries are listed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Browse food vocabulary with kitchen filters",
+    "description": "A learner can open the food vocabulary list, refine it with a kitchen-related filter and search, and inspect the updated matching results.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/food"
+      },
+      {
+        "type": "action",
+        "description": "Select a kitchen-related filter"
+      },
+      {
+        "type": "action",
+        "description": "Type a search term into the vocabulary search field"
+      },
+      {
+        "type": "action",
+        "description": "Scroll through the word list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed vocabulary entries match the applied filter and search"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Open grammar rules and view regular verbs guidance",
+    "description": "This verifies a learner can open the grammar reference and switch to the regular verbs section to read its guidance.",
+    "category": "Grammar Rules Viewer",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /grammar"
+      },
+      {
+        "type": "action",
+        "description": "Select the regular verbs section"
+      },
+      {
+        "type": "action",
+        "description": "Scroll through the grammar rules"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify regular verbs grammar guidance is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify explanatory grammar content is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC020",
+    "title": "Navigate from the dashboard to a learning area",
+    "description": "A learner can open the dashboard sidebar, expand a group, and navigate to a different study area without leaving the app flow.",
+    "category": "Sidebar Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the sidebar toggle"
+      },
+      {
+        "type": "action",
+        "description": "Expand a section group in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Click the vocabulary section in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the vocabulary area is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC021",
+    "title": "Compare irregular verbs guidance in grammar reference",
+    "description": "This verifies a learner can switch to the irregular verbs section in the grammar viewer and inspect its rules content.",
+    "category": "Grammar Rules Viewer",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /grammar"
+      },
+      {
+        "type": "action",
+        "description": "Select the irregular verbs section"
+      },
+      {
+        "type": "action",
+        "description": "Scroll through the grammar rules"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify irregular verbs grammar guidance is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the rules content changes to irregular forms"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC022",
+    "title": "Browse the dashboard summary and access study areas",
+    "description": "This verifies the dashboard shows the learning summary and provides quick access into the main study areas.",
+    "category": "Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a learning summary is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the shortcut to open grammar study"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the grammar reference view is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC023",
+    "title": "Open grammar rules and switch verb sections",
+    "description": "A learner can open the grammar overview, move between regular and irregular verb rules, and keep the reference available for study.",
+    "category": "Grammar Rules Viewer",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /grammar"
+      },
+      {
+        "type": "action",
+        "description": "Click the regular verbs grammar section"
+      },
+      {
+        "type": "action",
+        "description": "Click the irregular verbs grammar section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected grammar rules content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC024",
+    "title": "Practice vegetables vocabulary from the kitchen category",
+    "description": "This verifies a learner can open a kitchen vocabulary subset and study the vegetable-specific cards.",
+    "category": "Flashcard Practice",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/kitchen/vegetables"
+      },
+      {
+        "type": "action",
+        "description": "Type a correct answer for the current flashcard into the answer field"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter to submit the answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the vegetables practice session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the prompt set matches kitchen vegetables"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "Scroll through a filtered vocabulary list",
+    "description": "This verifies a learner can browse beyond the initially visible vocabulary results after filtering or searching.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/kitchen"
+      },
+      {
+        "type": "action",
+        "description": "Select a subcategory filter"
+      },
+      {
+        "type": "action",
+        "description": "Scroll through the vocabulary results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify additional vocabulary entries are visible after scrolling"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the list remains filtered while browsing"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "Move from grammar reference to practice using the sidebar",
+    "description": "This verifies a learner can navigate from grammar reference back into a practice area using the sidebar.",
+    "category": "Grammar Rules Viewer",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /grammar"
+      },
+      {
+        "type": "action",
+        "description": "Click the sidebar option for practice"
+      },
+      {
+        "type": "action",
+        "description": "Select a practice category"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a practice flashcard session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the route reflects the selected practice category"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC027",
+    "title": "Open verb vocabulary from the sidebar while studying",
+    "description": "This verifies a learner can move from a study screen into the verb vocabulary list using the sidebar navigation.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /practice/all"
+      },
+      {
+        "type": "action",
+        "description": "Click the sidebar option for vocabulary"
+      },
+      {
+        "type": "action",
+        "description": "Select the verb vocabulary list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the verb vocabulary list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the vocabulary browsing view is active"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC028",
+    "title": "See an empty vocabulary result when filters do not match",
+    "description": "This verifies a learner sees an empty state when the vocabulary filters and search terms produce no matches.",
+    "category": "Vocabulary List Browser",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /vocabulary/food"
+      },
+      {
+        "type": "action",
+        "description": "Select a subcategory filter"
+      },
+      {
+        "type": "action",
+        "description": "Fill a search term that does not match any entry into the vocabulary search field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no vocabulary entries are shown"
+      }
+    ],
+    "priority": "Low"
+  }
+]

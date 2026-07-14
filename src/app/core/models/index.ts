@@ -21,13 +21,82 @@ export type View =
   | 'kitchen-practice-grains'
   | 'kitchen-list'
   | 'mistakes'
-  | 'mistakes-practice';
+  | 'mistakes-practice'
+  | 'phrasal-verbs-practice'
+  | 'phrasal-verbs-list'
+  | 'modal-verbs-practice'
+  | 'modal-verbs-list'
+  | 'adjectives-practice'
+  | 'adjectives-list'
+  | 'adverbs-practice'
+  | 'adverbs-list'
+  | 'prepositions-practice'
+  | 'prepositions-list'
+  | 'conjunctions-practice'
+  | 'conjunctions-list'
+  | 'conditionals-practice'
+  | 'conditionals-list'
+  | 'numbers-practice'
+  | 'numbers-list'
+  | 'colors-practice'
+  | 'colors-list'
+  | 'food-drinks-practice'
+  | 'food-drinks-list'
+  | 'geography-nature-practice'
+  | 'geography-nature-list'
+  | 'time-weather-practice'
+  | 'time-weather-list'
+  | 'daily-routine-practice'
+  | 'daily-routine-list'
+  | 'clothing-practice'
+  | 'clothing-list'
+  | 'house-furniture-practice'
+  | 'house-furniture-list'
+  | 'family-practice'
+  | 'family-list'
+  | 'body-parts-practice'
+  | 'body-parts-list'
+  | 'business-practice'
+  | 'business-list'
+  | 'professions-practice'
+  | 'professions-list'
+  | 'technology-practice'
+  | 'technology-list'
+  | 'school-education-practice'
+  | 'school-education-list'
+  | 'travel-practice'
+  | 'travel-list'
+  | 'health-practice'
+  | 'health-list'
+  | 'sports-hobbies-practice'
+  | 'sports-hobbies-list'
+  | 'transportation-practice'
+  | 'transportation-list'
+  // Section-level list views
+  | 'verbs-list'
+  | 'grammar-list'
+  | 'numbers-colors-list'
+  | 'food-list'
+  | 'nature-list'
+  | 'daily-life-list'
+  | 'professional-list'
+  | 'travel-health-list';
 
 export interface Word {
   en: string;
   es: string;
   type: string;
-  category?: 'verbs-regular' | 'verbs-irregular' | 'animals' | 'kitchen-utensils' | 'kitchen-vegetables' | 'kitchen-fruits' | 'kitchen-meats' | 'kitchen-grains' | 'general';
+  category?: 'verbs-regular' | 'verbs-irregular' | 'animals'
+    | 'kitchen-utensils' | 'kitchen-vegetables' | 'kitchen-fruits' | 'kitchen-meats' | 'kitchen-grains'
+    | 'phrasal-verbs' | 'modal-verbs'
+    | 'adjectives' | 'adverbs' | 'prepositions' | 'conjunctions' | 'conditionals'
+    | 'numbers' | 'colors'
+    | 'vegetables' | 'fruits' | 'meats' | 'grains' | 'food-drinks'
+    | 'geography-nature' | 'time-weather'
+    | 'daily-routine' | 'clothing' | 'house-furniture' | 'family' | 'body-parts'
+    | 'business' | 'professions' | 'technology' | 'school-education'
+    | 'travel' | 'health' | 'sports-hobbies' | 'transportation'
+    | 'general';
   forms?: string;
   formPas?: string;
   FormPart?: string;
@@ -46,4 +115,25 @@ export interface Stats {
   mistakes: number;
   streak: number;
   total: number;
+}
+
+export interface WordResult {
+  correct: number;
+  incorrect: number;
+}
+
+export interface CategoryStats {
+  category: Word['category'];
+  title: string;
+  total: number;
+  correct: number;
+  incorrect: number;
+}
+
+export interface SectionStats {
+  name: string;
+  categories: CategoryStats[];
+  total: number;
+  correct: number;
+  incorrect: number;
 }

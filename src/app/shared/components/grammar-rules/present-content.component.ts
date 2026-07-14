@@ -9,47 +9,47 @@ import { Globe, Clock, Zap } from 'lucide-angular';
   imports: [CommonModule, LucideAngularModule],
   template: `
 <div class="grid gap-6">
-  <div class="bg-white p-6 rounded-[32px] border border-blue-50 shadow-sm">
+  <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">
     <div class="flex items-center gap-3 mb-6">
-      <div class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-200">
+      <div class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-200 dark:shadow-blue-900/30">
         <lucide-icon [img]="Globe" class="w-5 h-5" />
       </div>
-      <h4 class="text-xl font-black text-blue-900 uppercase tracking-tight">#1. Verb To Be (Ser / Estar)</h4>
+      <h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#1. Verb To Be (Ser / Estar)</h4>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-      <div class="p-5 bg-blue-50/50 rounded-2xl border border-blue-100">
+      <div class="p-5 bg-blue-50/50 dark:bg-blue-950/20 rounded-2xl border border-blue-100 dark:border-slate-700">
         <span class="text-[10px] font-black text-blue-500 block mb-2 uppercase tracking-widest">Afirmativo (+)</span>
         <div class="space-y-1">
-          <p class="text-xs font-bold text-slate-700">I <span class="text-blue-600">am</span> happy</p>
-          <p class="text-xs font-bold text-slate-700">He <span class="text-blue-600">is</span> tall</p>
-          <p class="text-xs font-bold text-slate-700">They <span class="text-blue-600">are</span> home</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">I <span class="text-blue-600">am</span> happy</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">He <span class="text-blue-600">is</span> tall</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">They <span class="text-blue-600">are</span> home</p>
         </div>
       </div>
-      <div class="p-5 bg-rose-50/50 rounded-2xl border border-rose-100">
+      <div class="p-5 bg-rose-50/50 dark:bg-rose-950/20 rounded-2xl border border-rose-100">
         <span class="text-[10px] font-black text-rose-500 block mb-2 uppercase tracking-widest">Negativo (-)</span>
         <div class="space-y-1">
-          <p class="text-xs font-bold text-slate-700">I <span class="text-rose-500">am not</span> sad</p>
-          <p class="text-xs font-bold text-slate-700">She <span class="text-rose-500">isn't</span> here</p>
-          <p class="text-xs font-bold text-slate-700">We <span class="text-rose-500">aren't</span> late</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">I <span class="text-rose-500">am not</span> sad</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">She <span class="text-rose-500">isn't</span> here</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">We <span class="text-rose-500">aren't</span> late</p>
         </div>
       </div>
-      <div class="p-5 bg-amber-50/50 rounded-2xl border border-amber-100">
+      <div class="p-5 bg-amber-50/50 dark:bg-amber-950/20 rounded-2xl border border-amber-100">
         <span class="text-[10px] font-black text-amber-500 block mb-2 uppercase tracking-widest">Pregunta (?)</span>
         <div class="space-y-1">
-          <p class="text-xs font-bold text-slate-700"><span class="text-amber-600">Am</span> I late?</p>
-          <p class="text-xs font-bold text-slate-700"><span class="text-amber-600">Is</span> he okay?</p>
-          <p class="text-xs font-bold text-slate-700"><span class="text-amber-600">Are</span> you ready?</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300"><span class="text-amber-600">Am</span> I late?</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300"><span class="text-amber-600">Is</span> he okay?</p>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300"><span class="text-amber-600">Are</span> you ready?</p>
         </div>
       </div>
     </div>
-    <div class="bg-slate-50 p-4 rounded-2xl flex flex-col md:flex-row justify-around gap-4 text-[10px] font-black uppercase text-slate-500 border border-slate-100">
+    <div class="bg-slate-50 p-4 rounded-2xl flex flex-col md:flex-row justify-around gap-4 text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700">
       <div class="flex items-center gap-2"><span class="w-8">I</span><span class="bg-blue-600 text-white px-3 py-1 rounded-lg">AM / 'm</span></div>
       <div class="flex items-center gap-2"><span class="w-16">He/She/It</span><span class="bg-blue-600 text-white px-3 py-1 rounded-lg">IS / 's</span></div>
       <div class="flex items-center gap-2"><span class="w-24">You/We/They</span><span class="bg-blue-600 text-white px-3 py-1 rounded-lg">ARE / 're</span></div>
     </div>
   </div>
 
-  <div class="bg-gradient-to-br from-indigo-700 to-blue-800 p-8 rounded-[40px] text-white shadow-2xl shadow-blue-200">
+  <div class="bg-gradient-to-br from-indigo-700 to-blue-800 p-8 rounded-[40px] text-white shadow-2xl shadow-blue-200 dark:shadow-blue-900/30">
     <div class="flex items-center gap-3 mb-6">
       <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md border border-white/20">
         <lucide-icon [img]="Clock" class="w-5 h-5 text-blue-200" />
@@ -78,30 +78,30 @@ import { Globe, Clock, Zap } from 'lucide-angular';
     </div>
   </div>
 
-  <div class="bg-white p-6 rounded-[32px] border border-blue-50 shadow-sm">
+  <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">
     <div class="flex items-center gap-3 mb-6">
       <div class="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-100">
         <lucide-icon [img]="Zap" class="w-5 h-5" />
       </div>
-      <h4 class="text-xl font-black text-blue-900 uppercase tracking-tight">#3. Presente Progresivo (Ahora)</h4>
+      <h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#3. Presente Progresivo (Ahora)</h4>
     </div>
-    <p class="text-xs text-slate-500 font-medium mb-6">Se usa para acciones que ocurren <span class="text-emerald-600 font-bold">en este preciso momento</span>.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-6">Se usa para acciones que ocurren <span class="text-emerald-600 font-bold">en este preciso momento</span>.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="p-6 bg-emerald-50 rounded-3xl border border-emerald-100">
+      <div class="p-6 bg-emerald-50 dark:bg-emerald-950/30 rounded-3xl border border-emerald-100">
         <h5 class="text-[10px] font-black text-emerald-600 uppercase mb-3">Estructura</h5>
-        <p class="text-lg font-black text-blue-900">BE + VERBO<span class="text-emerald-500">-ING</span></p>
+        <p class="text-lg font-black text-blue-900 dark:text-blue-300">BE + VERBO<span class="text-emerald-500">-ING</span></p>
         <div class="mt-4 space-y-2">
-          <p class="text-sm font-bold text-slate-700">I am <span class="text-emerald-600">reading</span></p>
-          <p class="text-sm font-bold text-slate-700">You are <span class="text-emerald-600">eating</span></p>
-          <p class="text-sm font-bold text-slate-700">It is <span class="text-emerald-600">raining</span></p>
+          <p class="text-sm font-bold text-slate-700 dark:text-slate-300">I am <span class="text-emerald-600">reading</span></p>
+          <p class="text-sm font-bold text-slate-700 dark:text-slate-300">You are <span class="text-emerald-600">eating</span></p>
+          <p class="text-sm font-bold text-slate-700 dark:text-slate-300">It is <span class="text-emerald-600">raining</span></p>
         </div>
       </div>
-      <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-        <h5 class="text-[10px] font-black text-slate-400 uppercase mb-3">Reglas del -ING</h5>
+      <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 dark:border-slate-700">
+        <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase mb-3">Reglas del -ING</h5>
         <div class="space-y-2">
-          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500">General:</span><span class="text-blue-600">+ing (playing)</span></div>
-          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500">Termina en -e:</span><span class="text-blue-600">-e + ing (making)</span></div>
-          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500">C-V-C:</span><span class="text-blue-600">Double + ing (running)</span></div>
+          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">General:</span><span class="text-blue-600">+ing (playing)</span></div>
+          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">Termina en -e:</span><span class="text-blue-600">-e + ing (making)</span></div>
+          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">C-V-C:</span><span class="text-blue-600">Double + ing (running)</span></div>
         </div>
       </div>
     </div>

@@ -18,11 +18,11 @@ type TabId = 'basics' | 'present' | 'past' | 'future' | 'perfect' | 'modals';
   template: `
     <div class="w-full max-w-4xl mx-auto flex flex-col gap-6 pb-20 mt-4">
       <header class="text-center space-y-2">
-        <h3 class="text-3xl font-black text-blue-950 uppercase tracking-tighter">Guía de Supervivencia Gramatical</h3>
-        <p class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.3em]">Domina las estructuras fundamentales</p>
+        <h3 class="text-3xl font-black text-blue-950 uppercase tracking-tighter dark:text-blue-300">Guía de Supervivencia Gramatical</h3>
+        <p class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.3em] dark:text-blue-500">Domina las estructuras fundamentales</p>
       </header>
 
-      <div class="flex flex-wrap gap-2 sticky top-0 z-10 bg-[#F0F9FF]/80 backdrop-blur-md py-2">
+      <div class="flex flex-wrap gap-2 sticky top-0 z-10 bg-[#F0F9FF]/80 backdrop-blur-md py-2 dark:bg-slate-950/80">
         @for (tab of tabs; track tab.id) {
           <button
             (click)="activeTab.set(tab.id)"
@@ -32,10 +32,14 @@ type TabId = 'basics' | 'present' | 'past' | 'future' | 'perfect' | 'modals';
             [class.shadow-lg]="activeTab() === tab.id"
             [class.shadow-blue-200]="activeTab() === tab.id"
             [class.bg-white]="activeTab() !== tab.id"
+            [class.dark:bg-slate-800]="activeTab() !== tab.id"
             [class.text-slate-400]="activeTab() !== tab.id"
+            [class.dark:text-slate-400]="activeTab() !== tab.id"
             [class.hover:bg-slate-50]="activeTab() !== tab.id"
+            [class.dark:hover:bg-slate-700]="activeTab() !== tab.id"
             [class.border]="activeTab() !== tab.id"
             [class.border-slate-100]="activeTab() !== tab.id"
+            [class.dark:border-slate-600]="activeTab() !== tab.id"
           >
             <lucide-icon [img]="tab.icon" class="w-4 h-4" />
             <span class="hidden sm:inline">{{ tab.label }}</span>

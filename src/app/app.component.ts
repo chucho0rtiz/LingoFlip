@@ -225,18 +225,16 @@ export class AppComponent {
   onViewChange(view: View | Event): void {
     const viewValue = view instanceof Event ? undefined : view;
     if (viewValue) {
-      // mistakes-practice needs custom vocabulary setup
       if (viewValue === 'mistakes-practice') {
+        this.closeSidebar();
         this.startMistakesPractice();
         return;
       }
-      // If clicking the same practice view, reshuffle instead of re-navigating
       if (this.currentView() === viewValue && viewValue.includes('practice')) {
         this.flashcardsService.shuffleWords();
       } else {
-        this.currentView.set(viewValue);
         this.closeSidebar();
-        this.navigateToView(viewValue);
+        requestAnimationFrame(() => this.navigateToView(viewValue));
       }
     }
   }
@@ -252,8 +250,8 @@ export class AppComponent {
     const mistakes = this.storageService.mistakes();
     if (mistakes.length > 0) {
       this.flashcardsService.setCustomVocabulary(mistakes);
-      this.router.navigate(['/', 'mistakes', 'practice']);
       this.closeSidebar();
+      requestAnimationFrame(() => this.router.navigate(['/', 'mistakes', 'practice']));
     }
   }
 

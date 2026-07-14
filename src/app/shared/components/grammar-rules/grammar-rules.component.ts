@@ -22,7 +22,7 @@ type TabId = 'basics' | 'present' | 'past' | 'future' | 'perfect' | 'modals';
         <p class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.3em] dark:text-blue-500">Domina las estructuras fundamentales</p>
       </header>
 
-      <div class="flex flex-wrap gap-2 sticky top-0 z-10 bg-[#F0F9FF]/80 backdrop-blur-md py-2 dark:bg-slate-950/80">
+      <div #tabBar class="flex flex-wrap gap-2 sticky top-0 z-10 bg-[#F0F9FF]/80 backdrop-blur-md py-2 dark:bg-slate-950/80">
         @for (tab of tabs; track tab.id) {
           <button
             (click)="activeTab.set(tab.id)"
@@ -48,9 +48,20 @@ type TabId = 'basics' | 'present' | 'past' | 'future' | 'perfect' | 'modals';
         }
       </div>
 
-      <div class="space-y-8 animate-fade-in">
-        <ng-container [ngComponentOutlet]="getActiveComponent()" />
-      </div>
+      @defer (on interaction(tabBar); on viewport) {
+        <div class="space-y-8 animate-fade-in">
+          <ng-container [ngComponentOutlet]="getActiveComponent()" />
+        </div>
+      } @placeholder {
+        <div class="h-64 flex items-center justify-center">
+          <div class="text-center">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-3 dark:bg-blue-900/30">
+              <lucide-icon [img]="Globe" class="w-5 h-5 text-blue-400" />
+            </div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest dark:text-slate-500">Selecciona una pestaña para comenzar</p>
+          </div>
+        </div>
+      }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -59,6 +70,7 @@ export class GrammarRulesComponent {
   type = input<'regular' | 'irregular'>('regular');
 
   activeTab = signal<TabId>('basics');
+  protected readonly Globe = Globe;
 
   protected tabs = [
     { id: 'basics' as TabId, label: 'Básicos', icon: Globe },

@@ -77,12 +77,41 @@ export class VocabularyService {
     });
   });
 
+  private readonly byCategory = computed(() => {
+    const map = new Map<Word['category'], Word[]>();
+    for (const w of this.vocabulary()) {
+      const cat = w.category;
+      if (cat) {
+        if (!map.has(cat)) map.set(cat, []);
+        map.get(cat)!.push(w);
+      }
+    }
+    return map;
+  });
+
   getByCategory(category: Word['category']): Word[] {
-    return this.vocabulary().filter(w => w.category === category);
+    return this.byCategory().get(category) || [];
   }
 
   getAll(): Word[] {
     return this.vocabulary();
+  }
+
+  getByCategories(categories: Word['category'][]): Word[] {
+    const result: Word[] = [];
+    const seen = new Set<string>();
+    for (const cat of categories) {
+      const words = this.byCategory().get(cat);
+      if (words) {
+        for (const w of words) {
+          if (!seen.has(w.en)) {
+            seen.add(w.en);
+            result.push(w);
+          }
+        }
+      }
+    }
+    return result;
   }
 
   readonly sections = computed<{ name: string; categories: { key: Word['category']; title: string; items: number }[] }[]>(() => {
@@ -98,12 +127,6 @@ export class VocabularyService {
   });
 
   computeSectionStats(wordStats: Record<string, WordResult>): SectionStats[] {
-    const vocab = this.vocabulary();
-    const wordByEn = new Map<string, Word>();
-    for (const w of vocab) {
-      wordByEn.set(w.en, w);
-    }
-
     const sections = this.sections();
     return sections.map(sec => {
       let secCorrect = 0;
@@ -111,16 +134,18 @@ export class VocabularyService {
       let secTotal = 0;
 
       const categories: CategoryStats[] = sec.categories.map(cat => {
-        const catWords = vocab.filter(w => w.category === cat.key);
+        const catWords = this.byCategory().get(cat.key) || [];
         const catTotal = catWords.length;
         let catCorrect = 0;
         let catIncorrect = 0;
+        let catStudied = 0;
 
         for (const w of catWords) {
           const stats = wordStats[w.en];
           if (stats) {
             catCorrect += stats.correct;
             catIncorrect += stats.incorrect;
+            catStudied++;
           }
         }
 
@@ -132,6 +157,7 @@ export class VocabularyService {
           category: cat.key,
           title: cat.title,
           total: catTotal,
+          studied: catStudied,
           correct: catCorrect,
           incorrect: catIncorrect,
         };

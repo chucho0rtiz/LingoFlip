@@ -126,6 +126,7 @@ export interface CategoryStats {
   category: Word['category'];
   title: string;
   total: number;
+  studied: number;
   correct: number;
   incorrect: number;
 }

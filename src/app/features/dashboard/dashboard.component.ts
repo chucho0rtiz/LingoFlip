@@ -152,17 +152,7 @@ export class DashboardComponent {
   }
 
   protected getSectionStudied(section: SectionStats): number {
-    const stats = this.storageService.wordStats();
-    const vocab = this.vocabularyService.vocabulary();
-    const sectionWords = new Set<string>();
-    for (const cat of section.categories) {
-      for (const w of vocab.filter(v => v.category === cat.category)) {
-        if (stats[w.en]) {
-          sectionWords.add(w.en);
-        }
-      }
-    }
-    return sectionWords.size;
+    return section.categories.reduce((sum, c) => sum + c.studied, 0);
   }
 
   protected getSectionPercent(section: SectionStats): number {

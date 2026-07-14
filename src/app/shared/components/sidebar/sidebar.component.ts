@@ -32,7 +32,7 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
   standalone: true,
   imports: [CommonModule, LucideAngularModule, NavItemComponent],
   template: `
-    <aside class="fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-300 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
+    <aside class="fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-200 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
          [class.translate-x-0]="isOpen()"
          [class.-translate-x-full]="!isOpen()">
       <div class="flex flex-col p-3 gap-0.5 shrink-0">

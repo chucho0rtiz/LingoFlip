@@ -12,6 +12,7 @@ import { Stats } from '@app/core/models';
       <div class="flex items-center gap-3">
         <button
           (click)="toggleSidebar.emit()"
+          aria-label="Toggle sidebar"
           class="p-2 hover:bg-slate-50 rounded-lg text-slate-500 transition-colors"
         >
           <lucide-icon [img]="isSidebarOpen() ? X : Menu" class="w-5 h-5" />
@@ -22,7 +23,7 @@ import { Stats } from '@app/core/models';
       <div class="flex items-center gap-4 md:gap-6">
         @if (showProgress()) {
           <div class="flex flex-col items-end">
-            <span class="text-[7px] md:text-[8px] font-black text-blue-400 uppercase tracking-widest leading-none mb-1">PROGRESO</span>
+            <span class="text-[7px] md:text-[8px] font-black text-blue-600 uppercase tracking-widest leading-none mb-1">PROGRESO</span>
             <div class="flex items-center gap-2 md:gap-3">
               <div class="w-24 md:w-40 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div class="h-full bg-blue-500 rounded-full transition-all duration-500" [style.width.%]="progressPercent()"></div>

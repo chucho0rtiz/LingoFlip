@@ -48,7 +48,7 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
         
         <main class="flex-1 relative overflow-y-auto select-text custom-scrollbar">
           <div class="w-full max-w-4xl mx-auto px-5 pt-3">
-            <span class="text-[9px] font-black text-blue-900/30 uppercase tracking-[0.2em]">
+            <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em]">
               {{ getViewPath() }}
             </span>
           </div>

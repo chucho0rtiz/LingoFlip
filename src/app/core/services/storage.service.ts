@@ -4,18 +4,28 @@ import { GeneralMistake } from '../models';
 @Injectable({ providedIn: 'root' })
 export class StorageService {
   private readonly MISTAKES_KEY = 'lingoflip_mistakes';
-  
+  private readonly SAVE_DELAY_MS = 300;
+
   mistakes = signal<GeneralMistake[]>([]);
+  private saveTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     this.loadMistakes();
-    
+
     effect(() => {
       const mistakes = this.mistakes();
       if (mistakes) {
-        localStorage.setItem(this.MISTAKES_KEY, JSON.stringify(mistakes));
+        this.scheduleSave(mistakes);
       }
     });
+  }
+
+  private scheduleSave(mistakes: GeneralMistake[]): void {
+    if (this.saveTimer) clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => {
+      localStorage.setItem(this.MISTAKES_KEY, JSON.stringify(mistakes));
+      this.saveTimer = null;
+    }, this.SAVE_DELAY_MS);
   }
 
   private loadMistakes(): void {

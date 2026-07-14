@@ -6,11 +6,10 @@ import { Word } from '@app/core/models';
   standalone: true,
   template: `
     <div class="relative h-64 md:h-80 w-full max-w-[420px] [perspective:2000px] shrink-0">
-      <div class="relative w-full h-full [transform-style:preserve-3d] cursor-default"
+      <div class="relative w-full h-full [transform-style:preserve-3d] cursor-default will-change-transform"
            [style.transform]="isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)'"
-           [style.transition]="'transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275)'">
+           [style.transition]="'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)'">
         
-        <!-- Front face -->
         <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center"
              style="backface-visibility: hidden; z-index: {{ isFlipped() ? 0 : 1 }}">
           <div class="absolute top-6 left-8">
@@ -21,9 +20,8 @@ import { Word } from '@app/core/models';
           <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight">{{ getFrontText() }}</h2>
         </div>
 
-        <!-- Back face -->
         <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white
-             {{ result() === 'correct' ? 'bg-emerald-500' : 'bg-rose-500' }}
+             {{ result() === 'correct' ? 'bg-emerald-700' : 'bg-rose-700' }}
              border-white border-4"
              style="backface-visibility: hidden; transform: rotateY(180deg); z-index: {{ isFlipped() ? 1 : 0 }}">
           <div class="absolute top-6 left-8">
@@ -60,9 +58,9 @@ import { Word } from '@app/core/models';
       </div>
 
       @if (isFlipped()) {
-        <div class="absolute -top-4 -right-2 md:-top-6 md:-right-6 px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-xs md:text-sm shadow-xl border-2 md:border-4 border-white z-10
-             {{ result() === 'correct' ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white' }}"
-             style="animation: badgeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)">
+        <div role="status" class="absolute -top-4 -right-2 md:-top-6 md:-right-6 px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-xs md:text-sm shadow-xl border-2 md:border-4 border-white z-10
+             {{ result() === 'correct' ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white' }}"
+             style="animation: badgeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1)">
           {{ result() === 'correct' ? '\u00A1Bien!' : 'Incorrecto' }}
         </div>
       }

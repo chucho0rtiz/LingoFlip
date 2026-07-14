@@ -1,4 +1,4 @@
-import { Component, input, output, viewChild, ElementRef, ChangeDetectionStrategy, linkedSignal, effect } from '@angular/core';
+import { Component, input, output, viewChild, ElementRef, ChangeDetectionStrategy, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { ArrowRight, RotateCcw } from 'lucide-angular';
@@ -15,14 +15,14 @@ import { ArrowRight, RotateCcw } from 'lucide-angular';
             #inputEl
             type="text"
             name="answer"
+            [attr.aria-label]="placeholder()"
             [placeholder]="placeholder()"
-            [ngModel]="inputValue()" (ngModelChange)="inputValue.set($event)"
-            (ngModelChange)="setInput.emit($event)"
+            [ngModel]="input()" (ngModelChange)="onInputChange($event)"
             class="w-full h-14 md:h-16 px-6 md:px-8 bg-white border-2 border-slate-200 rounded-2xl md:rounded-[28px] text-lg md:text-xl font-bold text-slate-800 placeholder:text-slate-300 outline-none focus:border-blue-500 focus:ring-4 md:focus:ring-8 focus:ring-blue-500/10 transition-all shadow-lg"
           />
           <button
             type="submit"
-            [disabled]="!inputValue().trim()"
+            [disabled]="!input().trim()"
             class="absolute right-1.5 top-1.5 bottom-1.5 px-4 md:px-6 bg-blue-600 text-white rounded-xl md:rounded-2xl font-black uppercase text-[10px] md:text-xs tracking-widest hover:bg-blue-700 shadow-md active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
           >
             <span class="hidden xs:inline">Enter</span>
@@ -54,7 +54,6 @@ import { ArrowRight, RotateCcw } from 'lucide-angular';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InputAreaComponent {
-  inputValue = linkedSignal(() => this.input());
   input = input.required<string>();
   setInput = output<string>();
   handleSubmit = output<void>();
@@ -75,6 +74,10 @@ export class InputAreaComponent {
         setTimeout(() => this.inputEl()?.nativeElement.focus());
       }
     });
+  }
+
+  protected onInputChange(value: string): void {
+    this.setInput.emit(value);
   }
 
   onSubmit(): void {

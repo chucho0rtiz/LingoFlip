@@ -1,6 +1,6 @@
 import { Injectable, computed } from '@angular/core';
 import { Word } from '../models';
-import vocabularyData from '@/assets/vocabulary.json';
+import vocabularyData from '@/assets/vocabularyV1.json';
 
 interface VocabularyRaw {
   irregular: Word[];
@@ -28,9 +28,14 @@ export class VocabularyService {
 
   readonly vocabulary = computed<Word[]>(() => {
     const data = vocabularyData as unknown as VocabularyRaw;
-    return this.entries.flatMap(({ key, category }) =>
-      data[key].map(w => ({ ...w, category }))
-    );
+    return this.entries.flatMap(({ key, category }) => {
+      const items = data[key];
+      if (!items) {
+        console.warn(`VocabularyService: missing category key "${key}" in vocabularyV1.json`);
+        return [];
+      }
+      return items.map(w => ({ ...w, category }));
+    });
   });
 
   getByCategory(category: Word['category']): Word[] {

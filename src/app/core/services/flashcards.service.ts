@@ -3,17 +3,36 @@ import { PracticeMode, Word, ReviewItem, Stats } from '../models';
 import { AudioService } from './audio.service';
 import { VocabularyService } from './vocabulary.service';
 
+function shuffleFisherYates<T>(array: T[]): T[] {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function getFieldsForMode(mode: PracticeMode, override?: keyof Word): { front: keyof Word; back: keyof Word } {
+  if (override) return { front: 'en', back: override };
+  switch (mode) {
+    case 'es-en': return { front: 'es', back: 'en' };
+    case 'mixed': {
+      const isEnFront = Math.random() > 0.5;
+      return isEnFront ? { front: 'en', back: 'es' } : { front: 'es', back: 'en' };
+    }
+    default: return { front: 'en', back: 'es' };
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class FlashcardsService {
   private audioService = inject(AudioService);
   private vocabularyService = inject(VocabularyService);
-  
-  // Configuration signals
+
   practiceMode = signal<PracticeMode>('en-es');
   answerFieldOverride = signal<keyof Word | undefined>(undefined);
   customVocabulary = signal<Word[] | null>(null);
-  
-  // Session state signals
+
   private _sessionWords = signal<Word[]>([]);
   private _currentIndex = signal(0);
   private _backIndex = signal(0);
@@ -30,7 +49,6 @@ export class FlashcardsService {
   private _stats = signal<Stats>({ correct: 0, mistakes: 0, streak: 0, total: 0 });
   private _isMuted = signal(false);
 
-  // Computed public readonly signals
   readonly sessionWords = this._sessionWords.asReadonly();
   readonly currentIndex = this._currentIndex.asReadonly();
   readonly frontField = this._frontField.asReadonly();
@@ -43,14 +61,14 @@ export class FlashcardsService {
   readonly result = this._result.asReadonly();
   readonly stats = this._stats.asReadonly();
   readonly isMuted = this._isMuted.asReadonly();
-  
-  readonly currentWord = computed(() => 
+
+  readonly currentWord = computed(() =>
     this._sessionWords()[this._currentIndex()] ?? this._sessionWords()[0]
   );
-  readonly wordOnBack = computed(() => 
+  readonly wordOnBack = computed(() =>
     this._sessionWords()[this._backIndex()] ?? this._sessionWords()[0]
   );
-  readonly isFinished = computed(() => 
+  readonly isFinished = computed(() =>
     this._unsolvedEn().size === 0 && this._sessionWords().length > 0
   );
 
@@ -59,31 +77,16 @@ export class FlashcardsService {
       const vocab = this.customVocabulary() ?? this.vocabularyService.vocabulary();
       const mode = this.practiceMode();
       const override = this.answerFieldOverride();
-      
       if (vocab.length > 0) {
         this.initializeSession(vocab, mode, override);
       }
     });
   }
 
-  private getFieldsForMode(mode: PracticeMode, override?: keyof Word): { front: keyof Word; back: keyof Word } {
-    if (override) {
-      return { front: 'en', back: override };
-    }
-    switch (mode) {
-      case 'es-en': return { front: 'es', back: 'en' };
-      case 'mixed': {
-        const isEnFront = Math.random() > 0.5;
-        return isEnFront ? { front: 'en', back: 'es' } : { front: 'es', back: 'en' };
-      }
-      default: return { front: 'en', back: 'es' };
-    }
-  }
-
   private initializeSession(words: Word[], mode: PracticeMode, override?: keyof Word): void {
-    const fields = this.getFieldsForMode(mode, override);
-    const shuffled = [...words].sort(() => Math.random() - 0.5);
-    
+    const fields = getFieldsForMode(mode, override);
+    const shuffled = shuffleFisherYates(words);
+
     this._sessionWords.set(shuffled);
     this._currentIndex.set(0);
     this._backIndex.set(0);
@@ -102,9 +105,7 @@ export class FlashcardsService {
 
   shuffleWords(): void {
     const vocab = this.customVocabulary() ?? this.vocabularyService.vocabulary();
-    const mode = this.practiceMode();
-    const override = this.answerFieldOverride();
-    this.initializeSession(vocab, mode, override);
+    this.initializeSession(vocab, this.practiceMode(), this.answerFieldOverride());
   }
 
   setPracticeMode(mode: PracticeMode): void {
@@ -134,29 +135,37 @@ export class FlashcardsService {
     const backField = this._backField();
     const targetAnswers = String(currentWord[backField] || '').split('/').map(a => a.trim().toLowerCase());
     const isCorrect = targetAnswers.includes(this._input().trim().toLowerCase());
-    
+
     this._lastAttempt.set(this._input().trim());
     this._backIndex.set(this._currentIndex());
     this._result.set(isCorrect ? 'correct' : 'incorrect');
     this._isFlipped.set(true);
-    
+
     this.audioService.playFeedbackSound(isCorrect ? 'correct' : 'incorrect', this._isMuted());
 
     if (isCorrect) {
-      this._stats.update(prev => ({ ...prev, correct: prev.correct + 1, streak: prev.streak + 1 }));
-      this._unsolvedEn.update(prev => {
-        const next = new Set(prev);
-        next.delete(currentWord.en);
-        return next;
-      });
-      this._mistakesList.update(prev => prev.filter(m => m.en !== currentWord.en));
+      this.onCorrectAnswer(currentWord);
     } else {
-      this._stats.update(prev => ({ ...prev, mistakes: prev.mistakes + 1, streak: 0 }));
-      this._mistakesList.update(prev => [currentWord, ...prev.filter(m => m.en !== currentWord.en)]);
-      const randomInterval = Math.floor(Math.random() * 13) + 2;
-      this._reviewQueue.update(prev => [...prev, { ...currentWord, reviewTurn: this._sessionCounter() + randomInterval }]);
+      this.onIncorrectAnswer(currentWord);
     }
     this._sessionCounter.update(c => c + 1);
+  }
+
+  private onCorrectAnswer(word: Word): void {
+    this._stats.update(prev => ({ ...prev, correct: prev.correct + 1, streak: prev.streak + 1 }));
+    this._unsolvedEn.update(prev => {
+      const next = new Set(prev);
+      next.delete(word.en);
+      return next;
+    });
+    this._mistakesList.update(prev => prev.filter(m => m.en !== word.en));
+  }
+
+  private onIncorrectAnswer(word: Word): void {
+    this._stats.update(prev => ({ ...prev, mistakes: prev.mistakes + 1, streak: 0 }));
+    this._mistakesList.update(prev => [word, ...prev.filter(m => m.en !== word.en)]);
+    const randomInterval = Math.floor(Math.random() * 13) + 2;
+    this._reviewQueue.update(prev => [...prev, { ...word, reviewTurn: this._sessionCounter() + randomInterval }]);
   }
 
   reset(): void {
@@ -164,21 +173,22 @@ export class FlashcardsService {
     this._result.set('idle');
     this._input.set('');
 
-    let nextIndex = 0;
+    const nextIndex = this.pickNextWordIndex();
+    this._currentIndex.set(nextIndex);
+
+    const fields = getFieldsForMode(this.practiceMode(), this.answerFieldOverride());
+    this._frontField.set(fields.front);
+    this._backField.set(fields.back);
+  }
+
+  private pickNextWordIndex(): number {
     const nextReview = this._reviewQueue().find(i => i.reviewTurn <= this._sessionCounter());
     if (nextReview) {
       const idx = this._sessionWords().findIndex(v => v.en === nextReview.en);
-      nextIndex = idx !== -1 ? idx : Math.floor(Math.random() * this._sessionWords().length);
       this._reviewQueue.update(prev => prev.filter(i => i.en !== nextReview.en));
-    } else {
-      nextIndex = Math.floor(Math.random() * this._sessionWords().length);
+      return idx !== -1 ? idx : Math.floor(Math.random() * this._sessionWords().length);
     }
-    
-    this._currentIndex.set(nextIndex);
-    
-    const fields = this.getFieldsForMode(this.practiceMode(), this.answerFieldOverride());
-    this._frontField.set(fields.front);
-    this._backField.set(fields.back);
+    return Math.floor(Math.random() * this._sessionWords().length);
   }
 
   flipCard(): void {
@@ -188,5 +198,4 @@ export class FlashcardsService {
   setInput(value: string): void {
     this._input.set(value);
   }
-
 }

@@ -1,0 +1,187 @@
+import { Component, inject, computed, effect, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+import { FlashcardComponent } from '../../shared/components/flashcard/flashcard.component';
+import { InputAreaComponent } from '../../shared/components/input-area/input-area.component';
+import { SessionCompleteComponent } from '../../shared/components/session-complete/session-complete.component';
+import { FlashcardsService } from '../../core/services/flashcards.service';
+import { VocabularyService } from '../../core/services/vocabulary.service';
+import { Word, PracticeMode, View } from '../../core/models';
+
+@Component({
+  selector: 'app-practice',
+  standalone: true,
+  imports: [CommonModule, FlashcardComponent, InputAreaComponent, SessionCompleteComponent],
+  template: `
+    @if (isFinished()) {
+      <app-session-complete
+        [message]="completionMessage()"
+        buttonLabel="Regresar al Inicio"
+        (action)="goToDashboard()"
+      />
+    } @else {
+      <div class="flex flex-col items-center justify-center gap-5 w-full pt-0">
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4 shrink-0">
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-emerald-50 border border-emerald-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+            <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-emerald-500"></div>
+            <span class="text-[10px] md:text-sm font-bold text-emerald-700">{{ flashcardsService.stats().correct }} <span class="hidden md:inline">Correctas</span></span>
+          </div>
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-rose-50 border border-rose-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+            <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-rose-500"></div>
+            <span class="text-[10px] md:text-sm font-bold text-rose-700">{{ flashcardsService.stats().mistakes }} <span class="hidden md:inline">Errores</span></span>
+          </div>
+          <div class="px-3 md:px-5 py-1 md:py-2 bg-amber-50 border border-amber-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3">
+            <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-amber-500"></div>
+            <span class="text-[10px] md:text-sm font-bold text-amber-700 italic">{{ flashcardsService.stats().streak }} <span class="hidden md:inline">Racha</span></span>
+          </div>
+        </div>
+        
+        <div class="relative w-full max-w-[420px]">
+          <app-flashcard
+            [currentWord]="currentWord()!"
+            [wordOnBack]="wordOnBack()!"
+            [frontField]="frontField()"
+            [backField]="backField()"
+            [isFlipped]="isFlipped()"
+            [result]="getResultForFlashcard()"
+          />
+        </div>
+        
+        <app-input-area
+          [input]="input()"
+          (setInput)="inputChange($event)"
+          (handleSubmit)="handleSubmit()"
+          [isFlipped]="isFlipped()"
+          [result]="getResultForFlashcard()"
+          [lastAttempt]="lastAttempt()"
+          (onNext)="onNext()"
+          [placeholder]="placeholder()"
+        />
+      </div>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:keydown)': 'handleKeydown($event)'
+  }
+})
+export class PracticeComponent {
+  flashcardsService = inject(FlashcardsService);
+  vocabularyService = inject(VocabularyService);
+  router = inject(Router);
+  route = inject(ActivatedRoute);
+
+  currentWord = this.flashcardsService.currentWord;
+  wordOnBack = this.flashcardsService.wordOnBack;
+  frontField = this.flashcardsService.frontField;
+  backField = this.flashcardsService.backField;
+  isFlipped = this.flashcardsService.isFlipped;
+  result = this.flashcardsService.result;
+  stats = this.flashcardsService.stats;
+  input = this.flashcardsService.input;
+  lastAttempt = this.flashcardsService.lastAttempt;
+  isFinished = this.flashcardsService.isFinished;
+  isMuted = this.flashcardsService.isMuted;
+
+  inputChange = (val: string) => this.flashcardsService.setInput(val);
+  handleSubmit = () => this.flashcardsService.handleSubmit();
+  onNext = () => { this.flashcardsService.reset(); };
+
+  placeholder = computed(() => {
+    const view = this.route.snapshot.url.join('/');
+    if (view.includes('irregular/past')) return 'Escribe el pasado...';
+    if (view.includes('irregular/participle')) return 'Escribe el participio...';
+    return 'Responde...';
+  });
+
+  completionMessage = computed(() => {
+    const isMistakesPractice = this.route.snapshot.url.join('/').includes('mistakes/practice');
+    return isMistakesPractice
+      ? "Has resuelto todos tus errores pendientes, sigue practicando"
+      : "Has completado todas las palabras de esta sección.";
+  });
+
+  constructor() {
+    // Handle initial route synchronously (no HTTP delay now)
+    const initialPath = this.route.snapshot.url.join('/');
+    this.syncWithRoute(initialPath);
+
+    // Handle subsequent navigations
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      takeUntilDestroyed()
+    ).subscribe((event: NavigationEnd) => {
+      this.syncWithRoute(event.urlAfterRedirects);
+    });
+  }
+
+  private syncWithRoute(path: string): void {
+    const mode = this.getModeForRoute(path);
+    const override = this.getOverrideForRoute();
+
+    // Don't override custom vocabulary for mistakes practice
+    // it's already set by AppComponent.startMistakesPractice()
+    if (!path.includes('mistakes')) {
+      const vocab = this.getVocabularyForRoute(path);
+      if (vocab && vocab.length > 0) {
+        this.flashcardsService.setCustomVocabulary(vocab);
+      } else {
+        this.flashcardsService.setCustomVocabulary(null);
+      }
+    }
+
+    this.flashcardsService.setPracticeMode(mode);
+    this.flashcardsService.setAnswerFieldOverride(override);
+  }
+
+  private getVocabularyForRoute(path: string): Word[] | null {
+    const allVocab = this.vocabularyService.vocabulary();
+    
+    if (path.includes('practice/all')) return allVocab;
+    if (path.includes('verbs/regular')) return allVocab.filter(w => w.category === 'verbs-regular');
+    if (path.includes('verbs/irregular')) return allVocab.filter(w => w.category === 'verbs-irregular');
+    if (path.includes('animals')) return allVocab.filter(w => w.category === 'animals');
+    if (path.includes('kitchen/utensils')) return allVocab.filter(w => w.category === 'kitchen-utensils');
+    if (path.includes('kitchen/vegetables')) return allVocab.filter(w => w.category === 'kitchen-vegetables');
+    if (path.includes('kitchen/fruits')) return allVocab.filter(w => w.category === 'kitchen-fruits');
+    if (path.includes('kitchen/meats')) return allVocab.filter(w => w.category === 'kitchen-meats');
+    if (path.includes('kitchen/grains')) return allVocab.filter(w => w.category === 'kitchen-grains');
+    if (path.includes('mistakes/practice')) return null;
+    
+    return null;
+  }
+
+  private getModeForRoute(path: string): PracticeMode {
+    return 'en-es';
+  }
+
+  private getOverrideForRoute(): keyof Word | undefined {
+    const mode = this.route.snapshot.data['mode'] as string | undefined;
+    if (mode === 'past') return 'formPas';
+    if (mode === 'participle') return 'FormPart';
+    return undefined;
+  }
+
+  // Map the result type to what FlashcardComponent expects
+  getResultForFlashcard(): 'correct' | 'incorrect' | null {
+    const r = this.result();
+    if (r === 'idle') return null;
+    return r;
+  }
+
+  goToDashboard(): void {
+    this.router.navigate(['/']);
+}
+
+  handleKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' && this.flashcardsService.isFlipped()) {
+      this.flashcardsService.reset();
+    }
+    if (event.key === 'Escape') {
+      this.flashcardsService.reset();
+    }
+  }
+}

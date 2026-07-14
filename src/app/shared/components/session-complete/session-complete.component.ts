@@ -1,0 +1,40 @@
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { LucideAngularModule } from 'lucide-angular';
+import { RotateCcw } from 'lucide-angular';
+
+@Component({
+  selector: 'app-session-complete',
+  standalone: true,
+  imports: [LucideAngularModule],
+  template: `
+    <div class="flex flex-col items-center justify-center gap-8 py-12 px-6 text-center w-full max-w-md mx-auto">
+      <div class="w-24 h-24 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-xl shadow-emerald-100/50 animate-scale-in">
+        <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-3xl font-black text-blue-900 tracking-tight leading-tight">¡Logro Desbloqueado!</h2>
+        <p class="text-slate-500 font-bold uppercase tracking-widest text-[10px] bg-slate-100 px-4 py-2 rounded-full inline-block">Sesión Completa</p>
+        <p class="text-slate-600 font-medium text-lg leading-relaxed">{{ message() }}</p>
+      </div>
+      <button
+        (click)="action.emit()"
+        class="w-full bg-blue-600 text-white px-8 py-4 rounded-[24px] font-black text-sm uppercase tracking-widest shadow-xl shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all flex items-center justify-center gap-3"
+      >
+        <lucide-icon [img]="RotateCcw" class="w-5 h-5" />
+        {{ buttonLabel() }}
+      </button>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class SessionCompleteComponent {
+  message = input.required<string>();
+  buttonLabel = input('Regresar al Inicio');
+  action = output<void>();
+
+  RotateCcw = RotateCcw;
+}

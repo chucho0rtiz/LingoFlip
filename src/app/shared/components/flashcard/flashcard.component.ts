@@ -1,0 +1,107 @@
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Word } from '@app/core/models';
+
+@Component({
+  selector: 'app-flashcard',
+  standalone: true,
+  template: `
+    <div class="relative h-64 md:h-80 w-full max-w-[420px] [perspective:2000px] shrink-0">
+      <div class="relative w-full h-full [transform-style:preserve-3d] cursor-default"
+           [style.transform]="isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)'"
+           [style.transition]="'transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275)'">
+        
+        <!-- Front face -->
+        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center"
+             style="backface-visibility: hidden; z-index: {{ isFlipped() ? 0 : 1 }}">
+          <div class="absolute top-6 left-8">
+            <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-blue-50 text-[8px] md:text-[10px] font-bold text-blue-600 rounded-lg uppercase tracking-wider border border-blue-100">
+              {{ getTypeLabel(currentWord()) }}
+            </span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight">{{ getFrontText() }}</h2>
+        </div>
+
+        <!-- Back face -->
+        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white
+             {{ result() === 'correct' ? 'bg-emerald-500' : 'bg-rose-500' }}
+             border-white border-4"
+             style="backface-visibility: hidden; transform: rotateY(180deg); z-index: {{ isFlipped() ? 1 : 0 }}">
+          <div class="absolute top-6 left-8">
+            <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-white/20 text-[8px] md:text-[10px] font-bold text-white rounded-lg uppercase tracking-wider border border-white/20">
+              {{ getTypeLabel(wordOnBack()) }}
+            </span>
+          </div>
+          <h2 class="text-4xl md:text-6xl font-black tracking-tight">{{ getBackText() }}</h2>
+          @if (hasVerbForms()) {
+            <div class="mt-4 flex flex-col items-center gap-1">
+              <div class="flex gap-4">
+                @if (wordOnBack().formPas) {
+                  <div class="flex flex-col items-center">
+                    <span class="text-[8px] opacity-70 uppercase tracking-tighter">Past</span>
+                    <span class="text-sm font-bold">{{ wordOnBack().formPas }}</span>
+                  </div>
+                }
+                @if (wordOnBack().FormPart) {
+                  <div class="flex flex-col items-center">
+                    <span class="text-[8px] opacity-70 uppercase tracking-tighter">Participle</span>
+                    <span class="text-sm font-bold">{{ wordOnBack().FormPart }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <div class="mt-4 md:mt-8 bg-white/10 px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-white/20 text-[10px] md:text-xs font-bold uppercase tracking-widest"
+               [style.opacity]="isFlipped() ? 1 : 0"
+               [style.transform]="isFlipped() ? 'translateY(0)' : 'translateY(10px)'"
+               style="transition: opacity 0.3s, transform 0.3s">
+            {{ result() === 'correct' ? '\u00A1Excelente!' : '\u00A1Oops! Intenta de nuevo' }}
+          </div>
+        </div>
+      </div>
+
+      @if (isFlipped()) {
+        <div class="absolute -top-4 -right-2 md:-top-6 md:-right-6 px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-xs md:text-sm shadow-xl border-2 md:border-4 border-white z-10
+             {{ result() === 'correct' ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white' }}"
+             style="animation: badgeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)">
+          {{ result() === 'correct' ? '\u00A1Bien!' : 'Incorrecto' }}
+        </div>
+      }
+    </div>
+  `,
+  styles: [`
+    @keyframes badgeIn {
+      from { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      to { opacity: 1; transform: scale(1) rotate(12deg); }
+    }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class FlashcardComponent {
+  currentWord = input.required<Word>();
+  wordOnBack = input.required<Word>();
+  frontField = input.required<keyof Word>();
+  backField = input.required<keyof Word>();
+  isFlipped = input.required<boolean>();
+  result = input.required<'idle' | 'correct' | 'incorrect' | null>();
+
+  getTypeLabel(word: Word): string {
+    return word?.type?.split(/,\s*/).join(' / ') || 'WORD';
+  }
+
+  getFrontText(): string {
+    const word = this.currentWord();
+    const field = this.frontField();
+    return (word[field] as string) || '';
+  }
+
+  getBackText(): string {
+    const word = this.wordOnBack();
+    const field = this.backField();
+    return (word[field] as string) || '';
+  }
+
+  hasVerbForms(): boolean {
+    const w = this.wordOnBack();
+    return !!(w?.formPas || w?.FormPart);
+  }
+}

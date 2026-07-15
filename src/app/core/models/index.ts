@@ -80,7 +80,9 @@ export type View =
   | 'nature-list'
   | 'daily-life-list'
   | 'professional-list'
-  | 'travel-health-list';
+  | 'travel-health-list'
+  | 'pronouns-practice'
+  | 'pronouns-reference';
 
 export interface Word {
   en: string;

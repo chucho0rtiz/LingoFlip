@@ -158,6 +158,8 @@ export class AppComponent {
     'daily-life-list': { path: 'vocabulary/daily-life', label: 'VIDA DIARIA / LISTA' },
     'professional-list': { path: 'vocabulary/professional', label: 'PROFESIONAL Y EDUCACIÓN / LISTA' },
     'travel-health-list': { path: 'vocabulary/travel-health', label: 'VIAJES Y SALUD / LISTA' },
+    'pronouns-practice': { path: 'pronouns/practice', label: 'PRONOMBRES / PRACTICAR' },
+    'pronouns-reference': { path: 'pronouns/reference', label: 'PRONOMBRES / REFERENCIA' },
   };
 
   flashcardsService = inject(FlashcardsService);
@@ -175,7 +177,10 @@ export class AppComponent {
            !view.endsWith('-rules');
   });
 
-  isPracticeView = computed(() => this.currentView().includes('practice'));
+  isPracticeView = computed(() => {
+    const v = this.currentView();
+    return v.includes('practice') && !v.startsWith('pronouns');
+  });
 
   constructor() {
     this.router.events.pipe(

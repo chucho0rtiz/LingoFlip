@@ -110,6 +110,14 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
     ]
   },
   {
+    label: 'Pronombres Personales',
+    icon: 'Users',
+    items: [
+      { view: 'pronouns-reference', label: 'Referencia', icon: 'BookOpen', indent: 1 },
+      { view: 'pronouns-practice', label: 'Practicar', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
     label: 'Todos los Fallos',
     icon: 'AlertCircle',
     items: [

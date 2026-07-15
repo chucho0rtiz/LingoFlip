@@ -63,6 +63,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/vocabulary/vocabulary-list-wrapper.component').then(m => m.VocabularyListWrapperComponent) 
   },
 
+  // Pronouns
+  {
+    path: 'pronouns/practice',
+    loadComponent: () => import('./features/pronouns/pronouns-practice.component').then(m => m.PronounsPracticeComponent),
+  },
+  {
+    path: 'pronouns/reference',
+    loadComponent: () => import('./features/pronouns/pronouns-reference.component').then(m => m.PronounsReferenceComponent),
+  },
+
   // Redirect
   {
     path: '**',

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.lingoflip.lingoflip',
+  appId: 'com.lingoflip.app',
   appName: 'LingoFlip',
   webDir: 'dist/lingoflip-angular/browser'
 };

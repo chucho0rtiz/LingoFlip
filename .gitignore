@@ -37,8 +37,12 @@ yarn-error.log
 testem.log
 /typings
 
-# Capacitor native platform
+# Capacitor native platforms
 /android
+/ios
+
+# Capgo credentials (per-project, never commit)
+.capgo-credentials.json
 
 # System files
 .DS_Store

@@ -173,7 +173,8 @@ export class AppComponent {
 
   showMistakesColumn = computed(() => {
     const view = this.currentView();
-    return !view.includes('mistakes') && 
+    return view !== 'dashboard' &&
+           !view.includes('mistakes') && 
            view !== 'grammar-rules' &&
            view !== 'favorites' &&
            !view.endsWith('-list') && 

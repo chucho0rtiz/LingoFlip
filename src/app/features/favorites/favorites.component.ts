@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, ChangeDetectorRef, ChangeDetection
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Search, Plus, Star, ArrowLeft, AlertCircle } from 'lucide-angular';
+import { Search, Plus, Star, ArrowLeft } from 'lucide-angular';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { Word } from '@app/core/models';
@@ -13,24 +13,42 @@ import { Word } from '@app/core/models';
   imports: [CommonModule, LucideAngularModule],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
-      <div class="flex items-center justify-between mb-6">
+
+      <div class="flex items-center justify-between mb-5">
         <h1 class="text-xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">Mis Favoritos</h1>
         <div class="flex gap-2">
           <button
             (click)="showAddPanel.set(!showAddPanel())"
-            class="px-4 py-2 bg-blue-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md shadow-blue-100"
+            class="px-4 py-2 bg-blue-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all flex items-center gap-2 active:scale-95"
           >
             <lucide-icon [img]="Plus" class="w-3.5 h-3.5" />
             Agregar
           </button>
           <button
             (click)="startPractice()"
-            class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all flex items-center gap-2 shadow-md shadow-emerald-100"
+            [disabled]="allFavoriteWords().length === 0"
+            class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 active:scale-95"
+            [class.opacity-40]="allFavoriteWords().length === 0"
+            [class.hover:bg-emerald-700]="allFavoriteWords().length > 0"
+            [class.cursor-not-allowed]="allFavoriteWords().length === 0"
           >
             <lucide-icon [img]="Star" class="w-3.5 h-3.5" />
             Practicar
           </button>
         </div>
+      </div>
+
+      <div class="mb-4 relative group">
+        <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
+          <lucide-icon [img]="Search" class="w-4 h-4 text-slate-300 group-focus-within:text-blue-500 transition-colors dark:text-slate-500 dark:group-focus-within:text-blue-400" />
+        </div>
+        <input
+          type="text"
+          placeholder="Buscar en favoritos..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+          class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
+        />
       </div>
 
       @if (showAddPanel()) {
@@ -45,7 +63,7 @@ import { Word } from '@app/core/models';
               placeholder="Buscar palabra del vocabulario..."
               [value]="searchExisting()"
               (input)="searchExisting.set($any($event.target).value)"
-              class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 shadow-sm focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 dark:placeholder:text-slate-500"
+              class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
             />
           </div>
           @if (searchExisting().trim()) {
@@ -83,12 +101,12 @@ import { Word } from '@app/core/models';
               <input
                 #newEn
                 placeholder="Inglés"
-                class="flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none focus:border-blue-200 transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
+                class="flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
               />
               <input
                 #newEs
                 placeholder="Español"
-                class="flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none focus:border-blue-200 transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
+                class="flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
               />
               <button
                 (click)="addNewWord(newEn.value, newEs.value); newEn.value=''; newEs.value=''"
@@ -102,37 +120,29 @@ import { Word } from '@app/core/models';
       }
 
       @if (allFavoriteWords().length === 0) {
-        <div class="py-20 flex flex-col items-center justify-center text-center opacity-40">
-          <lucide-icon [img]="Star" class="w-12 h-12 text-slate-300 mb-4 dark:text-slate-600" />
-          <p class="text-sm font-bold text-slate-400 uppercase tracking-widest dark:text-slate-500">No tienes palabras favoritas</p>
-          <p class="text-xs text-slate-300 mt-2 dark:text-slate-600">Agrega palabras usando la estrella en las listas o tarjetas de práctica</p>
+        <div class="flex flex-col items-center justify-center py-24 text-center">
+          <lucide-icon [img]="Star" class="w-14 h-14 text-slate-200 mb-5 dark:text-slate-600" />
+          <p class="text-sm font-black text-slate-400 uppercase tracking-widest dark:text-slate-500">No hay favoritos todavía</p>
+          <p class="text-xs text-slate-400 mt-2 max-w-xs dark:text-slate-500">
+            Explora el vocabulario y guarda tus palabras favoritas tocando la estrella que aparece en cada palabra.
+          </p>
+        </div>
+      } @else if (filteredFavorites().length === 0) {
+        <div class="flex flex-col items-center justify-center py-24 text-center">
+          <lucide-icon [img]="Search" class="w-10 h-10 text-slate-200 mb-4 dark:text-slate-600" />
+          <p class="text-sm font-bold text-slate-400 dark:text-slate-500">No hay resultados para esta búsqueda</p>
         </div>
       } @else {
-        <div class="mb-4 relative group">
-          <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-                    <lucide-icon [img]="Search" class="w-4 h-4 text-slate-300 group-focus-within:text-blue-500 transition-colors dark:text-slate-500 dark:group-focus-within:text-blue-400" />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Buscar en favoritos..."
-            [value]="searchTerm()"
-            (input)="searchTerm.set($any($event.target).value)"
-            class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 shadow-sm focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500"
-          />
-        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-20">
           @for (word of filteredFavorites(); track word.en) {
-            <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all group dark:bg-slate-800 dark:border-slate-700">
-              <div class="flex justify-between items-start mb-3">
-                <div>
-                  <span class="text-xl font-black text-blue-900 block dark:text-blue-200">{{ word.en }}</span>
-                  <span class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] dark:text-slate-500">{{ word.type }}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest dark:text-blue-300">{{ word.es }}</span>
+            <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all relative overflow-hidden dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600">
+              <div class="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-blue-300 via-blue-400 to-blue-300 rounded-full opacity-50 dark:from-blue-700 dark:to-blue-500"></div>
+              <div class="pl-4">
+                <div class="flex items-start justify-between mb-1.5">
+                  <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ word.en }}</span>
                   <button
                     (click)="toggleFav(word)"
-                    class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors shrink-0 dark:hover:bg-yellow-900/20"
+                    class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors shrink-0 ml-2 dark:hover:bg-yellow-900/20"
                     [class.text-yellow-400]="storageService.isFavorite(word)"
                     [class.text-slate-200]="!storageService.isFavorite(word)"
                     [class.dark:text-slate-500]="!storageService.isFavorite(word)"
@@ -142,23 +152,27 @@ import { Word } from '@app/core/models';
                     </svg>
                   </button>
                 </div>
-              </div>
-              @if (word.formPas || word.FormPart) {
-                <div class="space-y-2 mt-2 pt-2 border-t border-slate-50 dark:border-slate-700">
-                  @if (word.formPas) {
-                    <div class="flex justify-between items-center text-xs">
-                      <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Pasado</span>
-                      <span class="text-blue-600 font-black dark:text-blue-400">{{ word.formPas }}</span>
-                    </div>
-                  }
-                  @if (word.FormPart) {
-                    <div class="flex justify-between items-center text-xs">
-                      <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Participio</span>
-                      <span class="text-blue-600 font-black dark:text-blue-400">{{ word.FormPart }}</span>
-                    </div>
-                  }
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300">{{ word.type }}</span>
+                  <span class="text-[11px] font-black text-blue-400 dark:text-blue-300">{{ word.es }}</span>
                 </div>
-              }
+                @if (word.formPas || word.FormPart) {
+                  <div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-700 space-y-1.5">
+                    @if (word.formPas) {
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Pasado</span>
+                        <span class="text-blue-600 font-black dark:text-blue-400">{{ word.formPas }}</span>
+                      </div>
+                    }
+                    @if (word.FormPart) {
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Participio</span>
+                        <span class="text-blue-600 font-black dark:text-blue-400">{{ word.FormPart }}</span>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
             </div>
           }
         </div>
@@ -233,5 +247,4 @@ export class FavoritesComponent {
   Plus = Plus;
   Star = Star;
   ArrowLeft = ArrowLeft;
-  AlertCircle = AlertCircle;
 }

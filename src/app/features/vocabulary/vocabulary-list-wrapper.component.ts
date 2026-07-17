@@ -1,6 +1,8 @@
 import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs/operators';
 import { VocabularyListComponent } from '../../shared/components/vocabulary-list/vocabulary-list.component';
 import { VocabularyService } from '../../core/services/vocabulary.service';
 import { Word } from '../../core/models';
@@ -22,6 +24,7 @@ const FOOD_SUBS: { id: string; label: string; category: CategoryValue }[] = [
   { id: 'fruits', label: 'Frutas', category: 'kitchen-fruits' },
   { id: 'meats', label: 'Carnes', category: 'kitchen-meats' },
   { id: 'grains', label: 'Granos', category: 'kitchen-grains' },
+  { id: 'food-drinks', label: 'Comidas y Bebidas', category: 'food-drinks' },
 ];
 
 const CATEGORY_ROUTES: RouteEntry[] = [
@@ -171,9 +174,21 @@ export class VocabularyListWrapperComponent {
   private route = inject(ActivatedRoute);
   private vocabularyService = inject(VocabularyService);
 
+  private currentSection = toSignal(
+    this.route.params.pipe(map(params => {
+      const s1 = params['section1'] as string | undefined;
+      const s2 = params['section2'] as string | undefined;
+      return s2 ? `${s1}/${s2}` : s1;
+    })),
+    { initialValue: this.route.snapshot.params['section1'] as string | undefined }
+  );
+
   routeConfig = computed(() => {
-    const url = this.route.snapshot.url.map(s => s.path).join('/');
-    return CATEGORY_ROUTES.find(r => url.includes(r.pattern));
+    const section = this.currentSection();
+    if (!section) return undefined;
+    return CATEGORY_ROUTES.find(
+      r => r.pattern.startsWith('vocabulary/') && r.pattern.slice('vocabulary/'.length) === section
+    );
   });
 
   listItems = computed(() => {
@@ -182,7 +197,7 @@ export class VocabularyListWrapperComponent {
 
     if (config.isGroup && config.subCategories) {
       return this.vocabularyService.vocabulary().filter(w =>
-        w.category && config.subCategories!.some(sc => sc.id === 'all' || sc.category === w.category)
+        w.category && config.subCategories!.some(sc => sc.category === w.category)
       );
     }
     return this.vocabularyService.vocabulary().filter(w => w.category === config.category);

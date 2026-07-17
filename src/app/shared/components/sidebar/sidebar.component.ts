@@ -6,7 +6,7 @@ import {
   RotateCcw, LayoutDashboard, Languages, BookText, BookOpen, Dumbbell,
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
-  Mountain, Sun, Briefcase, Plane, ChefHat, Users
+  Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star
 } from 'lucide-angular';
 import { NavItemComponent } from './nav-item.component';
 
@@ -16,7 +16,7 @@ const ICONS: Record<string, any> = {
   RotateCcw, LayoutDashboard, Languages, BookText, BookOpen, Dumbbell,
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
-  Mountain, Sun, Briefcase, Plane, ChefHat, Users,
+  Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star,
 };
 
 function icon(name: string): any {

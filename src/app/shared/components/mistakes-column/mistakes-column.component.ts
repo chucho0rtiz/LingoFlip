@@ -34,7 +34,7 @@ import { Word } from '@app/core/models';
               <div class="p-4 bg-white rounded-2xl border border-rose-100/50 shadow-sm flex flex-col gap-1 hover:border-rose-200 transition-all cursor-default dark:bg-slate-800 dark:border-rose-800/30 dark:hover:border-rose-700">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-black text-slate-800 dark:text-slate-200">{{ m.en }}</span>
-                  <span class="text-[8px] font-bold text-rose-400 uppercase tracking-widest leading-none">{{ m.type }}</span>
+                  <span class="text-[8px] font-bold text-rose-400 uppercase tracking-widest leading-none dark:text-rose-300">{{ m.type }}</span>
                 </div>
                 <div class="h-px w-full bg-rose-50 my-1 dark:bg-rose-800/20"></div>
                 <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider dark:text-rose-400">{{ m.es }}</span>

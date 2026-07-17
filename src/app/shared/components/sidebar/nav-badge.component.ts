@@ -11,8 +11,10 @@ import { CommonModule } from '@angular/common';
         'bg-white/20': active(),
         'text-white': active(),
         'bg-rose-500': !active(),
+        'dark:bg-rose-600': !active(),
         'shadow-sm': !active(),
-        'shadow-rose-200': !active()
+        'shadow-rose-200': !active(),
+        'dark:shadow-rose-900/30': !active()
       }">
       {{ badge() }}
     </span>

@@ -1,5 +1,8 @@
 {
     "$schema": "https://opencode.ai/config.json",
+    "skills": {
+        "paths": [".opencode/skills"]
+    },
     "mcp": {
         "context7": {
             "type": "remote",
@@ -17,6 +20,13 @@
             "command": ["npx", "@testsprite/testsprite-mcp@latest"],
             "environment": {
                 "API_KEY": "sk-user-IU0JxYWhW6Cr0nAi3-dCIFn-lukCqcjlsTnygTwz0D_54nbETRBg-aFvpY1f2MtxAB8VyU3QLkqiEYQFwCex1HOyThFi47sCSREXe140MFAzcwGDRT_cXABER-hfq71mStU"
+            }
+        },
+        "deepl": {
+            "type": "local",
+            "command": ["npx", "-y", "deepl-mcp-server"],
+            "environment": {
+                "DEEPL_API_KEY": "3e92704d-4c01-49cc-8832-421257595a90:fx"
             }
         }
     }

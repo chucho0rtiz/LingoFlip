@@ -25,7 +25,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
           <p class="text-xs font-bold text-slate-700 dark:text-slate-300">They <span class="text-blue-600">are</span> home</p>
         </div>
       </div>
-      <div class="p-5 bg-rose-50/50 dark:bg-rose-950/20 rounded-2xl border border-rose-100">
+      <div class="p-5 bg-rose-50/50 dark:bg-rose-950/20 rounded-2xl border border-rose-100 dark:border-rose-800/30">
         <span class="text-[10px] font-black text-rose-500 block mb-2 uppercase tracking-widest">Negativo (-)</span>
         <div class="space-y-1">
           <p class="text-xs font-bold text-slate-700 dark:text-slate-300">I <span class="text-rose-500">am not</span> sad</p>
@@ -33,7 +33,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
           <p class="text-xs font-bold text-slate-700 dark:text-slate-300">We <span class="text-rose-500">aren't</span> late</p>
         </div>
       </div>
-      <div class="p-5 bg-amber-50/50 dark:bg-amber-950/20 rounded-2xl border border-amber-100">
+      <div class="p-5 bg-amber-50/50 dark:bg-amber-950/20 rounded-2xl border border-amber-100 dark:border-amber-800/30">
         <span class="text-[10px] font-black text-amber-500 block mb-2 uppercase tracking-widest">Pregunta (?)</span>
         <div class="space-y-1">
           <p class="text-xs font-bold text-slate-700 dark:text-slate-300"><span class="text-amber-600">Am</span> I late?</p>
@@ -80,7 +80,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
 
   <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">
     <div class="flex items-center gap-3 mb-6">
-      <div class="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-100">
+      <div class="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-100 dark:shadow-emerald-900/30">
         <lucide-icon [img]="Zap" class="w-5 h-5" />
       </div>
       <h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#3. Presente Progresivo (Ahora)</h4>
@@ -96,7 +96,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
           <p class="text-sm font-bold text-slate-700 dark:text-slate-300">It is <span class="text-emerald-600">raining</span></p>
         </div>
       </div>
-      <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 dark:border-slate-700">
+      <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 dark:border-slate-700 dark:bg-slate-800/50">
         <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase mb-3">Reglas del -ING</h5>
         <div class="space-y-2">
           <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">General:</span><span class="text-blue-600">+ing (playing)</span></div>

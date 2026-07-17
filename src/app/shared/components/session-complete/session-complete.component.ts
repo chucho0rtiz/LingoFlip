@@ -1,6 +1,6 @@
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
-import { RotateCcw } from 'lucide-angular';
+import { RotateCcw, RefreshCcw } from 'lucide-angular';
 
 @Component({
   selector: 'app-session-complete',
@@ -16,10 +16,19 @@ import { RotateCcw } from 'lucide-angular';
         </div>
       </div>
       <div class="space-y-4">
-        <h2 class="text-3xl font-black text-blue-900 tracking-tight leading-tight dark:text-blue-300">¡Logro Desbloqueado!</h2>
+        <h2 class="text-3xl font-black text-blue-900 tracking-tight leading-tight dark:text-blue-300">{{ title() }}</h2>
         <p class="text-slate-500 font-bold uppercase tracking-widest text-[10px] bg-slate-100 px-4 py-2 rounded-full inline-block dark:bg-slate-800 dark:text-slate-400">Sesión Completa</p>
         <p class="text-slate-600 font-medium text-lg leading-relaxed dark:text-slate-400">{{ message() }}</p>
       </div>
+      @if (showRestart()) {
+        <button
+          (click)="restart.emit()"
+          class="w-full bg-emerald-600 text-white px-8 py-4 rounded-[24px] font-black text-sm uppercase tracking-widest shadow-xl shadow-emerald-200 hover:bg-emerald-700 active:scale-95 transition-all flex items-center justify-center gap-3 dark:bg-emerald-500 dark:shadow-emerald-900/30 dark:hover:bg-emerald-600"
+        >
+          <lucide-icon [img]="RefreshCcw" class="w-5 h-5" />
+          {{ restartLabel() }}
+        </button>
+      }
       <button
         (click)="action.emit()"
         class="w-full bg-blue-600 text-white px-8 py-4 rounded-[24px] font-black text-sm uppercase tracking-widest shadow-xl shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all flex items-center justify-center gap-3 dark:bg-blue-500 dark:shadow-blue-900/30 dark:hover:bg-blue-600"
@@ -34,7 +43,12 @@ import { RotateCcw } from 'lucide-angular';
 export class SessionCompleteComponent {
   message = input.required<string>();
   buttonLabel = input('Regresar al Inicio');
+  title = input('¡Logro Desbloqueado!');
+  showRestart = input(false);
+  restartLabel = input('Volver a Comenzar');
   action = output<void>();
+  restart = output<void>();
 
   RotateCcw = RotateCcw;
+  RefreshCcw = RefreshCcw;
 }

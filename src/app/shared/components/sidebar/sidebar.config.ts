@@ -19,6 +19,14 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
   { view: 'practice-all', label: 'Practica General', icon: 'Languages' },
   { view: 'grammar-rules', label: 'Reglas Gramaticales', icon: 'BookOpen' },
   {
+    label: 'Palabras Favoritas',
+    icon: 'Star',
+    items: [
+      { view: 'favorites', label: 'Mis Favoritos', icon: 'Star', indent: 1 },
+      { view: 'favorites-practice', label: 'Practicar', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
     label: 'Verbos',
     icon: 'BookText',
     items: [

@@ -56,7 +56,7 @@ type TabId = 'basics' | 'present' | 'past' | 'future' | 'perfect' | 'modals';
         <div class="h-64 flex items-center justify-center">
           <div class="text-center">
             <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-3 dark:bg-blue-900/30">
-              <lucide-icon [img]="Globe" class="w-5 h-5 text-blue-400" />
+              <lucide-icon [img]="Globe" class="w-5 h-5 text-blue-400 dark:text-blue-500" />
             </div>
             <p class="text-xs font-bold text-slate-400 uppercase tracking-widest dark:text-slate-500">Selecciona una pestaña para comenzar</p>
           </div>

@@ -19,7 +19,7 @@ import { Globe, BookOpen, Zap } from 'lucide-angular';
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       @for (p of pronouns; track p.en) {
         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 dark:border-slate-700 text-center">
-          <p class="text-sm font-black text-blue-600">{{ p.en }}</p>
+          <p class="text-sm font-black text-blue-600 dark:text-blue-400">{{ p.en }}</p>
           <p class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase">{{ p.es }}</p>
         </div>
       }
@@ -68,10 +68,10 @@ import { Globe, BookOpen, Zap } from 'lucide-angular';
       </div>
       <div class="flex flex-col gap-2 shrink-0">
         <div class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl shadow-sm border border-amber-200">
-          <p class="text-xs font-black text-slate-800"><span class="text-amber-500">Blue</span> car</p>
+          <p class="text-xs font-black text-slate-800 dark:text-slate-200"><span class="text-amber-500">Blue</span> car</p>
         </div>
         <div class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl shadow-sm border border-amber-200">
-          <p class="text-xs font-black text-slate-800"><span class="text-amber-500">Fast</span> runner</p>
+          <p class="text-xs font-black text-slate-800 dark:text-slate-200"><span class="text-amber-500">Fast</span> runner</p>
         </div>
       </div>
     </div>

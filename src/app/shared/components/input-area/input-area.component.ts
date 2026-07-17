@@ -36,7 +36,7 @@ import { ArrowRight, RotateCcw } from 'lucide-angular';
             (click)="onNext.emit()"
             class="h-14 md:h-16 bg-blue-950 text-white rounded-2xl md:rounded-[28px] font-black uppercase text-[10px] md:text-xs tracking-widest hover:bg-slate-900 shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 group dark:bg-blue-950 dark:hover:bg-slate-800"
           >
-            <lucide-icon [img]="RotateCcw" class="w-4 h-4 group-hover:rotate-[-45deg] transition-transform duration-500 text-blue-400" />
+            <lucide-icon [img]="RotateCcw" class="w-4 h-4 group-hover:rotate-[-45deg] transition-transform duration-500 text-blue-400 dark:text-blue-300" />
             Siguiente
           </button>
           <div class="h-14 md:h-16 px-4 md:px-6 bg-white border-2 border-dashed rounded-2xl md:rounded-[28px] flex flex-col justify-center transition-all dark:bg-slate-800

@@ -1,5 +1,6 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, inject, computed, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Word } from '@app/core/models';
+import { StorageService } from '@app/core/services/storage.service';
 
 @Component({
   selector: 'app-flashcard',
@@ -17,6 +18,17 @@ import { Word } from '@app/core/models';
               {{ getTypeLabel(currentWord()) }}
             </span>
           </div>
+          <button
+            (click)="toggleFav($event)"
+            class="absolute top-6 right-8 w-8 h-8 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
+            [class.text-yellow-400]="favoriteEnSet().has(currentWord().en)"
+            [class.text-slate-200]="!favoriteEnSet().has(currentWord().en)"
+            [class.dark:text-slate-500]="!favoriteEnSet().has(currentWord().en)"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </button>
           <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight dark:text-blue-200">{{ getFrontText() }}</h2>
         </div>
 
@@ -81,6 +93,24 @@ export class FlashcardComponent {
   backField = input.required<keyof Word>();
   isFlipped = input.required<boolean>();
   result = input.required<'idle' | 'correct' | 'incorrect' | null>();
+
+  private storageService = inject(StorageService);
+  private cdr = inject(ChangeDetectorRef);
+
+  favoriteEnSet = computed(() => {
+    const favs = this.storageService.favorites();
+    const custom = this.storageService.customFavorites();
+    return new Set([...favs, ...custom].map(w => w.en));
+  });
+
+  toggleFav(event: MouseEvent): void {
+    event.stopPropagation();
+    const word = this.currentWord();
+    if (word) {
+      this.storageService.toggleFavorite(word);
+      this.cdr.markForCheck();
+    }
+  }
 
   getTypeLabel(word: Word): string {
     return word?.type?.split(/,\s*/).join(' / ') || 'WORD';

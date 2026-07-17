@@ -48,6 +48,7 @@ export class FlashcardsService {
   private _result = signal<'idle' | 'correct' | 'incorrect'>('idle');
   private _stats = signal<Stats>({ correct: 0, mistakes: 0, streak: 0, total: 0 });
   private _isMuted = signal(false);
+  private _recentIndices = signal<number[]>([]);
 
   readonly sessionWords = this._sessionWords.asReadonly();
   readonly currentIndex = this._currentIndex.asReadonly();
@@ -61,6 +62,7 @@ export class FlashcardsService {
   readonly result = this._result.asReadonly();
   readonly stats = this._stats.asReadonly();
   readonly isMuted = this._isMuted.asReadonly();
+  readonly recentIndices = this._recentIndices.asReadonly();
 
   readonly currentWord = computed(() =>
     this._sessionWords()[this._currentIndex()] ?? this._sessionWords()[0]
@@ -169,9 +171,9 @@ export class FlashcardsService {
   }
 
   reset(): void {
-    this._isFlipped.set(false);
-    this._result.set('idle');
-    this._input.set('');
+    if (this._currentIndex() >= 0) {
+      this.pushRecent(this._currentIndex());
+    }
 
     const nextIndex = this.pickNextWordIndex();
     this._currentIndex.set(nextIndex);
@@ -179,16 +181,46 @@ export class FlashcardsService {
     const fields = getFieldsForMode(this.practiceMode(), this.answerFieldOverride());
     this._frontField.set(fields.front);
     this._backField.set(fields.back);
+
+    this._isFlipped.set(false);
+
+    setTimeout(() => {
+      this._result.set('idle');
+      this._input.set('');
+    }, 400);
+  }
+
+  pushRecent(index: number): void {
+    this._recentIndices.update(prev => {
+      const next = [...prev, index];
+      return next.slice(-6);
+    });
   }
 
   private pickNextWordIndex(): number {
+    const sessionWords = this._sessionWords();
+    const total = sessionWords.length;
+    if (total === 0) return 0;
+
     const nextReview = this._reviewQueue().find(i => i.reviewTurn <= this._sessionCounter());
     if (nextReview) {
-      const idx = this._sessionWords().findIndex(v => v.en === nextReview.en);
+      const idx = sessionWords.findIndex(v => v.en === nextReview.en);
       this._reviewQueue.update(prev => prev.filter(i => i.en !== nextReview.en));
-      return idx !== -1 ? idx : Math.floor(Math.random() * this._sessionWords().length);
+      if (idx !== -1) return idx;
     }
-    return Math.floor(Math.random() * this._sessionWords().length);
+
+    const recent = this._recentIndices();
+    const currentIdx = this._currentIndex();
+    const excluded = new Set(recent);
+    if (currentIdx >= 0) excluded.add(currentIdx);
+
+    const available = Array.from({ length: total }, (_, i) => i).filter(i => !excluded.has(i));
+
+    if (available.length === 0) {
+      return Math.floor(Math.random() * total);
+    }
+
+    return available[Math.floor(Math.random() * available.length)];
   }
 
   flipCard(): void {

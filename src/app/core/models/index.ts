@@ -82,12 +82,14 @@ export type View =
   | 'professional-list'
   | 'travel-health-list'
   | 'pronouns-practice'
-  | 'pronouns-reference';
+  | 'pronouns-reference'
+  | 'favorites'
+  | 'favorites-practice';
 
 export interface Word {
   en: string;
   es: string;
-  type: string;
+  type?: string;
   category?: 'verbs-regular' | 'verbs-irregular' | 'animals'
     | 'kitchen-utensils' | 'kitchen-vegetables' | 'kitchen-fruits' | 'kitchen-meats' | 'kitchen-grains'
     | 'phrasal-verbs' | 'modal-verbs'

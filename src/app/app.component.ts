@@ -50,7 +50,7 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
         
         <main class="flex-1 relative flex flex-col overflow-y-auto select-text custom-scrollbar">
           <div class="w-full max-w-4xl mx-auto px-5 pt-3 shrink-0">
-            <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em]">
+            <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em] dark:text-blue-300">
               {{ getViewPath() }}
             </span>
           </div>
@@ -160,6 +160,8 @@ export class AppComponent {
     'travel-health-list': { path: 'vocabulary/travel-health', label: 'VIAJES Y SALUD / LISTA' },
     'pronouns-practice': { path: 'pronouns/practice', label: 'PRONOMBRES / PRACTICAR' },
     'pronouns-reference': { path: 'pronouns/reference', label: 'PRONOMBRES / REFERENCIA' },
+    'favorites': { path: 'favorites', label: 'FAVORITOS' },
+    'favorites-practice': { path: 'favorites/practice', label: 'FAVORITOS / PRACTICA' },
   };
 
   flashcardsService = inject(FlashcardsService);
@@ -173,6 +175,7 @@ export class AppComponent {
     const view = this.currentView();
     return !view.includes('mistakes') && 
            view !== 'grammar-rules' &&
+           view !== 'favorites' &&
            !view.endsWith('-list') && 
            !view.endsWith('-rules');
   });

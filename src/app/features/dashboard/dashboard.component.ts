@@ -80,7 +80,7 @@ const SECTION_ICONS: Record<string, any> = {
                 @if (secPct > 0) {
                   <span class="text-xs font-black text-blue-600 dark:text-blue-400">{{ secPct }}%</span>
                 }
-                <lucide-icon [img]="isSectionOpen(section.name) ? ChevronDown : ChevronRight" class="w-4 h-4 text-slate-400" />
+                <lucide-icon [img]="isSectionOpen(section.name) ? ChevronDown : ChevronRight" class="w-4 h-4 text-slate-400 dark:text-slate-500" />
               </div>
             </button>
 

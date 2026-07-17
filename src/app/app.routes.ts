@@ -63,6 +63,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/vocabulary/vocabulary-list-wrapper.component').then(m => m.VocabularyListWrapperComponent) 
   },
 
+  // Favorites
+  {
+    path: 'favorites',
+    loadComponent: () => import('./features/favorites/favorites.component').then(m => m.FavoritesComponent)
+  },
+  {
+    path: 'favorites/practice',
+    loadComponent: () => import('./features/favorites/favorites-practice.component').then(m => m.FavoritesPracticeComponent)
+  },
+
   // Pronouns
   {
     path: 'pronouns/practice',

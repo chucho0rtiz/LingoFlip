@@ -14,19 +14,6 @@ import { PracticeComponent } from '../practice/practice.component';
   imports: [CommonModule, LucideAngularModule, PracticeComponent],
   template: `
     <div class="flex flex-col w-full">
-      <div class="flex items-center gap-3 mb-4">
-        <button
-          (click)="goToFavorites()"
-          class="w-9 h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 shadow-sm hover:bg-slate-50 transition-all dark:bg-slate-800 dark:border-slate-700"
-        >
-          <lucide-icon [img]="ArrowLeft" class="w-4 h-4 text-slate-500 dark:text-slate-400" />
-        </button>
-        <div>
-          <h1 class="text-lg font-black text-blue-900 dark:text-blue-300">Practicar Favoritos</h1>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider dark:text-slate-500">Palabras favoritas</p>
-        </div>
-      </div>
-
       @if (isEmpty()) {
         <div class="flex flex-col items-center justify-center min-h-[60vh] px-4">
           <lucide-icon [img]="Star" class="w-16 h-16 text-slate-300 mb-6 dark:text-slate-600" />

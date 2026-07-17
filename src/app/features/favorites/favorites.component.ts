@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, ChangeDetectorRef, ChangeDetection
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Search, Plus, Star, ArrowLeft } from 'lucide-angular';
+import { Search, Plus, Star, ArrowLeft, X } from 'lucide-angular';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { Word } from '@app/core/models';
@@ -47,8 +47,16 @@ import { Word } from '@app/core/models';
           placeholder="Buscar en favoritos..."
           [value]="searchTerm()"
           (input)="searchTerm.set($any($event.target).value)"
-          class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
+           class="w-full bg-white border border-blue-50 rounded-xl py-3 pl-12 pr-12 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
         />
+        @if (searchTerm()) {
+          <button
+            (click)="searchTerm.set('')"
+            class="absolute inset-y-0 right-5 flex items-center text-slate-300 hover:text-slate-500 transition-colors dark:text-slate-500 dark:hover:text-slate-300"
+          >
+            <lucide-icon [img]="X" class="w-4 h-4" />
+          </button>
+        }
       </div>
 
       @if (showAddPanel()) {
@@ -63,8 +71,16 @@ import { Word } from '@app/core/models';
               placeholder="Buscar palabra del vocabulario..."
               [value]="searchExisting()"
               (input)="searchExisting.set($any($event.target).value)"
-              class="w-full bg-white border border-blue-50 rounded-[24px] py-3 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
+               class="w-full bg-white border border-blue-50 rounded-xl py-3 pl-12 pr-12 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 dark:placeholder:text-slate-500 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
             />
+            @if (searchExisting()) {
+              <button
+                (click)="searchExisting.set('')"
+                class="absolute inset-y-0 right-5 flex items-center text-slate-300 hover:text-slate-500 transition-colors dark:text-slate-500 dark:hover:text-slate-300"
+              >
+                <lucide-icon [img]="X" class="w-4 h-4" />
+              </button>
+            }
           </div>
           @if (searchExisting().trim()) {
             <div class="mb-4 max-h-40 overflow-y-auto custom-scrollbar space-y-1">
@@ -247,4 +263,5 @@ export class FavoritesComponent {
   Plus = Plus;
   Star = Star;
   ArrowLeft = ArrowLeft;
+  X = X;
 }

@@ -28,7 +28,7 @@ import { Word, PracticeMode, View } from '../../core/models';
         (restart)="onRestart()"
       />
     } @else {
-      <div class="flex flex-col items-center justify-center gap-5 w-full pt-0">
+      <div class="flex flex-col items-center justify-center gap-5 w-full pt-8">
         <div aria-live="polite" class="flex flex-wrap justify-center gap-2 md:gap-4 shrink-0">
           <div class="px-3 md:px-5 py-1 md:py-2 bg-emerald-50 border border-emerald-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 dark:bg-emerald-900/20 dark:border-emerald-800/30">
             <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-emerald-500"></div>
@@ -55,16 +55,18 @@ import { Word, PracticeMode, View } from '../../core/models';
           />
         </div>
         
-        <app-input-area
-          [input]="input()"
-          (setInput)="inputChange($event)"
-          (handleSubmit)="handleSubmit()"
-          [isFlipped]="isFlipped()"
-          [result]="getResultForFlashcard()"
-          [lastAttempt]="lastAttempt()"
-          (onNext)="onNext()"
-          [placeholder]="placeholder()"
-        />
+        <div class="w-full max-w-[420px]">
+          <app-input-area
+            [input]="input()"
+            (setInput)="inputChange($event)"
+            (handleSubmit)="handleSubmit()"
+            [isFlipped]="isFlipped()"
+            [result]="getResultForFlashcard()"
+            [lastAttempt]="lastAttempt()"
+            (onNext)="onNext()"
+            [placeholder]="placeholder()"
+          />
+        </div>
       </div>
     }
   `,

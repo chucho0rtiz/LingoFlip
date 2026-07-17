@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, effect, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -48,7 +48,7 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
           </div>
         }
         
-        <main class="flex-1 relative flex flex-col overflow-y-auto select-text custom-scrollbar">
+        <main #scrollContainer class="flex-1 relative flex flex-col overflow-y-auto select-text custom-scrollbar">
           <div class="w-full max-w-4xl mx-auto px-5 pt-3 shrink-0">
             <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em] dark:text-blue-300">
               {{ getViewPath() }}
@@ -168,6 +168,8 @@ export class AppComponent {
   storageService = inject(StorageService);
   router = inject(Router);
 
+  @ViewChild('scrollContainer', { static: true }) scrollContainer!: ElementRef<HTMLElement>;
+
   isSidebarOpen = signal(false);
   currentView = signal<View>('dashboard');
 
@@ -192,6 +194,7 @@ export class AppComponent {
       takeUntilDestroyed()
     ).subscribe((event: NavigationEnd) => {
       this.currentView.set(this.extractViewFromUrl(event.urlAfterRedirects));
+      this.scrollContainer.nativeElement.scrollTo(0, 0);
     });
 
     effect(() => {

@@ -17,47 +17,49 @@ interface SubFilter {
   imports: [CommonModule, LucideAngularModule],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
-      <div class="flex flex-col gap-4 mb-8">
-        <div class="relative group">
-          <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-            <lucide-icon [img]="Search" class="w-4 h-4 text-slate-300 group-focus-within:text-blue-500 transition-colors dark:text-slate-500 dark:group-focus-within:text-blue-400" />
+      <div class="sticky top-0 z-20 -mx-5 px-5 pt-4 pb-4 mb-4 bg-[#F0F9FF] dark:bg-slate-950">
+        <div class="flex flex-col gap-4">
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
+              <lucide-icon [img]="Search" class="w-4 h-4 text-slate-300 group-focus-within:text-blue-500 transition-colors dark:text-slate-500 dark:group-focus-within:text-blue-400" />
+            </div>
+            <input
+              type="text"
+              maxlength="120"
+              placeholder="Buscar por palabra, traducción, pasado o participio..."
+              [value]="searchTerm()"
+              (input)="searchTerm.set($any($event.target).value)"
+              class="w-full bg-white border border-blue-50 rounded-[24px] py-4 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:shadow-slate-900/50 dark:focus:border-blue-600"
+            />
           </div>
-          <input
-            type="text"
-            maxlength="120"
-            placeholder="Buscar por palabra, traducción, pasado o participio..."
-            [value]="searchTerm()"
-            (input)="searchTerm.set($any($event.target).value)"
-            class="w-full bg-white border border-blue-50 rounded-[24px] py-4 pl-12 pr-6 text-sm font-bold text-slate-800 placeholder:text-slate-300 shadow-sm focus:shadow-xl focus:shadow-blue-50 focus:border-blue-200 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:shadow-slate-900/50 dark:focus:border-blue-600"
-          />
-        </div>
 
-        @if (showSubFilters()) {
-          <div class="flex flex-wrap gap-2 justify-center">
-            @for (filter of subFilters(); track filter.id) {
-              <button
-                (click)="activeFilter.set(filter.id)"
-                class="px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all"
-                [class.bg-blue-600]="activeFilter() === filter.id"
-                [class.text-white]="activeFilter() === filter.id"
-                [class.ring-2]="activeFilter() === filter.id"
-                [class.ring-blue-200]="activeFilter() === filter.id"
-                [class.dark:ring-blue-600]="activeFilter() === filter.id"
-                [class.bg-white]="activeFilter() !== filter.id"
-                [class.dark:bg-slate-800]="activeFilter() !== filter.id"
-                [class.text-slate-400]="activeFilter() !== filter.id"
-                [class.dark:text-slate-400]="activeFilter() !== filter.id"
-                [class.hover:bg-slate-50]="activeFilter() !== filter.id"
-                [class.dark:hover:bg-slate-700]="activeFilter() !== filter.id"
-                [class.border]="activeFilter() !== filter.id"
-                [class.border-slate-100]="activeFilter() !== filter.id"
-                [class.dark:border-slate-600]="activeFilter() !== filter.id"
-              >
-                {{ filter.label }}
-              </button>
-            }
-          </div>
-        }
+          @if (showSubFilters()) {
+            <div class="flex flex-wrap gap-2 justify-center">
+              @for (filter of subFilters(); track filter.id) {
+                <button
+                  (click)="activeFilter.set(filter.id)"
+                  class="px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all"
+                  [class.bg-blue-600]="activeFilter() === filter.id"
+                  [class.text-white]="activeFilter() === filter.id"
+                  [class.ring-2]="activeFilter() === filter.id"
+                  [class.ring-blue-200]="activeFilter() === filter.id"
+                  [class.dark:ring-blue-600]="activeFilter() === filter.id"
+                  [class.bg-white]="activeFilter() !== filter.id"
+                  [class.dark:bg-slate-800]="activeFilter() !== filter.id"
+                  [class.text-slate-400]="activeFilter() !== filter.id"
+                  [class.dark:text-slate-400]="activeFilter() !== filter.id"
+                  [class.hover:bg-slate-50]="activeFilter() !== filter.id"
+                  [class.dark:hover:bg-slate-700]="activeFilter() !== filter.id"
+                  [class.border]="activeFilter() !== filter.id"
+                  [class.border-slate-100]="activeFilter() !== filter.id"
+                  [class.dark:border-slate-600]="activeFilter() !== filter.id"
+                >
+                  {{ filter.label }}
+                </button>
+              }
+            </div>
+          }
+        </div>
       </div>
 
       @if (filteredItems().length === 0) {

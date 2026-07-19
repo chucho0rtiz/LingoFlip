@@ -42,8 +42,13 @@ import { StorageService } from '@app/core/services/storage.service';
             </span>
           </div>
           <h2 class="text-4xl md:text-6xl font-black tracking-tight">{{ getBackText() }}</h2>
+          @if (showSpanishTranslation()) {
+            <div class="mt-2">
+              <span class="text-sm md:text-base opacity-80 font-bold">{{ wordOnBack().es }}</span>
+            </div>
+          }
           @if (hasVerbForms()) {
-            <div class="mt-4 flex flex-col items-center gap-1">
+            <div class="mt-3 flex flex-col items-center gap-1">
               <div class="flex gap-4">
                 @if (wordOnBack().formPas) {
                   <div class="flex flex-col items-center">
@@ -93,6 +98,7 @@ export class FlashcardComponent {
   backField = input.required<keyof Word>();
   isFlipped = input.required<boolean>();
   result = input.required<'idle' | 'correct' | 'incorrect' | null>();
+  showSpanishTranslation = input(false);
 
   private storageService = inject(StorageService);
   private cdr = inject(ChangeDetectorRef);

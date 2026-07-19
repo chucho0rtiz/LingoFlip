@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
 import { StorageService } from '@app/core/services/storage.service';
-import { Search, AlertCircle, X } from 'lucide-angular';
+import { Search, AlertCircle, X, ChevronLeft, ChevronRight } from 'lucide-angular';
 
 interface SubFilter {
   id: string;
@@ -17,6 +17,9 @@ interface SubFilter {
   imports: [CommonModule, LucideAngularModule],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
+      <div class="text-center mb-4">
+        <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">{{ title() }}</h2>
+      </div>
       <div class="sticky top-0 z-20 -mx-5 px-5 pt-4 pb-4 mb-4 bg-[#F0F9FF] dark:bg-slate-950">
         <div class="flex flex-col gap-4">
         <div class="relative group">
@@ -69,38 +72,53 @@ interface SubFilter {
         }
       </div></div>
 
-      @if (filteredItems().length === 0) {
+      @let total = totalFiltered();
+      @if (total === 0) {
         <div class="py-20 flex flex-col items-center justify-center text-center opacity-40">
           <lucide-icon [img]="AlertCircle" class="w-12 h-12 text-slate-300 mb-4 dark:text-slate-600" />
           <p class="text-sm font-bold text-slate-400 uppercase tracking-widest dark:text-slate-500">No se encontraron resultados</p>
         </div>
       } @else {
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-20">
-          @for (v of filteredItems(); track v.en; let idx = $index) {
-            <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all group animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600 dark:shadow-slate-900/50" [style.animation-delay.ms]="idx * 5">
-              <div class="flex justify-between items-start mb-3">
-                <div>
-                  <span class="text-xl font-black text-blue-900 block dark:text-blue-200">{{ v.en }}</span>
-                  @if (showSubFilters()) {
-                    <span class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] dark:text-slate-500">
-                      {{ getCategoryLabel(v.category) }}
-                    </span>
-                  }
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest dark:text-blue-300">{{ v.es }}</span>
-                  <button
-                    (click)="toggleFav(v)"
-                    class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors shrink-0 dark:hover:bg-yellow-900/20"
-                    [class.text-yellow-400]="favoriteEnSet().has(v.en)"
-                    [class.text-slate-200]="!favoriteEnSet().has(v.en)"
-                    [class.dark:text-slate-500]="!favoriteEnSet().has(v.en)"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                </div>
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">{{ total }} palabras</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500">Ver:</span>
+            @for (size of pageSizes; track size) {
+              <button
+                (click)="pageSize.set(size); currentPage.set(1)"
+                class="px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all"
+                [class.bg-blue-600]="pageSize() === size"
+                [class.text-white]="pageSize() === size"
+                [class.text-slate-400]="pageSize() !== size"
+                [class.hover:text-slate-600]="pageSize() !== size"
+              >
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (v of pagedItems(); track v.en; let idx = $index) {
+            <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all group animate-fade-in relative overflow-hidden dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600 dark:shadow-slate-900/50" [style.animation-delay.ms]="idx * 5">
+              <button
+                (click)="toggleFav(v)"
+                class="absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
+                [class.text-yellow-400]="favoriteEnSet().has(v.en)"
+                [class.text-slate-200]="!favoriteEnSet().has(v.en)"
+                [class.dark:text-slate-500]="!favoriteEnSet().has(v.en)"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </button>
+              <div class="flex items-baseline justify-between gap-2 mb-3 pr-7 flex-wrap">
+                <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ v.en }}</span>
+                <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest dark:text-blue-300">{{ v.es }}</span>
+                @if (showSubFilters()) {
+                  <span class="w-full text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] dark:text-slate-500">
+                    {{ getCategoryLabel(v.category) }}
+                  </span>
+                }
               </div>
               @if (v.formPas || v.FormPart) {
                 <div class="space-y-2 mt-2 pt-2 border-t border-slate-50 dark:border-slate-700">
@@ -121,6 +139,41 @@ interface SubFilter {
             </div>
           }
         </div>
+        @if (totalPages() > 1) {
+          <div class="flex items-center justify-center gap-1 mt-6 pb-20">
+            <button
+              (click)="goToPage(currentPage() - 1)"
+              [disabled]="currentPage() === 1"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <lucide-icon [img]="ChevronLeft" class="w-4 h-4" />
+            </button>
+            @for (p of visiblePages(); track $index) {
+              @if (p === -1) {
+                <span class="text-slate-300 text-[10px] font-bold px-1">...</span>
+              } @else {
+                <button
+                  (click)="goToPage(p)"
+                  class="w-8 h-8 rounded-lg text-[10px] font-black transition-all"
+                  [class.bg-blue-600]="p === currentPage()"
+                  [class.text-white]="p === currentPage()"
+                  [class.text-slate-400]="p !== currentPage()"
+                  [class.hover:bg-blue-50]="p !== currentPage()"
+                  [class.hover:text-blue-600]="p !== currentPage()"
+                >
+                  {{ p }}
+                </button>
+              }
+            }
+            <button
+              (click)="goToPage(currentPage() + 1)"
+              [disabled]="currentPage() === totalPages()"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <lucide-icon [img]="ChevronRight" class="w-4 h-4" />
+            </button>
+          </div>
+        }
       }
     </div>
   `,
@@ -134,6 +187,10 @@ export class VocabularyListComponent {
 
   searchTerm = signal('');
   activeFilter = signal<string>('all');
+  pageSize = signal<number>(10);
+  currentPage = signal<number>(1);
+
+  readonly pageSizes = [10, 20, 30, 50, 100];
 
   private storageService = inject(StorageService);
   private cdr = inject(ChangeDetectorRef);
@@ -167,6 +224,37 @@ export class VocabularyListComponent {
     return result;
   });
 
+  totalFiltered = computed(() => this.filteredItems().length);
+
+  totalPages = computed(() => Math.max(1, Math.ceil(this.totalFiltered() / this.pageSize())));
+
+  pagedItems = computed(() => {
+    const all = this.filteredItems();
+    const size = this.pageSize();
+    const totalPages = Math.max(1, Math.ceil(all.length / size));
+    let page = this.currentPage();
+    if (page > totalPages) {
+      page = 1;
+      setTimeout(() => this.currentPage.set(1));
+    }
+    return all.slice((page - 1) * size, page * size);
+  });
+
+  visiblePages = computed(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    if (current <= 4) return [1, 2, 3, 4, 5, -1, total];
+    if (current >= total - 3) return [1, -1, total - 4, total - 3, total - 2, total - 1, total];
+    return [1, -1, current - 1, current, current + 1, -1, total];
+  });
+
+  goToPage(p: number): void {
+    if (p >= 1 && p <= this.totalPages()) {
+      this.currentPage.set(p);
+    }
+  }
+
   toggleFav(word: Word): void {
     this.storageService.toggleFavorite(word);
     this.cdr.markForCheck();
@@ -175,6 +263,8 @@ export class VocabularyListComponent {
   Search = Search;
   AlertCircle = AlertCircle;
   X = X;
+  ChevronLeft = ChevronLeft;
+  ChevronRight = ChevronRight;
 
   getCategoryLabel(cat?: string): string {
     return cat?.replace(/^(kitchen-|)/, '') || '';

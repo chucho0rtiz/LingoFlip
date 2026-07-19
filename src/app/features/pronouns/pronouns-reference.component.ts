@@ -22,7 +22,7 @@ const RULE_ICONS: Record<string, any> = {
         <table class="w-full text-xs md:text-sm border-collapse">
           <thead>
             <tr class="bg-blue-50 dark:bg-slate-800/50">
-              <th class="sticky left-0 z-10 bg-blue-50 dark:bg-slate-800/50 px-2 md:px-3 py-3 text-left text-[9px] md:text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider border-r border-slate-200 dark:border-slate-700 min-w-[60px] md:min-w-[80px]">
+              <th class="px-2 md:px-3 py-3 text-left text-[9px] md:text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider border-r border-slate-200 dark:border-slate-700 min-w-[60px] md:min-w-[80px]">
                 Persona
               </th>
               @for (col of columns; track col.key) {
@@ -35,7 +35,7 @@ const RULE_ICONS: Record<string, any> = {
           <tbody>
             @for (row of rows; track row.person; let ri = $index) {
               <tr class="border-t border-slate-100 dark:border-slate-700/50 even:bg-slate-50/50 dark:even:bg-slate-800/20">
-                <td class="sticky left-0 z-10 bg-inherit px-2 md:px-3 py-2.5 font-black text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-700 text-[10px] md:text-xs">
+                <td class="px-2 md:px-3 py-2.5 font-black text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-700 text-[10px] md:text-xs">
                   {{ row.label }}
                   <span class="block text-[8px] font-bold text-slate-400 dark:text-slate-500">{{ row.person }}</span>
                 </td>

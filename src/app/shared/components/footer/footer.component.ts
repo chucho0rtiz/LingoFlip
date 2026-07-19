@@ -29,7 +29,7 @@ import { Keyboard, Shuffle, Volume2, VolumeX } from 'lucide-angular';
         </button>
       </div>
       <div class="flex items-center gap-4 md:gap-12">
-        <span class="text-white/30">LinguoCard</span>
+        <span class="text-white/30">LingoFlip</span>
       </div>
     </footer>
   `,

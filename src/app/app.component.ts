@@ -35,7 +35,8 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
           [practiceMode]="flashcardsService.practiceMode()" 
           (onViewChange)="onViewChange($event)" 
           (onPracticeModeChange)="onPracticeModeChange($event)" 
-          (onStartCorrection)="startMistakesPractice()" />
+          (onStartCorrection)="startMistakesPractice()"
+          (onCloseSidebar)="closeSidebar()" />
         
         @if (showMistakesColumn()) {
           <app-mistakes-column [mistakesList]="flashcardsService.mistakesList()" />
@@ -49,14 +50,14 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
         }
         
         <main #scrollContainer class="flex-1 relative flex flex-col overflow-y-auto select-text custom-scrollbar">
-          <div class="w-full max-w-4xl mx-auto px-5 pt-3 shrink-0">
-            <span class="text-[9px] font-black text-blue-800 uppercase tracking-[0.2em] dark:text-blue-300">
+          <div class="w-full px-5 pt-3 shrink-0">
+            <span class="block text-left text-[9px] font-black text-blue-800 uppercase tracking-[0.2em] dark:text-blue-300">
               {{ getViewPath() }}
             </span>
           </div>
           
           <div class="w-full flex-1 flex flex-col">
-            <div class="w-full max-w-4xl mx-auto p-5 pt-1 pb-24">
+            <div class="w-full max-w-4xl mx-auto px-3 md:px-5 pt-1 pb-24">
               <router-outlet />
             </div>
           </div>
@@ -276,7 +277,7 @@ export class AppComponent {
   }
 
   getViewPath(): string {
-    return AppComponent.ROUTE_CONFIG[this.currentView()]?.label || 'LINGUOCARD';
+    return AppComponent.ROUTE_CONFIG[this.currentView()]?.label || 'LINGOFLIP';
   }
 
   handleKeydown(event: KeyboardEvent): void {

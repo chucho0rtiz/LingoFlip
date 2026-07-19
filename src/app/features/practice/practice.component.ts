@@ -28,7 +28,11 @@ import { Word, PracticeMode, View } from '../../core/models';
         (restart)="onRestart()"
       />
     } @else {
-      <div class="flex flex-col items-center justify-center gap-5 w-full pt-8">
+      <div class="flex flex-col items-center justify-center gap-5 w-full pt-2">
+        <div class="text-center">
+          <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">{{ pageTitle() }}</h2>
+          <p class="text-[10px] font-bold text-blue-400 mt-1 dark:text-blue-500">{{ pageDescription() }}</p>
+        </div>
         <div aria-live="polite" class="flex flex-wrap justify-center gap-2 md:gap-4 shrink-0">
           <div class="px-3 md:px-5 py-1 md:py-2 bg-emerald-50 border border-emerald-100 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 dark:bg-emerald-900/20 dark:border-emerald-800/30">
             <div class="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-emerald-500"></div>
@@ -52,6 +56,7 @@ import { Word, PracticeMode, View } from '../../core/models';
             [backField]="backField()"
             [isFlipped]="isFlipped()"
             [result]="getResultForFlashcard()"
+            [showSpanishTranslation]="showSpanishTranslation()"
           />
         </div>
         
@@ -105,6 +110,79 @@ export class PracticeComponent {
     if (view.includes('irregular/past')) return 'Escribe el pasado...';
     if (view.includes('irregular/participle')) return 'Escribe el participio...';
     return 'Responde...';
+  });
+
+  private routePath = computed(() => {
+    const url = this.router.url;
+    return url.split('?')[0];
+  });
+
+  pageTitle = computed(() => {
+    const path = this.routePath();
+    if (path.includes('favorites/practice')) return 'Favoritos';
+    if (path.includes('mistakes/practice')) return 'Corregir Fallos';
+    if (path.includes('verbs/irregular/past')) return 'Verbos Irregulares / Pasado';
+    if (path.includes('verbs/irregular/participle')) return 'Verbos Irregulares / Participio';
+    if (path.includes('verbs/irregular')) return 'Verbos Irregulares';
+    if (path.includes('verbs/regular')) return 'Verbos Regulares';
+    if (path.includes('phrasal-verbs')) return 'Phrasal Verbs';
+    if (path.includes('modal-verbs')) return 'Verbos Modales';
+    if (path.includes('adjectives')) return 'Adjetivos';
+    if (path.includes('adverbs')) return 'Adverbios';
+    if (path.includes('prepositions')) return 'Preposiciones';
+    if (path.includes('conjunctions')) return 'Conectores';
+    if (path.includes('conditionals')) return 'Condicionales';
+    if (path.includes('numbers')) return 'Números';
+    if (path.includes('colors')) return 'Colores';
+    if (path.includes('animals')) return 'Animales';
+    if (path.includes('kitchen/utensils')) return 'Utensilios';
+    if (path.includes('kitchen/vegetables')) return 'Verduras';
+    if (path.includes('kitchen/fruits')) return 'Frutas';
+    if (path.includes('kitchen/meats')) return 'Carnes';
+    if (path.includes('kitchen/grains')) return 'Granos';
+    if (path.includes('food-drinks')) return 'Comidas y Bebidas';
+    if (path.includes('geography-nature')) return 'Geografía y Naturaleza';
+    if (path.includes('time-weather')) return 'Tiempo y Clima';
+    if (path.includes('daily-routine')) return 'Rutina Diaria';
+    if (path.includes('clothing')) return 'Ropa';
+    if (path.includes('house-furniture')) return 'Casa y Muebles';
+    if (path.includes('family')) return 'Familia';
+    if (path.includes('body-parts')) return 'Partes del Cuerpo';
+    if (path.includes('business')) return 'Negocios';
+    if (path.includes('professions')) return 'Profesiones';
+    if (path.includes('technology')) return 'Tecnología';
+    if (path.includes('school-education')) return 'Escuela y Educación';
+    if (path.includes('travel')) return 'Viajes';
+    if (path.includes('health')) return 'Salud';
+    if (path.includes('sports-hobbies')) return 'Deportes y Hobbies';
+    if (path.includes('transportation')) return 'Transporte';
+    if (path.includes('practice/all')) return 'Práctica General';
+    return 'Práctica';
+  });
+
+  pageDescription = computed(() => {
+    const path = this.routePath();
+    const mode = this.flashcardsService.practiceMode();
+
+    if (path.includes('favorites/practice')) return 'Practica tus palabras favoritas.';
+    if (path.includes('mistakes/practice')) return 'Repasa las palabras que tuviste mal.';
+
+    if (path.includes('verbs/irregular/past')) {
+      return 'Escribe en inglés el pasado de cada verbo irregular.';
+    }
+    if (path.includes('verbs/irregular/participle')) {
+      return 'Escribe en inglés el participio de cada verbo irregular.';
+    }
+    if (path.includes('verbs/regular')) {
+      return 'Recuerda: para formar el pasado de los verbos regulares, agrega "-ed" al final. Si el verbo termina en "e", solo agrega "-d". Si termina en consonante + "y", cambia la "y" por "ied".';
+    }
+    if (path.includes('phrasal-verbs')) {
+      return 'Los phrasal verbs son combinaciones de un verbo con una preposición o adverbio que cambian el significado original del verbo. Por ejemplo, "look" (mirar) + "after" (después) = "look after" (cuidar).';
+    }
+
+    if (mode === 'en-es') return 'Escribe en español la traducción de la palabra en las tarjetas.';
+    if (mode === 'es-en') return 'Escribe en inglés la traducción de la palabra en las tarjetas.';
+    return 'Traduce la palabra al idioma correspondiente según lo que veas en la tarjeta.';
   });
 
   completionTitle = computed(() => {
@@ -218,6 +296,11 @@ export class PracticeComponent {
     if (mode === 'participle') return 'FormPart';
     return undefined;
   }
+
+  showSpanishTranslation = computed(() => {
+    const path = this.routePath();
+    return path.includes('verbs/irregular/past') || path.includes('verbs/irregular/participle');
+  });
 
   getResultForFlashcard(): 'correct' | 'incorrect' | null {
     const r = this.result();

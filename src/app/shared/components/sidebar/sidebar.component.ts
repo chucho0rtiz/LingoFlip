@@ -6,7 +6,8 @@ import {
   RotateCcw, LayoutDashboard, Languages, BookText, BookOpen, Dumbbell,
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
-  Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star
+  Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star,
+  X
 } from 'lucide-angular';
 import { NavItemComponent } from './nav-item.component';
 
@@ -35,8 +36,17 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
     <aside class="fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-200 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
          [class.translate-x-0]="isOpen()"
          [class.-translate-x-full]="!isOpen()">
-      <div class="flex flex-col p-3 gap-0.5 shrink-0">
-        <span class="px-4 py-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1 dark:text-slate-500">Modo de Práctica</span>
+      <div class="flex items-center justify-between p-3 pb-0 shrink-0">
+        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] dark:text-slate-500">Modo de Práctica</span>
+        <button
+          (click)="closeSidebar()"
+          aria-label="Cerrar menú"
+          class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600 transition-colors dark:hover:bg-slate-700 dark:hover:text-slate-300"
+        >
+          <lucide-icon [img]="XIcon" class="w-4 h-4" />
+        </button>
+      </div>
+      <div class="flex flex-col px-3 gap-0.5 shrink-0">
         <div class="grid grid-cols-3 gap-1 px-1 mb-4">
           @for (mode of practiceModes; track mode.value) {
             <button
@@ -74,7 +84,7 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
       <div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col p-3 pt-0 gap-0.5">
         @for (item of topItems(); track trackItem(item)) {
           @if (isGroup(item)) {
-            <div class="mt-2">
+            <div>
               <button 
                 (click)="toggleGroup(item)"
                 class="w-full flex items-center justify-between px-4 py-2 text-slate-500 hover:text-blue-600 transition-colors"
@@ -165,12 +175,15 @@ export class SidebarComponent {
   onViewChange = output<View>();
   onPracticeModeChange = output<PracticeMode>();
   onStartCorrection = output<void>();
+  onCloseSidebar = output<void>();
 
   protected readonly navItems = NAV_ITEMS;
   protected readonly openGroups = signal<Set<string>>(new Set());
   protected readonly isGroup = isNavGroup;
   protected readonly icon = icon;
   protected readonly ChevronRight = ChevronRight;
+
+  protected readonly XIcon = X;
 
   protected readonly topItems = computed(() =>
     this.navItems.filter(item => !isNavGroup(item) || !this.isMistakesGroup(item))
@@ -207,5 +220,9 @@ export class SidebarComponent {
 
   protected chevronIcon(item: NavGroupConfig): any {
     return this.openGroups().has(item.label) ? ChevronDown : ChevronRight;
+  }
+
+  protected closeSidebar(): void {
+    this.onCloseSidebar.emit();
   }
 }

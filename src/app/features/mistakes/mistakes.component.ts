@@ -13,11 +13,11 @@ import { FlashcardsService } from '../../core/services/flashcards.service';
   imports: [CommonModule, LucideAngularModule],
   template: `
     <div class="flex flex-col w-full max-w-2xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
-      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-black text-blue-900 tracking-tight uppercase dark:text-blue-300">Mis Fallos Generales</h2>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1 dark:text-slate-500">Palabras con las que has tenido dificultad</p>
-        </div>
+      <div class="text-center mb-6">
+        <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">Mis Fallos</h2>
+        <p class="text-[10px] font-bold text-blue-400 mt-1 dark:text-blue-500">Palabras con las que has tenido dificultad</p>
+      </div>
+      <div class="flex justify-center mb-6">
         <button
           (click)="startMistakesPractice()"
           [disabled]="generalMistakes().length === 0"

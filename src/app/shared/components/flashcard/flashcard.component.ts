@@ -12,7 +12,7 @@ import { TtsService } from '@app/core/services/tts.service';
            [style.transform]="isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)'"
            [style.transition]="'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)'">
         
-        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center dark:bg-slate-800 dark:border-slate-600 dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] bg-white shadow-[0_20px_50px_rgba(30,64,175,0.1)] border-b-8 border-slate-200 flex flex-col items-center justify-center p-6 md:p-12 text-center dark:bg-slate-800 dark:border-slate-600 dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden"
              style="backface-visibility: hidden; z-index: {{ isFlipped() ? 0 : 1 }}">
           <div class="absolute top-6 left-8">
             <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-blue-50 text-[8px] md:text-[10px] font-bold text-blue-600 rounded-lg uppercase tracking-wider border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
@@ -30,7 +30,7 @@ import { TtsService } from '@app/core/services/tts.service';
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
           </button>
-          <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight dark:text-blue-200">{{ getFrontText() }}</h2>
+           <h2 [class]="getFrontTextClass()">{{ getFrontText() }}</h2>
           @if (frontField() === 'en') {
             <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-500 hover:text-blue-600 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -42,7 +42,7 @@ import { TtsService } from '@app/core/services/tts.service';
           }
         </div>
 
-        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white
+        <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white overflow-hidden
              {{ result() === 'correct' ? 'bg-emerald-700' : 'bg-rose-700' }}
              border-white border-4"
              style="backface-visibility: hidden; transform: rotateY(180deg); z-index: {{ isFlipped() ? 1 : 0 }}">
@@ -51,7 +51,7 @@ import { TtsService } from '@app/core/services/tts.service';
               {{ getTypeLabel(wordOnBack()) }}
             </span>
           </div>
-          <h2 class="text-4xl md:text-6xl font-black tracking-tight">{{ getBackText() }}</h2>
+           <h2 [class]="getBackTextClass()">{{ getBackText() }}</h2>
           @if (backField() === 'en') {
             <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-all active:scale-90" title="Escuchar pronunciación">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -63,7 +63,7 @@ import { TtsService } from '@app/core/services/tts.service';
           }
           @if (showSpanishTranslation()) {
             <div class="mt-2 flex items-center justify-center gap-2">
-              <span class="text-sm md:text-base opacity-80 font-bold">{{ wordOnBack().es }}</span>
+              <span class="text-sm md:text-base opacity-80 font-bold break-words max-w-full">{{ wordOnBack().es }}</span>
               <button (click)="speakText(wordOnBack().en)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación en inglés">
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -200,6 +200,24 @@ export class FlashcardComponent {
     const word = this.wordOnBack();
     const field = this.backField();
     return (word[field] as string) || '';
+  }
+
+  getFrontTextClass(): string {
+    const len = this.getFrontText().length;
+    const base = 'font-black tracking-tight break-words max-w-full text-blue-950 dark:text-blue-200';
+    if (len > 20) return `${base} text-lg md:text-xl`;
+    if (len > 14) return `${base} text-xl md:text-2xl`;
+    if (len > 8) return `${base} text-2xl md:text-3xl`;
+    return `${base} text-3xl md:text-5xl`;
+  }
+
+  getBackTextClass(): string {
+    const len = this.getBackText().length;
+    const base = 'font-black tracking-tight break-words max-w-full';
+    if (len > 20) return `${base} text-xl md:text-2xl`;
+    if (len > 14) return `${base} text-2xl md:text-3xl`;
+    if (len > 8) return `${base} text-3xl md:text-4xl`;
+    return `${base} text-4xl md:text-6xl`;
   }
 
   hasVerbForms(): boolean {

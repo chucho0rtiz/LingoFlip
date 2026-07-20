@@ -1648,7 +1648,7 @@
                             "en": "roll",
                             "es": "rodar",
                             "formPas": "rolled",
-                            "example": "Estiro la masa. / I roll the dough.",
+                            "example": "La pelota rueda. / The ball rolls.",
                             "type": "verb"
                         },
                         {
@@ -1660,7 +1660,7 @@
                         },
                         {
                             "en": "save",
-                            "es": "guardar",
+                            "es": "ahorrar",
                             "formPas": "saved",
                             "example": "Ahorro dinero. / I save money.",
                             "type": "verb"
@@ -1820,13 +1820,6 @@
                             "type": "verb"
                         },
                         {
-                            "en": "want",
-                            "es": "desear",
-                            "formPas": "wanted",
-                            "example": "Quiero aprender. / I want to learn.",
-                            "type": "verb"
-                        },
-                        {
                             "en": "warn",
                             "es": "advertir",
                             "formPas": "warned",
@@ -1933,9 +1926,9 @@
                         },
                         {
                             "en": "type",
-                            "es": "escribir",
+                            "es": "teclear",
                             "formPas": "typed",
-                            "example": "Escribo una carta. / I write a letter.",
+                            "example": "Tecleo una carta. / I type a letter.",
                             "type": "verb"
                         },
                         {
@@ -3124,12 +3117,6 @@
                             "type": "modal verb"
                         },
                         {
-                            "en": "neednt",
-                            "es": "no es necesario",
-                            "example": "No es necesario que te preocupes. / You need not worry.",
-                            "type": "modal verb"
-                        },
-                        {
                             "en": "dare",
                             "es": "atreverse",
                             "example": "¿Te atreves a saltar? / Do you dare to jump?",
@@ -3221,7 +3208,7 @@
                         },
                         {
                             "en": "plan to",
-                            "es": "planea",
+                            "es": "planear",
                             "example": "Planeo viajar este verano. / I plan to travel this summer.",
                             "type": "modal verb"
                         },
@@ -3406,8 +3393,8 @@
                         },
                         {
                             "en": "angry",
-                            "es": "enfadado",
-                            "example": "Él se ve enojado. / He looks angry.",
+                            "es": "enfadado/enojado",
+                            "example": "Él se ve enfadado. / He looks angry.",
                             "type": "adjective"
                         },
                         {
@@ -3604,7 +3591,7 @@
                         },
                         {
                             "en": "free",
-                            "es": "libre",
+                            "es": "gratis/libre",
                             "example": "La entrada es gratis. / The entrance is free.",
                             "type": "adjective"
                         },
@@ -3862,8 +3849,8 @@
                         },
                         {
                             "en": "gentle",
-                            "es": "amable",
-                            "example": "La enfermera es amable. / The nurse is gentle.",
+                            "es": "suave",
+                            "example": "El gato es suave. / The cat is gentle.",
                             "type": "adjective"
                         },
                         {
@@ -3875,7 +3862,7 @@
                         {
                             "en": "gorgeous",
                             "es": "precioso",
-                            "example": "¡Te ves hermosa! / You look gorgeous!",
+                            "example": "¡Te ves preciosa! / You look gorgeous!",
                             "type": "adjective"
                         },
                         {
@@ -6055,211 +6042,211 @@
                         {
                             "en": "potato",
                             "es": "papa",
-                            "example": "Me gusta papa. / I like potato.",
+                            "example": "Me gusta la papa. / I like the potato.",
                             "type": "vegetable"
                         },
                         {
                             "en": "tomato",
                             "es": "tomate",
-                            "example": "Me gusta tomate. / I like tomato.",
+                            "example": "Me gusta el tomate. / I like the tomato.",
                             "type": "vegetable"
                         },
                         {
                             "en": "onion",
                             "es": "cebolla",
-                            "example": "Me gusta cebolla. / I like onion.",
+                            "example": "Me gusta la cebolla. / I like the onion.",
                             "type": "vegetable"
                         },
                         {
                             "en": "garlic",
                             "es": "ajo",
-                            "example": "Me gusta ajo. / I like garlic.",
+                            "example": "Me gusta el ajo. / I like the garlic.",
                             "type": "vegetable"
                         },
                         {
                             "en": "carrot",
                             "es": "zanahoria",
-                            "example": "Me gusta zanahoria. / I like carrot.",
+                            "example": "Me gusta la zanahoria. / I like the carrot.",
                             "type": "vegetable"
                         },
                         {
                             "en": "corn",
                             "es": "maíz",
-                            "example": "Me gusta maíz. / I like corn.",
+                            "example": "Me gusta el maíz. / I like the corn.",
                             "type": "vegetable"
                         },
                         {
                             "en": "lettuce",
                             "es": "lechuga",
-                            "example": "Me gusta lechuga. / I like lettuce.",
+                            "example": "Me gusta la lechuga. / I like the lettuce.",
                             "type": "vegetable"
                         },
                         {
                             "en": "broccoli",
                             "es": "brócoli",
-                            "example": "Me gusta brócoli. / I like broccoli.",
+                            "example": "Me gusta el brócoli. / I like the broccoli.",
                             "type": "vegetable"
                         },
                         {
                             "en": "spinach",
                             "es": "espinaca",
-                            "example": "Me gusta espinaca. / I like spinach.",
+                            "example": "Me gusta la espinaca. / I like the spinach.",
                             "type": "vegetable"
                         },
                         {
                             "en": "cucumber",
                             "es": "pepino",
-                            "example": "Me gusta pepino. / I like cucumber.",
+                            "example": "Me gusta el pepino. / I like the cucumber.",
                             "type": "vegetable"
                         },
                         {
                             "en": "pepper",
                             "es": "pimiento",
-                            "example": "Me gusta pimiento. / I like pepper.",
+                            "example": "Me gusta el pimiento. / I like the pepper.",
                             "type": "vegetable"
                         },
                         {
                             "en": "mushroom",
                             "es": "champiñón",
-                            "example": "Me gusta champiñón. / I like mushroom.",
+                            "example": "Me gusta el champiñón. / I like the mushroom.",
                             "type": "vegetable"
                         },
                         {
                             "en": "celery",
                             "es": "apio",
-                            "example": "Me gusta apio. / I like celery.",
+                            "example": "Me gusta el apio. / I like the celery.",
                             "type": "vegetable"
                         },
                         {
                             "en": "cabbage",
                             "es": "repollo",
-                            "example": "Me gusta repollo. / I like cabbage.",
+                            "example": "Me gusta el repollo. / I like the cabbage.",
                             "type": "vegetable"
                         },
                         {
                             "en": "eggplant",
                             "es": "berenjena",
-                            "example": "Me gusta berenjena. / I like eggplant.",
+                            "example": "Me gusta la berenjena. / I like the eggplant.",
                             "type": "vegetable"
                         },
                         {
                             "en": "pumpkin",
                             "es": "calabaza",
-                            "example": "Me gusta calabaza. / I like pumpkin.",
+                            "example": "Me gusta la calabaza. / I like the pumpkin.",
                             "type": "vegetable"
                         },
                         {
                             "en": "zucchini",
                             "es": "calabacín",
-                            "example": "Me gusta calabacín. / I like zucchini.",
+                            "example": "Me gusta el calabacín. / I like the zucchini.",
                             "type": "vegetable"
                         },
                         {
                             "en": "asparagus",
                             "es": "espárrago",
-                            "example": "Me gusta espárrago. / I like asparagus.",
+                            "example": "Me gusta el espárrago. / I like the asparagus.",
                             "type": "vegetable"
                         },
                         {
                             "en": "cauliflower",
                             "es": "coliflor",
-                            "example": "Me gusta coliflor. / I like cauliflower.",
+                            "example": "Me gusta la coliflor. / I like the cauliflower.",
                             "type": "vegetable"
                         },
                         {
                             "en": "pea",
                             "es": "guisante",
-                            "example": "Me gusta guisante. / I like pea.",
+                            "example": "Me gusta el guisante. / I like the pea.",
                             "type": "vegetable"
                         },
                         {
                             "en": "bean",
                             "es": "frijol",
-                            "example": "Me gusta frijol. / I like bean.",
+                            "example": "Me gusta el frijol. / I like the bean.",
                             "type": "vegetable"
                         },
                         {
                             "en": "radish",
                             "es": "rábano",
-                            "example": "Me gusta rábano. / I like radish.",
+                            "example": "Me gusta el rábano. / I like the radish.",
                             "type": "vegetable"
                         },
                         {
                             "en": "beet",
                             "es": "remolacha",
-                            "example": "Me gusta remolacha. / I like beet.",
+                            "example": "Me gusta la remolacha. / I like the beet.",
                             "type": "vegetable"
                         },
                         {
                             "en": "avocado",
                             "es": "aguacate",
-                            "example": "Me gusta aguacate. / I like avocado.",
+                            "example": "Me gusta el aguacate. / I like the avocado.",
                             "type": "vegetable"
                         },
                         {
                             "en": "green bean",
                             "es": "judía verde",
-                            "example": "Me gusta judía verde. / I like green bean.",
+                            "example": "Me gusta la judía verde. / I like the green bean.",
                             "type": "vegetable"
                         },
                         {
                             "en": "artichoke",
                             "es": "alcachofa",
-                            "example": "Me gusta alcachofa. / I like artichoke.",
+                            "example": "Me gusta la alcachofa. / I like artichoke.",
                             "type": "vegetable"
                         },
                         {
                             "en": "sweet potato",
                             "es": "batata",
-                            "example": "Me gusta batata. / I like sweet potato.",
+                            "example": "Me gusta la batata. / I like the sweet potato.",
                             "type": "vegetable"
                         },
                         {
                             "en": "turnip",
                             "es": "nabo",
-                            "example": "Me gusta nabo. / I like turnip.",
+                            "example": "Me gusta el nabo. / I like the turnip.",
                             "type": "vegetable"
                         },
                         {
                             "en": "kale",
                             "es": "col rizada",
-                            "example": "Me gusta col rizada. / I like kale.",
+                            "example": "Me gusta la col rizada. / I like the kale.",
                             "type": "vegetable"
                         },
                         {
                             "en": "leek",
                             "es": "puerro",
-                            "example": "Me gusta puerro. / I like leek.",
+                            "example": "Me gusta el puerro. / I like the leek.",
                             "type": "vegetable"
                         },
                         {
                             "en": "brussels sprout",
                             "es": "col de Bruselas",
-                            "example": "Me gusta col de bruselas. / I like brussels sprout.",
+                            "example": "Me gusta la col de bruselas. / I like the brussels sprout.",
                             "type": "vegetable"
                         },
                         {
                             "en": "okra",
                             "es": "okra",
-                            "example": "Me gusta okra. / I like okra.",
+                            "example": "Me gusta la okra. / I like the okra.",
                             "type": "vegetable"
                         },
                         {
                             "en": "parsnip",
                             "es": "chirivía",
-                            "example": "Me gusta chirivía. / I like parsnip.",
+                            "example": "Me gusta la chirivía. / I like the parsnip.",
                             "type": "vegetable"
                         },
                         {
                             "en": "watercress",
                             "es": "berro",
-                            "example": "Me gusta berro. / I like watercress.",
+                            "example": "Me gusta el berro. / I like the watercress.",
                             "type": "vegetable"
                         },
                         {
                             "en": "beetroot",
                             "es": "remolacha",
-                            "example": "Me gusta remolacha. / I like beetroot.",
+                            "example": "Me gusta la remolacha. / I like the beetroot.",
                             "type": "vegetable"
                         }
                     ]
@@ -6271,13 +6258,13 @@
                         {
                             "en": "apple",
                             "es": "manzana",
-                            "example": "Me gusta manzana. / I like apple.",
+                            "example": "Me gusta la manzana. / I like the apple.",
                             "type": "fruit"
                         },
                         {
                             "en": "banana",
                             "es": "plátano",
-                            "example": "Me gusta plátano. / I like banana.",
+                            "example": "Me gusta el plátano. / I like the banana.",
                             "type": "fruit"
                         },
                         {
@@ -6289,31 +6276,31 @@
                         {
                             "en": "grape",
                             "es": "uva",
-                            "example": "Me gusta uva. / I like grape.",
+                            "example": "Me gusta la uva. / I like the grape.",
                             "type": "fruit"
                         },
                         {
                             "en": "strawberry",
                             "es": "fresa",
-                            "example": "Me gusta fresa. / I like strawberry.",
+                            "example": "Me gusta la fresa. / I like the strawberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "watermelon",
                             "es": "sandía",
-                            "example": "Me gusta sandía. / I like watermelon.",
+                            "example": "Me gusta la sandía. / I like the watermelon.",
                             "type": "fruit"
                         },
                         {
                             "en": "pineapple",
                             "es": "piña",
-                            "example": "Me gusta piña. / I like pineapple.",
+                            "example": "Me gusta la piña. / I like the pineapple.",
                             "type": "fruit"
                         },
                         {
                             "en": "mango",
                             "es": "mango",
-                            "example": "Me gusta mango. / I like mango.",
+                            "example": "Me gusta el mango. / I like the mango.",
                             "type": "fruit"
                         },
                         {
@@ -6325,13 +6312,13 @@
                         {
                             "en": "pear",
                             "es": "pera",
-                            "example": "Me gusta pera. / I like pear.",
+                            "example": "Me gusta la pera. / I like the pear.",
                             "type": "fruit"
                         },
                         {
                             "en": "cherry",
                             "es": "cereza",
-                            "example": "Me gusta cereza. / I like cherry.",
+                            "example": "Me gusta la cereza. / I like the cherry.",
                             "type": "fruit"
                         },
                         {
@@ -6343,139 +6330,139 @@
                         {
                             "en": "kiwi",
                             "es": "kiwi",
-                            "example": "Me gusta kiwi. / I like kiwi.",
+                            "example": "Me gusta el kiwi. / I like the kiwi.",
                             "type": "fruit"
                         },
                         {
                             "en": "lemon",
                             "es": "limón",
-                            "example": "Me gusta limón. / I like lemon.",
+                            "example": "Me gusta el limón. / I like the lemon.",
                             "type": "fruit"
                         },
                         {
                             "en": "lime",
                             "es": "lima",
-                            "example": "Me gusta lima. / I like lime.",
+                            "example": "Me gusta la lima. / I like the lime.",
                             "type": "fruit"
                         },
                         {
                             "en": "grapefruit",
                             "es": "pomelo",
-                            "example": "Me gusta pomelo. / I like grapefruit.",
+                            "example": "Me gusta el pomelo. / I like the grapefruit.",
                             "type": "fruit"
                         },
                         {
                             "en": "fig",
                             "es": "higo",
-                            "example": "Me gusta higo. / I like fig.",
+                            "example": "Me gusta el higo. / I like the fig.",
                             "type": "fruit"
                         },
                         {
                             "en": "coconut",
                             "es": "coco",
-                            "example": "Me gusta coco. / I like coconut.",
+                            "example": "Me gusta el coco. / I like the coconut.",
                             "type": "fruit"
                         },
                         {
                             "en": "papaya",
                             "es": "papaya",
-                            "example": "Me gusta papaya. / I like papaya.",
+                            "example": "Me gusta la papaya. / I like the papaya.",
                             "type": "fruit"
                         },
                         {
                             "en": "guava",
                             "es": "guayaba",
-                            "example": "Me gusta guayaba. / I like guava.",
+                            "example": "Me gusta la guayaba. / I like the guava.",
                             "type": "fruit"
                         },
                         {
                             "en": "passion fruit",
                             "es": "maracuyá",
-                            "example": "Me gusta maracuyá. / I like passion fruit.",
+                            "example": "Me gusta el maracuyá. / I like the passion fruit.",
                             "type": "fruit"
                         },
                         {
                             "en": "blueberry",
                             "es": "arándano",
-                            "example": "Me gusta arándano. / I like blueberry.",
+                            "example": "Me gusta el arándano. / I like the blueberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "raspberry",
                             "es": "frambuesa",
-                            "example": "Me gusta frambuesa. / I like raspberry.",
+                            "example": "Me gusta la frambuesa. / I like the raspberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "blackberry",
                             "es": "mora",
-                            "example": "Me gusta mora. / I like blackberry.",
+                            "example": "Me gusta la mora. / I like the blackberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "apricot",
                             "es": "albaricoque",
-                            "example": "Me gusta albaricoque. / I like apricot.",
+                            "example": "Me gusta el albaricoque. / I like the apricot.",
                             "type": "fruit"
                         },
                         {
                             "en": "melon",
                             "es": "melón",
-                            "example": "Me gusta melón. / I like melon.",
+                            "example": "Me gusta el melón. / I like the melon.",
                             "type": "fruit"
                         },
                         {
                             "en": "pomegranate",
                             "es": "granada",
-                            "example": "Me gusta granada. / I like pomegranate.",
+                            "example": "Me gusta la granada. / I like the pomegranate.",
                             "type": "fruit"
                         },
                         {
                             "en": "dragon fruit",
                             "es": "pitahaya",
-                            "example": "Me gusta pitahaya. / I like dragon fruit.",
+                            "example": "Me gusta la pitahaya. / I like the dragon fruit.",
                             "type": "fruit"
                         },
                         {
                             "en": "lychee",
                             "es": "lichi",
-                            "example": "Me gusta lichi. / I like lychee.",
+                            "example": "Me gusta el lichi. / I like the lychee.",
                             "type": "fruit"
                         },
                         {
                             "en": "date",
                             "es": "dátil",
-                            "example": "Me gusta dátil. / I like date.",
+                            "example": "Me gusta el dátil. / I like the date.",
                             "type": "fruit"
                         },
                         {
                             "en": "tangerine",
                             "es": "mandarina",
-                            "example": "Me gusta mandarina. / I like tangerine.",
+                            "example": "Me gusta la mandarina. / I like the tangerine.",
                             "type": "fruit"
                         },
                         {
                             "en": "cranberry",
                             "es": "arándano rojo",
-                            "example": "Me gusta arándano rojo. / I like cranberry.",
+                            "example": "Me gusta el arándano rojo. / I like the cranberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "gooseberry",
                             "es": "grosella",
-                            "example": "Me gusta grosella. / I like gooseberry.",
+                            "example": "Me gusta la grosella. / I like the gooseberry.",
                             "type": "fruit"
                         },
                         {
                             "en": "star fruit",
                             "es": "carambola",
-                            "example": "Me gusta carambola. / I like star fruit.",
+                            "example": "Me gusta la carambola. / I like the star fruit.",
                             "type": "fruit"
                         },
                         {
                             "en": "cantaloupe",
                             "es": "melón cantalupo",
-                            "example": "Me gusta melón cantalupo. / I like cantaloupe.",
+                            "example": "Me gusta el melón cantalupo. / I like the cantaloupe.",
                             "type": "fruit"
                         }
                     ]
@@ -6487,187 +6474,187 @@
                         {
                             "en": "beef",
                             "es": "res",
-                            "example": "Me gusta res. / I like beef.",
+                            "example": "Me gusta la res. / I like the beef.",
                             "type": "meat"
                         },
                         {
                             "en": "chicken",
                             "es": "pollo",
-                            "example": "Me gusta pollo. / I like chicken.",
+                            "example": "Me gusta el pollo. / I like the chicken.",
                             "type": "meat"
                         },
                         {
                             "en": "pork",
                             "es": "cerdo",
-                            "example": "Me gusta cerdo. / I like pork.",
+                            "example": "Me gusta el cerdo. / I like the pork.",
                             "type": "meat"
                         },
                         {
                             "en": "lamb",
                             "es": "cordero",
-                            "example": "Me gusta cordero. / I like lamb.",
+                            "example": "Me gusta el cordero. / I like the lamb.",
                             "type": "meat"
                         },
                         {
                             "en": "veal",
                             "es": "ternera",
-                            "example": "Me gusta ternera. / I like veal.",
+                            "example": "Me gusta la ternera. / I like the veal.",
                             "type": "meat"
                         },
                         {
                             "en": "turkey",
                             "es": "pavo",
-                            "example": "Me gusta pavo. / I like turkey.",
+                            "example": "Me gusta el pavo. / I like the turkey.",
                             "type": "meat"
                         },
                         {
                             "en": "duck meat",
                             "es": "carne de pato",
-                            "example": "Me gusta carne de pato. / I like duck meat.",
+                            "example": "Me gusta la carne de pato. / I like the duck meat.",
                             "type": "meat"
                         },
                         {
                             "en": "bacon",
                             "es": "tocino",
-                            "example": "Me gusta tocino. / I like bacon.",
+                            "example": "Me gusta el tocino. / I like the bacon.",
                             "type": "meat"
                         },
                         {
                             "en": "ham",
                             "es": "jamón",
-                            "example": "Me gusta jamón. / I like ham.",
+                            "example": "Me gusta el jamón. / I like the ham.",
                             "type": "meat"
                         },
                         {
                             "en": "sausage",
                             "es": "salchicha",
-                            "example": "Me gusta salchicha. / I like sausage.",
+                            "example": "Me gusta la salchicha. / I like the sausage.",
                             "type": "meat"
                         },
                         {
                             "en": "steak",
                             "es": "bistec",
-                            "example": "Me gusta bistec. / I like steak.",
+                            "example": "Me gusta el bistec. / I like the steak.",
                             "type": "meat"
                         },
                         {
                             "en": "ribs",
                             "es": "costillas",
-                            "example": "Me gusta costillas. / I like ribs.",
+                            "example": "Me gustan las costillas. / I like the ribs.",
                             "type": "meat"
                         },
                         {
                             "en": "fish",
                             "es": "pescado",
-                            "example": "Me gusta pescado. / I like fish.",
+                            "example": "Me gusta el pescado. / I like the fish.",
                             "type": "meat"
                         },
                         {
                             "en": "salmon",
                             "es": "salmón",
-                            "example": "Me gusta salmón. / I like salmon.",
+                            "example": "Me gusta el salmón. / I like the salmon.",
                             "type": "meat"
                         },
                         {
                             "en": "tuna",
                             "es": "atún",
-                            "example": "Me gusta atún. / I like tuna.",
+                            "example": "Me gusta el atún. / I like the tuna.",
                             "type": "meat"
                         },
                         {
                             "en": "shrimp",
                             "es": "camarón",
-                            "example": "Me gusta camarón. / I like shrimp.",
+                            "example": "Me gusta el camarón. / I like the shrimp.",
                             "type": "meat"
                         },
                         {
                             "en": "crab",
                             "es": "cangrejo",
-                            "example": "Me gusta cangrejo. / I like crab.",
+                            "example": "Me gusta el cangrejo. / I like the crab.",
                             "type": "meat"
                         },
                         {
                             "en": "lobster",
                             "es": "langosta",
-                            "example": "Me gusta langosta. / I like lobster.",
+                            "example": "Me gusta la langosta. / I like the lobster.",
                             "type": "meat"
                         },
                         {
                             "en": "squid",
                             "es": "calamar",
-                            "example": "Me gusta calamar. / I like squid.",
+                            "example": "Me gusta el calamar. / I like the squid.",
                             "type": "meat"
                         },
                         {
                             "en": "sirloin",
                             "es": "solomillo",
-                            "example": "Me gusta solomillo. / I like sirloin.",
+                            "example": "Me gusta el solomillo. / I like the sirloin.",
                             "type": "meat"
                         },
                         {
                             "en": "ribeye",
                             "es": "ojo de bife",
-                            "example": "Me gusta ojo de bife. / I like ribeye.",
+                            "example": "Me gusta el ojo de bife. / I like ribeye.",
                             "type": "meat"
                         },
                         {
                             "en": "ground beef",
                             "es": "carne molida",
-                            "example": "Me gusta carne molida. / I like ground beef.",
+                            "example": "Me gusta la carne molida. / I like the ground beef.",
                             "type": "meat"
                         },
                         {
                             "en": "chop",
                             "es": "chuleta",
-                            "example": "Me gusta chuleta. / I like chop.",
+                            "example": "Me gusta la chuleta. / I like the chop.",
                             "type": "meat"
                         },
                         {
                             "en": "roast",
                             "es": "asado",
-                            "example": "Me gusta asado. / I like roast.",
+                            "example": "Me gusta el asado. / I like the roast.",
                             "type": "meat"
                         },
                         {
                             "en": "turkey breast",
                             "es": "pechuga de pavo",
-                            "example": "Me gusta pechuga de pavo. / I like turkey breast.",
+                            "example": "Me gusta la pechuga de pavo. / I like the turkey breast.",
                             "type": "meat"
                         },
                         {
                             "en": "prosciutto",
                             "es": "jamón serrano",
-                            "example": "Me gusta jamón serrano. / I like prosciutto.",
+                            "example": "Me gusta el jamón serrano. / I like the prosciutto.",
                             "type": "meat"
                         },
                         {
                             "en": "pepperoni",
                             "es": "pepperoni",
-                            "example": "Me gusta pepperoni. / I like pepperoni.",
+                            "example": "Me gusta el pepperoni. / I like the pepperoni.",
                             "type": "meat"
                         },
                         {
                             "en": "sardine",
                             "es": "sardina",
-                            "example": "Me gusta sardina. / I like sardine.",
+                            "example": "Me gusta la sardina. / I like the sardine.",
                             "type": "meat"
                         },
                         {
                             "en": "mussel",
                             "es": "mejillón",
-                            "example": "Me gusta mejillón. / I like mussel.",
+                            "example": "Me gusta el mejillón. / I like the mussel.",
                             "type": "meat"
                         },
                         {
                             "en": "clam",
                             "es": "almeja",
-                            "example": "Me gusta almeja. / I like clam.",
+                            "example": "Me gusta la almeja. / I like the clam.",
                             "type": "meat"
                         },
                         {
                             "en": "oyster",
                             "es": "ostra",
-                            "example": "Me gusta ostra. / I like oyster.",
+                            "example": "Me gusta la ostra. / I like the oyster.",
                             "type": "meat"
                         }
                     ]
@@ -6679,181 +6666,181 @@
                         {
                             "en": "rice",
                             "es": "arroz",
-                            "example": "Me gusta arroz. / I like rice.",
+                            "example": "Me gusta el arroz. / I like the rice.",
                             "type": "grain"
                         },
                         {
                             "en": "wheat",
                             "es": "trigo",
-                            "example": "Me gusta trigo. / I like wheat.",
+                            "example": "Me gusta el trigo. / I like the wheat.",
                             "type": "grain"
                         },
                         {
                             "en": "corn",
                             "es": "maíz",
-                            "example": "Me gusta maíz. / I like corn.",
+                            "example": "Me gusta el maíz. / I like the corn.",
                             "type": "grain"
                         },
                         {
                             "en": "oat",
                             "es": "avena",
-                            "example": "Me gusta avena. / I like oat.",
+                            "example": "Me gusta la avena. / I like the oat.",
                             "type": "grain"
                         },
                         {
                             "en": "barley",
                             "es": "cebada",
-                            "example": "Me gusta cebada. / I like barley.",
+                            "example": "Me gusta la cebada. / I like the barley.",
                             "type": "grain"
                         },
                         {
                             "en": "rye",
                             "es": "centeno",
-                            "example": "Me gusta centeno. / I like rye.",
+                            "example": "Me gusta el centeno. / I like the rye.",
                             "type": "grain"
                         },
                         {
                             "en": "millet",
                             "es": "mijo",
-                            "example": "Me gusta mijo. / I like millet.",
+                            "example": "Me gusta el mijo. / I like the millet.",
                             "type": "grain"
                         },
                         {
                             "en": "quinoa",
                             "es": "quinoa",
-                            "example": "Me gusta quinoa. / I like quinoa.",
+                            "example": "Me gusta la quinoa. / I like the quinoa.",
                             "type": "grain"
                         },
                         {
                             "en": "beans",
                             "es": "frijoles",
-                            "example": "Me gusta frijoles. / I like beans.",
+                            "example": "Me gustan los frijoles. / I like the beans.",
                             "type": "grain"
                         },
                         {
                             "en": "lentils",
                             "es": "lentejas",
-                            "example": "Me gusta lentejas. / I like lentils.",
+                            "example": "Me gustan las lentejas. / I like the lentils.",
                             "type": "grain"
                         },
                         {
                             "en": "chickpeas",
                             "es": "garbanzos",
-                            "example": "Me gusta garbanzos. / I like chickpeas.",
+                            "example": "Me gustan los garbanzos. / I like the chickpeas.",
                             "type": "grain"
                         },
                         {
                             "en": "peanuts",
                             "es": "cacahuetes",
-                            "example": "Me gusta cacahuetes. / I like peanuts.",
+                            "example": "Me gustan los cacahuetes. / I like the peanuts.",
                             "type": "grain"
                         },
                         {
                             "en": "cashew",
                             "es": "anacardo",
-                            "example": "Me gusta anacardo. / I like cashew.",
+                            "example": "Me gusta el anacardo. / I like the cashew.",
                             "type": "grain"
                         },
                         {
                             "en": "almond",
                             "es": "almendra",
-                            "example": "Me gusta almendra. / I like almond.",
+                            "example": "Me gusta la almendra. / I like the almond.",
                             "type": "grain"
                         },
                         {
                             "en": "hazelnut",
                             "es": "avellana",
-                            "example": "Me gusta avellana. / I like hazelnut.",
+                            "example": "Me gusta la avellana. / I like the hazelnut.",
                             "type": "grain"
                         },
                         {
                             "en": "walnut",
                             "es": "nuez",
-                            "example": "Me gusta nuez. / I like walnut.",
+                            "example": "Me gusta la nuez. / I like the walnut.",
                             "type": "grain"
                         },
                         {
                             "en": "flax",
                             "es": "lino",
-                            "example": "Me gusta lino. / I like flax.",
+                            "example": "Me gusta el lino. / I like the flax.",
                             "type": "grain"
                         },
                         {
                             "en": "soy",
                             "es": "soya",
-                            "example": "Me gusta soya. / I like soy.",
+                            "example": "Me gusta la soya. / I like the soy.",
                             "type": "grain"
                         },
                         {
                             "en": "popcorn",
                             "es": "palomitas de maíz",
-                            "example": "Me gusta palomitas de maíz. / I like popcorn.",
+                            "example": "Me gustan las palomitas de maíz. / I like the popcorn.",
                             "type": "grain"
                         },
                         {
                             "en": "bulgur",
                             "es": "bulgur",
-                            "example": "Me gusta bulgur. / I like bulgur.",
+                            "example": "Me gusta el bulgur. / I like the bulgur.",
                             "type": "grain"
                         },
                         {
                             "en": "couscous",
                             "es": "cuscús",
-                            "example": "Me gusta cuscús. / I like couscous.",
+                            "example": "Me gusta el cuscús. / I like the couscous.",
                             "type": "grain"
                         },
                         {
                             "en": "amaranth",
                             "es": "amaranto",
-                            "example": "Me gusta amaranto. / I like amaranth.",
+                            "example": "Me gusta el amaranto. / I like the amaranth.",
                             "type": "grain"
                         },
                         {
                             "en": "spelt",
                             "es": "espelta",
-                            "example": "Me gusta espelta. / I like spelt.",
+                            "example": "Me gusta la espelta. / I like the spelt.",
                             "type": "grain"
                         },
                         {
                             "en": "buckwheat",
                             "es": "trigo sarraceno",
-                            "example": "Me gusta trigo sarraceno. / I like buckwheat.",
+                            "example": "Me gusta el trigo sarraceno. / I like the buckwheat.",
                             "type": "grain"
                         },
                         {
                             "en": "macadamia",
                             "es": "macadamia",
-                            "example": "Me gusta macadamia. / I like macadamia.",
+                            "example": "Me gusta la macadamia. / I like the macadamia.",
                             "type": "grain"
                         },
                         {
                             "en": "pistachio",
                             "es": "pistacho",
-                            "example": "Me gusta pistacho. / I like pistachio.",
+                            "example": "Me gusta el pistacho. / I like the pistachio.",
                             "type": "grain"
                         },
                         {
                             "en": "pine nut",
                             "es": "piñón",
-                            "example": "Me gusta piñón. / I like pine nut.",
+                            "example": "Me gusta el piñón. / I like the pine nut.",
                             "type": "grain"
                         },
                         {
                             "en": "pecan",
                             "es": "pecana",
-                            "example": "Me gusta pecana. / I like pecan.",
+                            "example": "Me gusta la pecana. / I like the pecan.",
                             "type": "grain"
                         },
                         {
                             "en": "sesame",
                             "es": "sésamo",
-                            "example": "Me gusta sésamo. / I like sesame.",
+                            "example": "Me gusta el sésamo. / I like the sesame.",
                             "type": "grain"
                         },
                         {
                             "en": "sunflower seed",
                             "es": "semilla de girasol",
-                            "example": "Me gusta semilla de girasol. / I like sunflower seed.",
+                            "example": "Me gusta la semilla de girasol. / I like the sunflower seed.",
                             "type": "grain"
                         }
                     ]
@@ -6865,85 +6852,85 @@
                         {
                             "en": "water",
                             "es": "agua",
-                            "example": "Me gusta agua. / I like water.",
+                            "example": "Me gusta el agua. / I like the water.",
                             "type": "noun"
                         },
                         {
                             "en": "milk",
                             "es": "leche",
-                            "example": "Me gusta leche. / I like milk.",
+                            "example": "Me gusta la leche. / I like the milk.",
                             "type": "noun"
                         },
                         {
                             "en": "coffee",
                             "es": "café",
-                            "example": "Me gusta café. / I like coffee.",
+                            "example": "Me gusta el café. / I like the coffee.",
                             "type": "noun"
                         },
                         {
                             "en": "tea",
                             "es": "té",
-                            "example": "Me gusta té. / I like tea.",
+                            "example": "Me gusta el té. / I like the tea.",
                             "type": "noun"
                         },
                         {
                             "en": "juice",
                             "es": "jugo",
-                            "example": "Me gusta jugo. / I like juice.",
+                            "example": "Me gusta el jugo. / I like the juice.",
                             "type": "noun"
                         },
                         {
                             "en": "soda",
                             "es": "gaseosa",
-                            "example": "Me gusta gaseosa. / I like soda.",
+                            "example": "Me gusta la gaseosa. / I like the soda.",
                             "type": "noun"
                         },
                         {
                             "en": "beer",
                             "es": "cerveza",
-                            "example": "Me gusta cerveza. / I like beer.",
+                            "example": "Me gusta la cerveza. / I like the beer.",
                             "type": "noun"
                         },
                         {
                             "en": "wine",
                             "es": "vino",
-                            "example": "Me gusta vino. / I like wine.",
+                            "example": "Me gusta el vino. / I like the wine.",
                             "type": "noun"
                         },
                         {
                             "en": "whiskey",
                             "es": "whisky",
-                            "example": "Me gusta whisky. / I like whiskey.",
+                            "example": "Me gusta el whisky. / I like the whiskey.",
                             "type": "noun"
                         },
                         {
                             "en": "vodka",
                             "es": "vodka",
-                            "example": "Me gusta vodka. / I like vodka.",
+                            "example": "Me gusta el vodka. / I like the vodka.",
                             "type": "noun"
                         },
                         {
                             "en": "bread",
                             "es": "pan",
-                            "example": "Me gusta pan. / I like bread.",
+                            "example": "Me gusta el pan. / I like the bread.",
                             "type": "noun"
                         },
                         {
                             "en": "butter",
                             "es": "mantequilla",
-                            "example": "Me gusta mantequilla. / I like butter.",
+                            "example": "Me gusta la mantequilla. / I like the butter.",
                             "type": "noun"
                         },
                         {
                             "en": "cheese",
                             "es": "queso",
-                            "example": "Me gusta queso. / I like cheese.",
+                            "example": "Me gusta el queso. / I like the cheese.",
                             "type": "noun"
                         },
                         {
                             "en": "yogurt",
                             "es": "yogur",
-                            "example": "Me gusta yogur. / I like yogurt.",
+                            "example": "Me gusta el yogur. / I like the yogurt.",
                             "type": "noun"
                         },
                         {
@@ -6955,283 +6942,283 @@
                         {
                             "en": "ice cream",
                             "es": "helado",
-                            "example": "Me gusta helado. / I like ice cream.",
+                            "example": "Me gusta el helado. / I like the ice cream.",
                             "type": "noun"
                         },
                         {
                             "en": "egg",
                             "es": "huevo",
-                            "example": "Me gusta huevo. / I like egg.",
+                            "example": "Me gusta el huevo. / I like the egg.",
                             "type": "noun"
                         },
                         {
                             "en": "flour",
                             "es": "harina",
-                            "example": "Me gusta harina. / I like flour.",
+                            "example": "Me gusta la harina. / I like the flour.",
                             "type": "noun"
                         },
                         {
                             "en": "sugar",
                             "es": "azúcar",
-                            "example": "Me gusta azúcar. / I like sugar.",
+                            "example": "Me gusta el azúcar. / I like the sugar.",
                             "type": "noun"
                         },
                         {
                             "en": "salt",
                             "es": "sal",
-                            "example": "Me gusta sal. / I like salt.",
+                            "example": "Me gusta la sal. / I like the salt.",
                             "type": "noun"
                         },
                         {
                             "en": "pepper",
                             "es": "pimienta",
-                            "example": "Me gusta pimienta. / I like pepper.",
+                            "example": "Me gusta la pimienta. / I like the pepper.",
                             "type": "noun"
                         },
                         {
                             "en": "oil",
                             "es": "aceite",
-                            "example": "Me gusta aceite. / I like oil.",
+                            "example": "Me gusta el aceite. / I like the oil.",
                             "type": "noun"
                         },
                         {
                             "en": "vinegar",
                             "es": "vinagre",
-                            "example": "Me gusta vinagre. / I like vinegar.",
+                            "example": "Me gusta el vinagre. / I like the vinegar.",
                             "type": "noun"
                         },
                         {
                             "en": "ketchup",
                             "es": "kétchup",
-                            "example": "Me gusta kétchup. / I like ketchup.",
+                            "example": "Me gusta el kétchup. / I like the ketchup.",
                             "type": "noun"
                         },
                         {
                             "en": "mustard",
                             "es": "mostaza",
-                            "example": "Me gusta mostaza. / I like mustard.",
+                            "example": "Me gusta la mostaza. / I like the mustard.",
                             "type": "noun"
                         },
                         {
                             "en": "mayonnaise",
                             "es": "mayonesa",
-                            "example": "Me gusta mayonesa. / I like mayonnaise.",
+                            "example": "Me gusta la mayonesa. / I like the mayonnaise.",
                             "type": "noun"
                         },
                         {
                             "en": "honey",
                             "es": "miel",
-                            "example": "Me gusta miel. / I like honey.",
+                            "example": "Me gusta la miel. / I like the honey.",
                             "type": "noun"
                         },
                         {
                             "en": "jam",
                             "es": "mermelada",
-                            "example": "Me gusta mermelada. / I like jam.",
+                            "example": "Me gusta la mermelada. / I like the jam.",
                             "type": "noun"
                         },
                         {
                             "en": "chocolate",
                             "es": "chocolate",
-                            "example": "Me gusta chocolate. / I like chocolate.",
+                            "example": "Me gusta el chocolate. / I like the chocolate.",
                             "type": "noun"
                         },
                         {
                             "en": "candy",
                             "es": "dulce",
-                            "example": "Me gusta dulce. / I like candy.",
+                            "example": "Me gusta el dulce. / I like the candy.",
                             "type": "noun"
                         },
                         {
                             "en": "cookie",
                             "es": "galleta",
-                            "example": "Me gusta galleta. / I like cookie.",
+                            "example": "Me gusta la galleta. / I like the cookie.",
                             "type": "noun"
                         },
                         {
                             "en": "cake",
                             "es": "pastel",
-                            "example": "Me gusta pastel. / I like cake.",
+                            "example": "Me gusta el pastel. / I like the cake.",
                             "type": "noun"
                         },
                         {
                             "en": "pie",
                             "es": "tarta",
-                            "example": "Me gusta tarta. / I like pie.",
+                            "example": "Me gusta la tarta. / I like the pie.",
                             "type": "noun"
                         },
                         {
                             "en": "pizza",
                             "es": "pizza",
-                            "example": "Me gusta pizza. / I like pizza.",
+                            "example": "Me gusta la pizza. / I like the pizza.",
                             "type": "noun"
                         },
                         {
                             "en": "pasta",
                             "es": "pasta",
-                            "example": "Me gusta pasta. / I like pasta.",
+                            "example": "Me gusta la pasta. / I like the pasta.",
                             "type": "noun"
                         },
                         {
                             "en": "noodles",
                             "es": "fideos",
-                            "example": "Me gusta fideos. / I like noodles.",
+                            "example": "Me gustan los fideos. / I like the noodles.",
                             "type": "noun"
                         },
                         {
                             "en": "soup",
                             "es": "sopa",
-                            "example": "Me gusta sopa. / I like soup.",
+                            "example": "Me gusta la sopa. / I like the soup.",
                             "type": "noun"
                         },
                         {
                             "en": "salad",
                             "es": "ensalada",
-                            "example": "Me gusta ensalada. / I like salad.",
+                            "example": "Me gusta la ensalada. / I like the salad.",
                             "type": "noun"
                         },
                         {
                             "en": "sandwich",
                             "es": "sándwich",
-                            "example": "Me gusta sándwich. / I like sandwich.",
+                            "example": "Me gusta el sándwich. / I like the sandwich.",
                             "type": "noun"
                         },
                         {
                             "en": "burger",
                             "es": "hamburguesa",
-                            "example": "Me gusta hamburguesa. / I like burger.",
+                            "example": "Me gusta la hamburguesa. / I like the burger.",
                             "type": "noun"
                         },
                         {
                             "en": "hot dog",
                             "es": "perro caliente",
-                            "example": "Me gusta perro caliente. / I like hot dog.",
+                            "example": "Me gusta el perro caliente. / I like the hot dog.",
                             "type": "noun"
                         },
                         {
                             "en": "taco",
                             "es": "taco",
-                            "example": "Me gusta taco. / I like taco.",
+                            "example": "Me gusta el taco. / I like the taco.",
                             "type": "noun"
                         },
                         {
                             "en": "sauce",
                             "es": "salsa",
-                            "example": "Me gusta salsa. / I like sauce.",
+                            "example": "Me gusta la salsa. / I like the sauce.",
                             "type": "noun"
                         },
                         {
                             "en": "dressing",
                             "es": "aderezo",
-                            "example": "Me gusta aderezo. / I like dressing.",
+                            "example": "Me gusta el aderezo. / I like the dressing.",
                             "type": "noun"
                         },
                         {
                             "en": "cereal",
                             "es": "cereal",
-                            "example": "Me gusta cereal. / I like cereal.",
+                            "example": "Me gusta el cereal. / I like the cereal.",
                             "type": "noun"
                         },
                         {
                             "en": "pancake",
                             "es": "panqueque",
-                            "example": "Me gusta panqueque. / I like pancake.",
+                            "example": "Me gusta el panqueque. / I like the pancake.",
                             "type": "noun"
                         },
                         {
                             "en": "waffle",
                             "es": "gofre",
-                            "example": "Me gusta gofre. / I like waffle.",
+                            "example": "Me gusta el gofre. / I like the waffle.",
                             "type": "noun"
                         },
                         {
                             "en": "toast",
                             "es": "tostada",
-                            "example": "Me gusta tostada. / I like toast.",
+                            "example": "Me gusta la tostada. / I like the toast.",
                             "type": "noun"
                         },
                         {
                             "en": "smoothie",
                             "es": "batido",
-                            "example": "Me gusta batido. / I like smoothie.",
+                            "example": "Me gusta el batido. / I like the smoothie.",
                             "type": "noun"
                         },
                         {
                             "en": "milkshake",
                             "es": "malteada",
-                            "example": "Me gusta malteada. / I like milkshake.",
+                            "example": "Me gusta la malteada. / I like the milkshake.",
                             "type": "noun"
                         },
                         {
                             "en": "lemonade",
                             "es": "limonada",
-                            "example": "Me gusta limonada. / I like lemonade.",
+                            "example": "Me gusta la limonada. / I like the lemonade.",
                             "type": "noun"
                         },
                         {
                             "en": "cocoa",
                             "es": "cacao",
-                            "example": "Me gusta cacao. / I like cocoa.",
+                            "example": "Me gusta el cacao. / I like the cocoa.",
                             "type": "noun"
                         },
                         {
                             "en": "spice",
                             "es": "especia",
-                            "example": "Me gusta especia. / I like spice.",
+                            "example": "Me gusta la especia. / I like the spice.",
                             "type": "noun"
                         },
                         {
                             "en": "cinnamon",
                             "es": "canela",
-                            "example": "Me gusta canela. / I like cinnamon.",
+                            "example": "Me gusta la canela. / I like the cinnamon.",
                             "type": "noun"
                         },
                         {
                             "en": "vanilla",
                             "es": "vainilla",
-                            "example": "Me gusta vainilla. / I like vanilla.",
+                            "example": "Me gusta la vainilla. / I like the vanilla.",
                             "type": "noun"
                         },
                         {
                             "en": "paprika",
                             "es": "pimentón",
-                            "example": "Me gusta pimentón. / I like paprika.",
+                            "example": "Me gusta el pimentón. / I like the paprika.",
                             "type": "noun"
                         },
                         {
                             "en": "oregano",
                             "es": "orégano",
-                            "example": "Me gusta orégano. / I like oregano.",
+                            "example": "Me gusta el orégano. / I like the oregano.",
                             "type": "noun"
                         },
                         {
                             "en": "basil",
                             "es": "albahaca",
-                            "example": "Me gusta albahaca. / I like basil.",
+                            "example": "Me gusta la albahaca. / I like the basil.",
                             "type": "noun"
                         },
                         {
                             "en": "mint",
                             "es": "menta",
-                            "example": "Me gusta menta. / I like mint.",
+                            "example": "Me gusta la menta. / I like the mint.",
                             "type": "noun"
                         },
                         {
                             "en": "garlic powder",
                             "es": "ajo en polvo",
-                            "example": "Me gusta ajo en polvo. / I like garlic powder.",
+                            "example": "Me gusta el ajo en polvo. / I like the garlic powder.",
                             "type": "noun"
                         },
                         {
                             "en": "soy sauce",
                             "es": "salsa de soja",
-                            "example": "Me gusta salsa de soja. / I like soy sauce.",
+                            "example": "Me gusta la salsa de soja. / I like the soy sauce.",
                             "type": "noun"
                         },
                         {
                             "en": "olive oil",
                             "es": "aceite de oliva",
-                            "example": "Me gusta aceite de oliva. / I like olive oil.",
+                            "example": "Me gusta el aceite de oliva. / I like the olive oil.",
                             "type": "noun"
                         }
                     ]
@@ -7243,265 +7230,265 @@
                         {
                             "en": "knife",
                             "es": "cuchillo",
-                            "example": "Me gusta cuchillo. / I like knife.",
+                            "example": "Me gusta el cuchillo. / I like the knife.",
                             "type": "noun"
                         },
                         {
                             "en": "fork",
                             "es": "tenedor",
-                            "example": "Me gusta tenedor. / I like fork.",
+                            "example": "Me gusta el tenedor. / I like the fork.",
                             "type": "noun"
                         },
                         {
                             "en": "spoon",
                             "es": "cuchara",
-                            "example": "Me gusta cuchara. / I like spoon.",
+                            "example": "Me gusta la cuchara. / I like the spoon.",
                             "type": "noun"
                         },
                         {
                             "en": "plate",
                             "es": "plato",
-                            "example": "Me gusta plato. / I like plate.",
+                            "example": "Me gusta el plato. / I like the plate.",
                             "type": "noun"
                         },
                         {
                             "en": "bowl",
                             "es": "tazón",
-                            "example": "Me gusta tazón. / I like bowl.",
+                            "example": "Me gusta el tazón. / I like the bowl.",
                             "type": "noun"
                         },
                         {
                             "en": "cup",
                             "es": "taza",
-                            "example": "Me gusta taza. / I like cup.",
+                            "example": "Me gusta la taza. / I like the cup.",
                             "type": "noun"
                         },
                         {
                             "en": "glass",
                             "es": "vaso",
-                            "example": "Me gusta vaso. / I like glass.",
+                            "example": "Me gusta el vaso. / I like the glass.",
                             "type": "noun"
                         },
                         {
                             "en": "pot",
                             "es": "olla",
-                            "example": "Me gusta olla. / I like pot.",
+                            "example": "Me gusta la olla. / I like the pot.",
                             "type": "noun"
                         },
                         {
                             "en": "pan",
                             "es": "sartén",
-                            "example": "Me gusta sartén. / I like pan.",
+                            "example": "Me gusta la sartén. / I like the pan.",
                             "type": "noun"
                         },
                         {
                             "en": "skillet",
                             "es": "sartén",
-                            "example": "Me gusta sartén. / I like skillet.",
+                            "example": "Me gusta la sartén. / I like the skillet.",
                             "type": "noun"
                         },
                         {
                             "en": "oven",
                             "es": "horno",
-                            "example": "Me gusta horno. / I like oven.",
+                            "example": "Me gusta el horno. / I like the oven.",
                             "type": "noun"
                         },
                         {
                             "en": "stove",
                             "es": "estufa",
-                            "example": "Me gusta estufa. / I like stove.",
+                            "example": "Me gusta la estufa. / I like the stove.",
                             "type": "noun"
                         },
                         {
                             "en": "microwave",
                             "es": "microondas",
-                            "example": "Me gusta microondas. / I like microwave.",
+                            "example": "Me gusta el microondas. / I like the microwave.",
                             "type": "noun"
                         },
                         {
                             "en": "refrigerator",
                             "es": "refrigerador",
-                            "example": "Me gusta refrigerador. / I like refrigerator.",
+                            "example": "Me gusta el refrigerador. / I like the refrigerator.",
                             "type": "noun"
                         },
                         {
                             "en": "blender",
                             "es": "licuadora",
-                            "example": "Me gusta licuadora. / I like blender.",
+                            "example": "Me gusta la licuadora. / I like the blender.",
                             "type": "noun"
                         },
                         {
                             "en": "toaster",
                             "es": "tostadora",
-                            "example": "Me gusta tostadora. / I like toaster.",
+                            "example": "Me gusta la tostadora. / I like the toaster.",
                             "type": "noun"
                         },
                         {
                             "en": "mixer",
                             "es": "batidora",
-                            "example": "Me gusta batidora. / I like mixer.",
+                            "example": "Me gusta la batidora. / I like the mixer.",
                             "type": "noun"
                         },
                         {
                             "en": "rolling pin",
                             "es": "mazo",
-                            "example": "Me gusta mazo. / I like rolling pin.",
+                            "example": "Me gusta el mazo. / I like the rolling pin.",
                             "type": "noun"
                         },
                         {
                             "en": "cutting board",
                             "es": "tabla de cortar",
-                            "example": "Me gusta tabla de cortar. / I like cutting board.",
+                            "example": "Me gusta la tabla de cortar. / I like cutting board.",
                             "type": "noun"
                         },
                         {
                             "en": "ladle",
                             "es": "cucharón",
-                            "example": "Me gusta cucharón. / I like ladle.",
+                            "example": "Me gusta el cucharón. / I like the ladle.",
                             "type": "noun"
                         },
                         {
                             "en": "spatula",
                             "es": "espatula",
-                            "example": "Me gusta espatula. / I like spatula.",
+                            "example": "Me gusta la espatula. / I like the spatula.",
                             "type": "noun"
                         },
                         {
                             "en": "tongs",
                             "es": "pinzas",
-                            "example": "Me gusta pinzas. / I like tongs.",
+                            "example": "Me gustan las pinzas. / I like the tongs.",
                             "type": "noun"
                         },
                         {
                             "en": "whisk",
                             "es": "batidor",
-                            "example": "Me gusta batidor. / I like whisk.",
+                            "example": "Me gusta el batidor. / I like the whisk.",
                             "type": "noun"
                         },
                         {
                             "en": "colander",
                             "es": "colador",
-                            "example": "Me gusta colador. / I like colander.",
+                            "example": "Me gusta el colador. / I like the colander.",
                             "type": "noun"
                         },
                         {
                             "en": "grater",
                             "es": "rallador",
-                            "example": "Me gusta rallador. / I like grater.",
+                            "example": "Me gusta el rallador. / I like the grater.",
                             "type": "noun"
                         },
                         {
                             "en": "measuring cup",
                             "es": "taza medidora",
-                            "example": "Me gusta taza medidora. / I like measuring cup.",
+                            "example": "Me gusta la taza medidora. / I like the measuring cup.",
                             "type": "noun"
                         },
                         {
                             "en": "measuring spoon",
                             "es": "cuchara medidora",
-                            "example": "Me gusta cuchara medidora. / I like measuring spoon.",
+                            "example": "Me gusta la cuchara medidora. / I like the measuring spoon.",
                             "type": "noun"
                         },
                         {
                             "en": "can opener",
                             "es": "abrelatas",
-                            "example": "Me gusta abrelatas. / I like can opener.",
+                            "example": "Me gusta el abrelatas. / I like the can opener.",
                             "type": "noun"
                         },
                         {
                             "en": "corkscrew",
                             "es": "sacacorchos",
-                            "example": "Me gusta sacacorchos. / I like corkscrew.",
+                            "example": "Me gusta el sacacorchos. / I like the corkscrew.",
                             "type": "noun"
                         },
                         {
                             "en": "strainer",
                             "es": "colador",
-                            "example": "Me gusta colador. / I like strainer.",
+                            "example": "Me gusta el colador. / I like the strainer.",
                             "type": "noun"
                         },
                         {
                             "en": "funnel",
                             "es": "embudo",
-                            "example": "Me gusta embudo. / I like funnel.",
+                            "example": "Me gusta el embudo. / I like the funnel.",
                             "type": "noun"
                         },
                         {
                             "en": "baking sheet",
                             "es": "bandeja para hornear",
-                            "example": "Me gusta bandeja para hornear. / I like baking sheet.",
+                            "example": "Me gusta la bandeja para hornear. / I like the baking sheet.",
                             "type": "noun"
                         },
                         {
                             "en": "muffin tin",
                             "es": "molde para muffins",
-                            "example": "Me gusta molde para muffins. / I like muffin tin.",
+                            "example": "Me gusta el molde para muffins. / I like the muffin tin.",
                             "type": "noun"
                         },
                         {
                             "en": "pie dish",
                             "es": "molde para tarta",
-                            "example": "Me gusta molde para tarta. / I like pie dish.",
+                            "example": "Me gusta el molde para tarta. / I like the pie dish.",
                             "type": "noun"
                         },
                         {
                             "en": "cake pan",
                             "es": "molde para pastel",
-                            "example": "Me gusta molde para pastel. / I like cake pan.",
+                            "example": "Me gusta el molde para pastel. / I like the cake pan.",
                             "type": "noun"
                         },
                         {
                             "en": "wok",
                             "es": "wok",
-                            "example": "Me gusta wok. / I like wok.",
+                            "example": "Me gusta el wok. / I like the wok.",
                             "type": "noun"
                         },
                         {
                             "en": "pressure cooker",
                             "es": "olla a presión",
-                            "example": "Me gusta olla a presión. / I like pressure cooker.",
+                            "example": "Me gusta la olla a presión. / I like the pressure cooker.",
                             "type": "noun"
                         },
                         {
                             "en": "slow cooker",
                             "es": "olla de cocción lenta",
-                            "example": "Me gusta olla de cocción lenta. / I like slow cooker.",
+                            "example": "Me gusta la olla de cocción lenta. / I like the slow cooker.",
                             "type": "noun"
                         },
                         {
                             "en": "coffee maker",
                             "es": "cafetera",
-                            "example": "Me gusta cafetera. / I like coffee maker.",
+                            "example": "Me gusta la cafetera. / I like the coffee maker.",
                             "type": "noun"
                         },
                         {
                             "en": "kettle",
                             "es": "hervidor",
-                            "example": "Me gusta hervidor. / I like kettle.",
+                            "example": "Me gusta el hervidor. / I like the kettle.",
                             "type": "noun"
                         },
                         {
                             "en": "teapot",
                             "es": "tetera",
-                            "example": "Me gusta tetera. / I like teapot.",
+                            "example": "Me gusta la tetera. / I like the teapot.",
                             "type": "noun"
                         },
                         {
                             "en": "sugar bowl",
                             "es": "azucarera",
-                            "example": "Me gusta azucarera. / I like sugar bowl.",
+                            "example": "Me gusta la azucarera. / I like the sugar bowl.",
                             "type": "noun"
                         },
                         {
                             "en": "salt shaker",
                             "es": "salero",
-                            "example": "Me gusta salero. / I like salt shaker.",
+                            "example": "Me gusta el salero. / I like the salt shaker.",
                             "type": "noun"
                         },
                         {
                             "en": "pepper shaker",
                             "es": "pimentero",
-                            "example": "Me gusta pimentero. / I like pepper shaker.",
+                            "example": "Me gusta el pimentero. / I like the pepper shaker.",
                             "type": "noun"
                         }
                     ]
@@ -7536,7 +7523,7 @@
                         {
                             "en": "cow",
                             "es": "vaca",
-                            "example": "Veo un vaca. / I see a cow.",
+                            "example": "Veo una vaca. / I see a cow.",
                             "type": "noun"
                         },
                         {
@@ -7554,13 +7541,13 @@
                         {
                             "en": "sheep",
                             "es": "oveja",
-                            "example": "Veo un oveja. / I see a sheep.",
+                            "example": "Veo una oveja. / I see a sheep.",
                             "type": "noun"
                         },
                         {
                             "en": "goat",
                             "es": "cabra",
-                            "example": "Veo un cabra. / I see a goat.",
+                            "example": "Veo una cabra. / I see a goat.",
                             "type": "noun"
                         },
                         {
@@ -7608,7 +7595,7 @@
                         {
                             "en": "bear",
                             "es": "oso",
-                            "example": "Soporto el dolor. / I bear the pain.",
+                            "example": "Veo un oso. / I see a bear.",
                             "type": "noun"
                         },
                         {
@@ -7638,25 +7625,25 @@
                         {
                             "en": "snake",
                             "es": "serpiente",
-                            "example": "Veo un serpiente. / I see a snake.",
+                            "example": "Veo una serpiente. / I see a snake.",
                             "type": "noun"
                         },
                         {
                             "en": "frog",
                             "es": "rana",
-                            "example": "Veo un rana. / I see a frog.",
+                            "example": "Veo una rana. / I see a frog.",
                             "type": "noun"
                         },
                         {
                             "en": "turtle",
                             "es": "tortuga",
-                            "example": "Veo un tortuga. / I see a turtle.",
+                            "example": "Veo una tortuga. / I see a turtle.",
                             "type": "noun"
                         },
                         {
                             "en": "whale",
                             "es": "ballena",
-                            "example": "Veo un ballena. / I see a whale.",
+                            "example": "Veo una ballena. / I see a whale.",
                             "type": "noun"
                         },
                         {
@@ -7692,25 +7679,25 @@
                         {
                             "en": "bee",
                             "es": "abeja",
-                            "example": "Veo un abeja. / I see a bee.",
+                            "example": "Veo una abeja. / I see a bee.",
                             "type": "noun"
                         },
                         {
                             "en": "ant",
                             "es": "hormiga",
-                            "example": "Veo un hormiga. / I see an ant.",
+                            "example": "Veo una hormiga. / I see an ant.",
                             "type": "noun"
                         },
                         {
                             "en": "butterfly",
                             "es": "mariposa",
-                            "example": "Veo un mariposa. / I see a butterfly.",
+                            "example": "Veo una mariposa. / I see a butterfly.",
                             "type": "noun"
                         },
                         {
                             "en": "spider",
                             "es": "araña",
-                            "example": "Veo un araña. / I see a spider.",
+                            "example": "Veo una araña. / I see a spider.",
                             "type": "noun"
                         },
                         {
@@ -7722,7 +7709,7 @@
                         {
                             "en": "rat",
                             "es": "rata",
-                            "example": "Veo un rata. / I see a rat.",
+                            "example": "Veo una rata. / I see a rat.",
                             "type": "noun"
                         },
                         {
@@ -7758,7 +7745,7 @@
                         {
                             "en": "seal",
                             "es": "foca",
-                            "example": "Veo un foca. / I see a seal.",
+                            "example": "Veo una foca. / I see a seal.",
                             "type": "noun"
                         },
                         {
@@ -7776,13 +7763,13 @@
                         {
                             "en": "zebra",
                             "es": "cebra",
-                            "example": "Veo un cebra. / I see a zebra.",
+                            "example": "Veo una cebra. / I see a zebra.",
                             "type": "noun"
                         },
                         {
                             "en": "giraffe",
                             "es": "jirafa",
-                            "example": "Veo un jirafa. / I see a giraffe.",
+                            "example": "Veo una jirafa. / I see a giraffe.",
                             "type": "noun"
                         },
                         {
@@ -7812,7 +7799,7 @@
                         {
                             "en": "lobster",
                             "es": "langosta",
-                            "example": "Veo un langosta. / I see a lobster.",
+                            "example": "Veo una langosta. / I see a lobster.",
                             "type": "noun"
                         },
                         {
@@ -7830,391 +7817,391 @@
                         {
                             "en": "continent",
                             "es": "continente",
-                            "example": "Veo continente. / I see continent.",
+                            "example": "Veo un continente. / I see a continent.",
                             "type": "noun"
                         },
                         {
                             "en": "ocean",
                             "es": "océano",
-                            "example": "Veo océano. / I see ocean.",
+                            "example": "Veo un océano. / I see an ocean.",
                             "type": "noun"
                         },
                         {
                             "en": "sea",
                             "es": "mar",
-                            "example": "Veo mar. / I see sea.",
+                            "example": "Veo un mar. / I see a sea.",
                             "type": "noun"
                         },
                         {
                             "en": "river",
                             "es": "río",
-                            "example": "Veo río. / I see river.",
+                            "example": "Veo un río. / I see a river.",
                             "type": "noun"
                         },
                         {
                             "en": "lake",
                             "es": "lago",
-                            "example": "Veo lago. / I see lake.",
+                            "example": "Veo un lago. / I see a lake.",
                             "type": "noun"
                         },
                         {
                             "en": "pond",
                             "es": "estanque",
-                            "example": "Veo estanque. / I see pond.",
+                            "example": "Veo un estanque. / I see a pond.",
                             "type": "noun"
                         },
                         {
                             "en": "mountain",
                             "es": "montaña",
-                            "example": "Veo montaña. / I see mountain.",
+                            "example": "Veo una montaña. / I see a mountain.",
                             "type": "noun"
                         },
                         {
                             "en": "hill",
                             "es": "colina",
-                            "example": "Veo colina. / I see hill.",
+                            "example": "Veo una colina. / I see a hill.",
                             "type": "noun"
                         },
                         {
                             "en": "valley",
                             "es": "valle",
-                            "example": "Veo valle. / I see valley.",
+                            "example": "Veo un valle. / I see a valley.",
                             "type": "noun"
                         },
                         {
                             "en": "desert",
                             "es": "desierto",
-                            "example": "Veo desierto. / I see desert.",
+                            "example": "Veo un desierto. / I see a desert.",
                             "type": "noun"
                         },
                         {
                             "en": "forest",
                             "es": "bosque",
-                            "example": "Veo bosque. / I see forest.",
+                            "example": "Veo un bosque. / I see a forest.",
                             "type": "noun"
                         },
                         {
                             "en": "jungle",
                             "es": "selva",
-                            "example": "Veo selva. / I see jungle.",
+                            "example": "Veo una selva. / I see a jungle.",
                             "type": "noun"
                         },
                         {
                             "en": "swamp",
                             "es": "pantano",
-                            "example": "Veo pantano. / I see swamp.",
+                            "example": "Veo un pantano. / I see a swamp.",
                             "type": "noun"
                         },
                         {
                             "en": "cave",
                             "es": "cueva",
-                            "example": "Veo cueva. / I see cave.",
+                            "example": "Veo una cueva. / I see a cave.",
                             "type": "noun"
                         },
                         {
                             "en": "volcano",
                             "es": "volcán",
-                            "example": "Veo volcán. / I see volcano.",
+                            "example": "Veo un volcán. / I see a volcano.",
                             "type": "noun"
                         },
                         {
                             "en": "waterfall",
                             "es": "cascada",
-                            "example": "Veo cascada. / I see waterfall.",
+                            "example": "Veo una cascada. / I see a waterfall.",
                             "type": "noun"
                         },
                         {
                             "en": "island",
                             "es": "isla",
-                            "example": "Veo isla. / I see island.",
+                            "example": "Veo una isla. / I see an island.",
                             "type": "noun"
                         },
                         {
                             "en": "peninsula",
                             "es": "península",
-                            "example": "Veo península. / I see peninsula.",
+                            "example": "Veo una península. / I see a peninsula.",
                             "type": "noun"
                         },
                         {
                             "en": "cape",
                             "es": "cabo",
-                            "example": "Veo cabo. / I see cape.",
+                            "example": "Veo un cabo. / I see a cape.",
                             "type": "noun"
                         },
                         {
                             "en": "bay",
                             "es": "bahía",
-                            "example": "Veo bahía. / I see bay.",
+                            "example": "Veo una bahía. / I see a bay.",
                             "type": "noun"
                         },
                         {
                             "en": "beach",
                             "es": "playa",
-                            "example": "Veo playa. / I see beach.",
+                            "example": "Veo una playa. / I see a beach.",
                             "type": "noun"
                         },
                         {
                             "en": "shore",
                             "es": "orilla",
-                            "example": "Veo orilla. / I see shore.",
+                            "example": "Veo una orilla. / I see a shore.",
                             "type": "noun"
                         },
                         {
                             "en": "coast",
                             "es": "costa",
-                            "example": "Veo costa. / I see coast.",
+                            "example": "Veo una costa. / I see a coast.",
                             "type": "noun"
                         },
                         {
                             "en": "cliff",
                             "es": "acantilado",
-                            "example": "Veo acantilado. / I see cliff.",
+                            "example": "Veo un acantilado. / I see a cliff.",
                             "type": "noun"
                         },
                         {
                             "en": "canyon",
                             "es": "cañón",
-                            "example": "Veo cañón. / I see canyon.",
+                            "example": "Veo un cañón. / I see a canyon.",
                             "type": "noun"
                         },
                         {
                             "en": "glacier",
                             "es": "glaciar",
-                            "example": "Veo glaciar. / I see glacier.",
+                            "example": "Veo un glaciar. / I see a glacier.",
                             "type": "noun"
                         },
                         {
                             "en": "plain",
                             "es": "llanura",
-                            "example": "Veo llanura. / I see plain.",
+                            "example": "Veo una llanura. / I see a plain.",
                             "type": "noun"
                         },
                         {
                             "en": "plateau",
                             "es": "meseta",
-                            "example": "Veo meseta. / I see plateau.",
+                            "example": "Veo una meseta. / I see a plateau.",
                             "type": "noun"
                         },
                         {
                             "en": "reef",
                             "es": "arrecife",
-                            "example": "Veo arrecife. / I see reef.",
+                            "example": "Veo un arrecife. / I see a reef.",
                             "type": "noun"
                         },
                         {
                             "en": "riverbank",
                             "es": "ribera",
-                            "example": "Veo ribera. / I see riverbank.",
+                            "example": "Veo una ribera. / I see a riverbank.",
                             "type": "noun"
                         },
                         {
                             "en": "stream",
                             "es": "arroyo",
-                            "example": "Veo arroyo. / I see stream.",
+                            "example": "Veo un arroyo. / I see a stream.",
                             "type": "noun"
                         },
                         {
                             "en": "oasis",
                             "es": "oasis",
-                            "example": "Veo oasis. / I see oasis.",
+                            "example": "Veo un oasis. / I see an oasis.",
                             "type": "noun"
                         },
                         {
                             "en": "geyser",
                             "es": "géiser",
-                            "example": "Veo géiser. / I see geyser.",
+                            "example": "Veo un géiser. / I see a geyser.",
                             "type": "noun"
                         },
                         {
                             "en": "tree",
                             "es": "árbol",
-                            "example": "Veo árbol. / I see tree.",
+                            "example": "Veo un árbol. / I see a tree.",
                             "type": "noun"
                         },
                         {
                             "en": "flower",
                             "es": "flor",
-                            "example": "Veo flor. / I see flower.",
+                            "example": "Veo una flor. / I see a flower.",
                             "type": "noun"
                         },
                         {
                             "en": "grass",
                             "es": "hierba",
-                            "example": "Veo hierba. / I see grass.",
+                            "example": "Veo una hierba. / I see a grass.",
                             "type": "noun"
                         },
                         {
                             "en": "bush",
                             "es": "arbusto",
-                            "example": "Veo arbusto. / I see bush.",
+                            "example": "Veo un arbusto. / I see a bush.",
                             "type": "noun"
                         },
                         {
                             "en": "leaf",
                             "es": "hoja",
-                            "example": "Veo hoja. / I see leaf.",
+                            "example": "Veo una hoja. / I see a leaf.",
                             "type": "noun"
                         },
                         {
                             "en": "root",
                             "es": "raíz",
-                            "example": "Veo raíz. / I see root.",
+                            "example": "Veo una raíz. / I see a root.",
                             "type": "noun"
                         },
                         {
                             "en": "branch",
                             "es": "rama",
-                            "example": "Veo rama. / I see branch.",
+                            "example": "Veo una rama. / I see a branch.",
                             "type": "noun"
                         },
                         {
                             "en": "trunk",
                             "es": "tronco",
-                            "example": "Veo tronco. / I see trunk.",
+                            "example": "Veo un tronco. / I see a trunk.",
                             "type": "noun"
                         },
                         {
                             "en": "seed",
                             "es": "semilla",
-                            "example": "Veo semilla. / I see seed.",
+                            "example": "Veo una semilla. / I see a seed.",
                             "type": "noun"
                         },
                         {
                             "en": "soil",
                             "es": "suelo",
-                            "example": "Veo suelo. / I see soil.",
+                            "example": "Veo un suelo. / I see a soil.",
                             "type": "noun"
                         },
                         {
                             "en": "rock",
                             "es": "roca",
-                            "example": "Veo roca. / I see rock.",
+                            "example": "Veo una roca. / I see a rock.",
                             "type": "noun"
                         },
                         {
                             "en": "stone",
                             "es": "piedra",
-                            "example": "Veo piedra. / I see stone.",
+                            "example": "Veo una piedra. / I see a stone.",
                             "type": "noun"
                         },
                         {
                             "en": "sand",
                             "es": "arena",
-                            "example": "Veo arena. / I see sand.",
+                            "example": "Veo una arena. / I see a sand.",
                             "type": "noun"
                         },
                         {
                             "en": "mud",
                             "es": "barro",
-                            "example": "Veo barro. / I see mud.",
+                            "example": "Veo un barro. / I see a mud.",
                             "type": "noun"
                         },
                         {
                             "en": "dust",
                             "es": "polvo",
-                            "example": "Veo polvo. / I see dust.",
+                            "example": "Veo un polvo. / I see a dust.",
                             "type": "noun"
                         },
                         {
                             "en": "clay",
                             "es": "arcilla",
-                            "example": "Veo arcilla. / I see clay.",
+                            "example": "Veo una arcilla. / I see a clay.",
                             "type": "noun"
                         },
                         {
                             "en": "iceberg",
                             "es": "iceberg",
-                            "example": "Veo iceberg. / I see iceberg.",
+                            "example": "Veo un iceberg. / I see an iceberg.",
                             "type": "noun"
                         },
                         {
                             "en": "sky",
                             "es": "cielo",
-                            "example": "Veo cielo. / I see sky.",
+                            "example": "Veo un cielo. / I see a sky.",
                             "type": "noun"
                         },
                         {
                             "en": "star",
                             "es": "estrella",
-                            "example": "Veo estrella. / I see star.",
+                            "example": "Veo una estrella. / I see a star.",
                             "type": "noun"
                         },
                         {
                             "en": "moon",
                             "es": "luna",
-                            "example": "Veo luna. / I see moon.",
+                            "example": "Veo una luna. / I see a moon.",
                             "type": "noun"
                         },
                         {
                             "en": "planet",
                             "es": "planeta",
-                            "example": "Veo planeta. / I see planet.",
+                            "example": "Veo un planeta. / I see a planet.",
                             "type": "noun"
                         },
                         {
                             "en": "earth",
                             "es": "tierra",
-                            "example": "Veo tierra. / I see earth.",
+                            "example": "Veo una tierra. / I see an earth.",
                             "type": "noun"
                         },
                         {
                             "en": "sun",
                             "es": "sol",
-                            "example": "Veo sol. / I see sun.",
+                            "example": "Veo un sol. / I see a sun.",
                             "type": "noun"
                         },
                         {
                             "en": "cloud",
                             "es": "nube",
-                            "example": "Veo nube. / I see cloud.",
+                            "example": "Veo una nube. / I see a cloud.",
                             "type": "noun"
                         },
                         {
                             "en": "atmosphere",
                             "es": "atmósfera",
-                            "example": "Veo atmósfera. / I see atmosphere.",
+                            "example": "Veo una atmósfera. / I see an atmosphere.",
                             "type": "noun"
                         },
                         {
                             "en": "equator",
                             "es": "ecuador",
-                            "example": "Veo ecuador. / I see equator.",
+                            "example": "Veo un ecuador. / I see an equator.",
                             "type": "noun"
                         },
                         {
                             "en": "pole",
                             "es": "polo",
-                            "example": "Veo polo. / I see pole.",
+                            "example": "Veo un polo. / I see a pole.",
                             "type": "noun"
                         },
                         {
                             "en": "rainforest",
                             "es": "bosque tropical",
-                            "example": "Veo bosque tropical. / I see rainforest.",
+                            "example": "Veo un bosque tropical. / I see a rainforest.",
                             "type": "noun"
                         },
                         {
                             "en": "savanna",
                             "es": "sabana",
-                            "example": "Veo sabana. / I see savanna.",
+                            "example": "Veo una sabana. / I see a savanna.",
                             "type": "noun"
                         },
                         {
                             "en": "taiga",
                             "es": "taiga",
-                            "example": "Veo taiga. / I see taiga.",
+                            "example": "Veo una taiga. / I see a taiga.",
                             "type": "noun"
                         },
                         {
                             "en": "tundra",
                             "es": "tundra",
-                            "example": "Veo tundra. / I see tundra.",
+                            "example": "Veo una tundra. / I see a tundra.",
                             "type": "noun"
                         },
                         {
                             "en": "coral reef",
                             "es": "arrecife de coral",
-                            "example": "Veo arrecife de coral. / I see coral reef.",
+                            "example": "Veo un arrecife de coral. / I see a coral reef.",
                             "type": "noun"
                         }
                     ]
@@ -8717,7 +8704,7 @@
                         {
                             "en": "wake up",
                             "es": "despertarse",
-                            "example": "Despertarse por la mañana. / I wake up in the morning.",
+                            "example": "Me despierto por la mañana. / I wake up in the morning.",
                             "type": "noun"
                         },
                         {
@@ -8729,271 +8716,271 @@
                         {
                             "en": "make the bed",
                             "es": "hacer la cama",
-                            "example": "Hacer la cama por la mañana. / I make the bed in the morning.",
+                            "example": "Hago la cama por la mañana. / I make the bed in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "take a shower",
                             "es": "ducharse",
-                            "example": "Ducharse por la mañana. / I take a shower in the morning.",
+                            "example": "Me ducho por la mañana. / I take a shower in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "brush teeth",
                             "es": "cepillarse los dientes",
-                            "example": "Cepillarse los dientes por la mañana. / I brush my teeth in the morning.",
+                            "example": "Me cepillo los dientes por la mañana. / I brush my teeth in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "comb hair",
                             "es": "peinarse",
-                            "example": "Peinarse por la mañana. / I comb my hair in the morning.",
+                            "example": "Me peino por la mañana. / I comb my hair in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "get dressed",
                             "es": "vestirse",
-                            "example": "Vestirse por la mañana. / I get dressed in the morning.",
+                            "example": "Me visto por la mañana. / I get dressed in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "have breakfast",
                             "es": "desayunar",
-                            "example": "Desayunar por la mañana. / I have breakfast in the morning.",
+                            "example": "Desayuno por la mañana. / I have breakfast in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "go to work",
                             "es": "ir al trabajo",
-                            "example": "Ir al trabajo por la mañana. / I go to work in the morning.",
+                            "example": "Voy al trabajo por la mañana. / I go to work in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "go to school",
                             "es": "ir a la escuela",
-                            "example": "Ir a la escuela por la mañana. / I go to school in the morning.",
+                            "example": "Voy a la escuela por la mañana. / I go to school in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "start work",
                             "es": "empezar a trabajar",
-                            "example": "Empezar a trabajar por la mañana. / I start work in the morning.",
+                            "example": "Empiezo a trabajar por la mañana. / I start work in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "have lunch",
                             "es": "almorzar",
-                            "example": "Almorzar por la mañana. / I have lunch in the morning.",
+                            "example": "Almuerzo por la mañana. / I have lunch in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "take a break",
                             "es": "tomar un descanso",
-                            "example": "Tomar un descanso por la mañana. / I take a break in the morning.",
+                            "example": "Tomo un descanso por la mañana. / I take a break in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "finish work",
                             "es": "terminar el trabajo",
-                            "example": "Terminar el trabajo por la mañana. / I finish work in the morning.",
+                            "example": "Termino el trabajo por la mañana. / I finish work in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "go home",
                             "es": "volver a casa",
-                            "example": "Volver a casa por la mañana. / I go home in the morning.",
+                            "example": "Vuelvo a casa por la mañana. / I go home in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "have dinner",
                             "es": "cenar",
-                            "example": "Cenar por la mañana. / I have dinner in the morning.",
+                            "example": "Ceno por la mañana. / I have dinner in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "watch TV",
                             "es": "ver televisión",
-                            "example": "Ver televisión por la mañana. / I watch TV in the morning.",
+                            "example": "Veo televisión por la mañana. / I watch TV in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "read a book",
                             "es": "leer un libro",
-                            "example": "Leer un libro por la mañana. / I read a book in the morning.",
+                            "example": "Leo un libro por la mañana. / I read a book in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "do homework",
                             "es": "hacer la tarea",
-                            "example": "Hacer la tarea por la mañana. / I do homework in the morning.",
+                            "example": "Hago la tarea por la mañana. / I do homework in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "take a bath",
                             "es": "bañarse",
-                            "example": "Bañarse por la mañana. / I take a bath in the morning.",
+                            "example": "Me baño por la mañana. / I take a bath in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "go to bed",
                             "es": "acostarse",
-                            "example": "Acostarse por la mañana. / I go to bed in the morning.",
+                            "example": "Me acuesto por la mañana. / I go to bed in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "fall asleep",
                             "es": "quedarse dormido",
-                            "example": "Quedarse dormido por la mañana. / I fall asleep in the morning.",
+                            "example": "Me quedo dormido por la mañana. / I fall asleep in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "set the alarm",
                             "es": "poner la alarma",
-                            "example": "Poner la alarma por la mañana. / I set the alarm in the morning.",
+                            "example": "Pongo la alarma por la mañana. / I set the alarm in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "feed the pet",
                             "es": "alimentar a la mascota",
-                            "example": "Alimentar a la mascota por la mañana. / I feed the pet in the morning.",
+                            "example": "Alimento a la mascota por la mañana. / I feed the pet in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "walk the dog",
                             "es": "pasear al perro",
-                            "example": "Pasear al perro por la mañana. / I walk the dog in the morning.",
+                            "example": "Paseo al perro por la mañana. / I walk the dog in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "water the plants",
                             "es": "regar las plantas",
-                            "example": "Regar las plantas por la mañana. / I water the plants in the morning.",
+                            "example": "Riego las plantas por la mañana. / I water the plants in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "do the dishes",
                             "es": "lavar los platos",
-                            "example": "Lavar los platos por la mañana. / I do the dishes in the morning.",
+                            "example": "Lavo los platos por la mañana. / I do the dishes in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "do laundry",
                             "es": "lavar la ropa",
-                            "example": "Lavar la ropa por la mañana. / I do laundry in the morning.",
+                            "example": "Lavo la ropa por la mañana. / I do laundry in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "fold clothes",
                             "es": "doblar la ropa",
-                            "example": "Doblar la ropa por la mañana. / I fold clothes in the morning.",
+                            "example": "Doblo la ropa por la mañana. / I fold clothes in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "iron clothes",
                             "es": "planchar la ropa",
-                            "example": "Planchar la ropa por la mañana. / I iron clothes in the morning.",
+                            "example": "Plancho la ropa por la mañana. / I iron clothes in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "sweep the floor",
                             "es": "barrer el suelo",
-                            "example": "Barrer el suelo por la mañana. / I sweep the floor in the morning.",
+                            "example": "Barro el suelo por la mañana. / I sweep the floor in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "mop the floor",
                             "es": "trapear el piso",
-                            "example": "Trapear el piso por la mañana. / I mop the floor in the morning.",
+                            "example": "Trapeo el piso por la mañana. / I mop the floor in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "dust the furniture",
                             "es": "quitar el polvo",
-                            "example": "Quitar el polvo por la mañana. / I dust the furniture in the morning.",
+                            "example": "Quito el polvo por la mañana. / I dust the furniture in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "take out the trash",
                             "es": "sacar la basura",
-                            "example": "Sacar la basura por la mañana. / I take out the trash in the morning.",
+                            "example": "Saco la basura por la mañana. / I take out the trash in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "cook breakfast",
                             "es": "cocinar el desayuno",
-                            "example": "Cocinar el desayuno por la mañana. / I cook breakfast in the morning.",
+                            "example": "Cocino el desayuno por la mañana. / I cook breakfast in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "cook lunch",
                             "es": "cocinar el almuerzo",
-                            "example": "Cocinar el almuerzo por la mañana. / I cook lunch in the morning.",
+                            "example": "Cocino el almuerzo por la mañana. / I cook lunch in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "cook dinner",
                             "es": "cocinar la cena",
-                            "example": "Cocinar la cena por la mañana. / I cook dinner in the morning.",
+                            "example": "Cocino la cena por la mañana. / I cook dinner in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "set the table",
                             "es": "poner la mesa",
-                            "example": "Poner la mesa por la mañana. / I set the table in the morning.",
+                            "example": "Pongo la mesa por la mañana. / I set the table in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "clear the table",
                             "es": "recoger la mesa",
-                            "example": "Recoger la mesa por la mañana. / I clear the table in the morning.",
+                            "example": "Recojo la mesa por la mañana. / I clear the table in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "wash the car",
                             "es": "lavar el coche",
-                            "example": "Lavar el coche por la mañana. / I wash the car in the morning.",
+                            "example": "Lavo el coche por la mañana. / I wash the car in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "check email",
                             "es": "revisar el correo",
-                            "example": "Revisar el correo por la mañana. / I check email in the morning.",
+                            "example": "Reviso el correo por la mañana. / I check email in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "surf the internet",
                             "es": "navegar por internet",
-                            "example": "Navegar por internet por la mañana. / I surf the internet in the morning.",
+                            "example": "Navego por internet por la mañana. / I surf the internet in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "take a nap",
                             "es": "tomar una siesta",
-                            "example": "Tomar una siesta por la mañana. / I take a nap in the morning.",
+                            "example": "Tomo una siesta por la mañana. / I take a nap in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "wake up early",
                             "es": "despertarse temprano",
-                            "example": "Despertarse temprano por la mañana. / I wake up early in the morning.",
+                            "example": "Me despierto temprano por la mañana. / I wake up early in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "stay up late",
                             "es": "trasnochar",
-                            "example": "Trasnochar por la mañana. / I stay up late in the morning.",
+                            "example": "Trasnocho por la mañana. / I stay up late in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "turn off the lights",
                             "es": "apagar las luces",
-                            "example": "Apagar las luces por la mañana. / I turn off the lights in the morning.",
+                            "example": "Apago las luces por la mañana. / I turn off the lights in the morning.",
                             "type": "noun"
                         },
                         {
                             "en": "lock the door",
                             "es": "cerrar la puerta con llave",
-                            "example": "Cerrar la puerta con llave por la mañana. / I lock the door in the morning.",
+                            "example": "Cierro la puerta con llave por la mañana. / I lock the door in the morning.",
                             "type": "noun"
                         }
                     ]
@@ -11865,8 +11852,8 @@
                         },
                         {
                             "en": "type",
-                            "es": "escribir",
-                            "example": "Escribo una carta. / I write a letter.",
+                            "es": "teclear",
+                            "example": "Tecleo una carta. / I type a letter.",
                             "type": "noun"
                         },
                         {

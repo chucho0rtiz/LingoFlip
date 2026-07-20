@@ -1,4 +1,4 @@
-import { Component, input, signal, computed, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, signal, computed, inject, effect, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
@@ -113,8 +113,8 @@ interface SubFilter {
                 </svg>
               </button>
               <div class="flex items-baseline justify-between gap-2 mb-3 pr-7 flex-wrap">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ v.en }}</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xl font-black text-blue-900 dark:text-blue-200 break-words">{{ v.en }}</span>
                   <button (click)="speakText(v.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -123,9 +123,9 @@ interface SubFilter {
                     </svg>
                   </button>
                 </div>
-                <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest dark:text-blue-300">{{ v.es }}</span>
+                <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest dark:text-blue-300 break-words min-w-0">{{ v.es }}</span>
                 @if (showSubFilters()) {
-                  <span class="w-full text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] dark:text-slate-500">
+                  <span class="w-full text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] dark:text-slate-500 break-words">
                     {{ getCategoryLabel(v.category) }}
                   </span>
                 }
@@ -223,6 +223,15 @@ export class VocabularyListComponent {
   private storageService = inject(StorageService);
   private ttsService = inject(TtsService);
   private cdr = inject(ChangeDetectorRef);
+
+  constructor() {
+    effect(() => {
+      this.searchTerm();
+      this.activeFilter();
+      this.baseItems();
+      this.currentPage.set(1);
+    });
+  }
 
   favoriteEnSet = computed(() => {
     const favs = this.storageService.favorites();

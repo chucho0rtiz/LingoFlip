@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, effect, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
@@ -192,8 +192,8 @@ import { Word } from '@app/core/models';
                 </svg>
               </button>
               <div class="flex items-baseline justify-between gap-2 mb-1.5 pr-7 flex-wrap">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ word.en }}</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xl font-black text-blue-900 dark:text-blue-200 break-words">{{ word.en }}</span>
                   <button (click)="speakText(word.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -202,9 +202,9 @@ import { Word } from '@app/core/models';
                     </svg>
                   </button>
                 </div>
-                <span class="text-[11px] font-black text-blue-400 dark:text-blue-300">{{ word.es }}</span>
+                <span class="text-[11px] font-black text-blue-400 dark:text-blue-300 break-words min-w-0">{{ word.es }}</span>
               </div>
-              <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300">{{ word.type }}</span>
+              <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300 break-words max-w-full inline-block">{{ word.type }}</span>
               @if (word.formPas || word.FormPart) {
                 <div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-700 space-y-1.5">
                   @if (word.formPas) {
@@ -303,6 +303,14 @@ export class FavoritesComponent {
   searchExisting = signal('');
   favPageSize = signal<number>(10);
   favCurrentPage = signal<number>(1);
+
+  constructor() {
+    effect(() => {
+      this.searchTerm();
+      this.favCurrentPage.set(1);
+    });
+  }
+
   toastMessage = signal<string | null>(null);
   toastType = signal<'success' | 'error'>('success');
 

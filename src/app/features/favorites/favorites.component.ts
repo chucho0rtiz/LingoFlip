@@ -5,6 +5,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Search, Plus, Star, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-angular';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
+import { TtsService } from '@app/core/services/tts.service';
 import { Word } from '@app/core/models';
 
 @Component({
@@ -191,7 +192,16 @@ import { Word } from '@app/core/models';
                 </svg>
               </button>
               <div class="flex items-baseline justify-between gap-2 mb-1.5 pr-7 flex-wrap">
-                <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ word.en }}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xl font-black text-blue-900 dark:text-blue-200">{{ word.en }}</span>
+                  <button (click)="speakText(word.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                    </svg>
+                  </button>
+                </div>
                 <span class="text-[11px] font-black text-blue-400 dark:text-blue-300">{{ word.es }}</span>
               </div>
               <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300">{{ word.type }}</span>
@@ -200,13 +210,31 @@ import { Word } from '@app/core/models';
                   @if (word.formPas) {
                     <div class="flex items-center justify-between text-xs">
                       <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Pasado</span>
-                      <span class="text-blue-600 font-black dark:text-blue-400">{{ word.formPas }}</span>
+                      <div class="flex items-center gap-1">
+                        <span class="text-blue-600 font-black dark:text-blue-400">{{ word.formPas }}</span>
+                        <button (click)="speakText(word.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                          <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   }
                   @if (word.FormPart) {
                     <div class="flex items-center justify-between text-xs">
                       <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Participio</span>
-                      <span class="text-blue-600 font-black dark:text-blue-400">{{ word.FormPart }}</span>
+                      <div class="flex items-center gap-1">
+                        <span class="text-blue-600 font-black dark:text-blue-400">{{ word.FormPart }}</span>
+                        <button (click)="speakText(word.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                          <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   }
                 </div>
@@ -265,6 +293,7 @@ import { Word } from '@app/core/models';
 })
 export class FavoritesComponent {
   protected storageService = inject(StorageService);
+  private ttsService = inject(TtsService);
   private cdr = inject(ChangeDetectorRef);
   private vocabularyService = inject(VocabularyService);
   private router = inject(Router);
@@ -374,6 +403,10 @@ export class FavoritesComponent {
     this.toastMessage.set(msg);
     this.toastType.set(type);
     setTimeout(() => this.toastMessage.set(null), 2500);
+  }
+
+  speakText(text: string): void {
+    if (text) this.ttsService.speak(text);
   }
 
   toggleFav(word: Word): void {

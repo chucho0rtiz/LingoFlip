@@ -57,6 +57,7 @@ import { Word, PracticeMode, View } from '../../core/models';
             [isFlipped]="isFlipped()"
             [result]="getResultForFlashcard()"
             [showSpanishTranslation]="showSpanishTranslation()"
+            [isMuted]="isMuted()"
           />
         </div>
         

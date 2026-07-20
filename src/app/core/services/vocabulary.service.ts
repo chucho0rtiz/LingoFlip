@@ -1,6 +1,6 @@
 import { Injectable, computed } from '@angular/core';
 import { Word, WordResult, SectionStats, CategoryStats } from '../models';
-import vocabularyData from '@/assets/vocabularyV2.json';
+import vocabularyData from '@/assets/vocabularyV3.json';
 
 interface SeccionRaw {
   nombre: string;
@@ -70,7 +70,7 @@ export class VocabularyService {
     return this.entries.flatMap(({ nombre, category }) => {
       const items = map.get(nombre);
       if (!items) {
-        console.warn(`VocabularyService: missing category "${nombre}" in vocabularyV2.json`);
+        console.warn(`VocabularyService: missing category "${nombre}" in vocabularyV3.json`);
         return [];
       }
       return items.map(w => ({ ...w, category }));

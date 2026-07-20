@@ -1,6 +1,7 @@
 import { Component, input, inject, computed, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Word } from '@app/core/models';
 import { StorageService } from '@app/core/services/storage.service';
+import { TtsService } from '@app/core/services/tts.service';
 
 @Component({
   selector: 'app-flashcard',
@@ -30,6 +31,15 @@ import { StorageService } from '@app/core/services/storage.service';
             </svg>
           </button>
           <h2 class="text-3xl md:text-5xl font-black text-blue-950 tracking-tight dark:text-blue-200">{{ getFrontText() }}</h2>
+          @if (frontField() === 'en') {
+            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-500 hover:text-blue-600 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+          }
         </div>
 
         <div class="absolute inset-0 w-full h-full rounded-[30px] md:rounded-[40px] shadow-2xl flex flex-col items-center justify-center p-6 md:p-8 text-center text-white
@@ -42,24 +52,58 @@ import { StorageService } from '@app/core/services/storage.service';
             </span>
           </div>
           <h2 class="text-4xl md:text-6xl font-black tracking-tight">{{ getBackText() }}</h2>
+          @if (backField() === 'en') {
+            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-all active:scale-90" title="Escuchar pronunciación">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+          }
           @if (showSpanishTranslation()) {
-            <div class="mt-2">
+            <div class="mt-2 flex items-center justify-center gap-2">
               <span class="text-sm md:text-base opacity-80 font-bold">{{ wordOnBack().es }}</span>
+              <button (click)="speakText(wordOnBack().en)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación en inglés">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
             </div>
           }
           @if (hasVerbForms()) {
-            <div class="mt-3 flex flex-col items-center gap-1">
-              <div class="flex gap-4">
+            <div class="mt-3 flex flex-col items-center gap-2">
+              <div class="flex gap-6">
                 @if (wordOnBack().formPas) {
-                  <div class="flex flex-col items-center">
+                  <div class="flex flex-col items-center gap-1">
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Past</span>
-                    <span class="text-sm font-bold">{{ wordOnBack().formPas }}</span>
+                    <div class="flex items-center gap-1">
+                      <span class="text-sm font-bold">{{ wordOnBack().formPas }}</span>
+                      <button (click)="speakText(wordOnBack().formPas!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                 }
                 @if (wordOnBack().FormPart) {
-                  <div class="flex flex-col items-center">
+                  <div class="flex flex-col items-center gap-1">
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Participle</span>
-                    <span class="text-sm font-bold">{{ wordOnBack().FormPart }}</span>
+                    <div class="flex items-center gap-1">
+                      <span class="text-sm font-bold">{{ wordOnBack().FormPart }}</span>
+                      <button (click)="speakText(wordOnBack().FormPart!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                 }
               </div>
@@ -99,8 +143,10 @@ export class FlashcardComponent {
   isFlipped = input.required<boolean>();
   result = input.required<'idle' | 'correct' | 'incorrect' | null>();
   showSpanishTranslation = input(false);
+  isMuted = input(false);
 
   private storageService = inject(StorageService);
+  private ttsService = inject(TtsService);
   private cdr = inject(ChangeDetectorRef);
 
   favoriteEnSet = computed(() => {
@@ -109,12 +155,34 @@ export class FlashcardComponent {
     return new Set([...favs, ...custom].map(w => w.en));
   });
 
+  private currentEnglishWordForTTS = computed(() => {
+    const flipped = this.isFlipped();
+    const word = this.currentWord();
+    const backWord = this.wordOnBack();
+    if (!flipped && this.frontField() === 'en') return word?.en || '';
+    if (flipped && this.backField() === 'en') return backWord?.en || '';
+    return '';
+  });
+
   toggleFav(event: MouseEvent): void {
     event.stopPropagation();
     const word = this.currentWord();
     if (word) {
       this.storageService.toggleFavorite(word);
       this.cdr.markForCheck();
+    }
+  }
+
+  speakEnglish(): void {
+    const text = this.currentEnglishWordForTTS();
+    if (text) {
+      this.ttsService.speak(text);
+    }
+  }
+
+  speakText(text: string): void {
+    if (text) {
+      this.ttsService.speak(text);
     }
   }
 

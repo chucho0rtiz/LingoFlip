@@ -115,17 +115,53 @@ import { Word } from '@app/core/models';
           </div>
           <div class="border-t border-slate-100 pt-4 dark:border-slate-700">
             <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-3">O crea una palabra nueva</p>
-            <div class="flex flex-col sm:flex-row gap-2 mb-2">
-              <input
-                #newEn
-                placeholder="Inglés"
-                class="w-full sm:flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
-              />
-              <input
-                #newEs
-                placeholder="Español"
-                class="w-full sm:flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
-              />
+            <div class="flex flex-col sm:flex-row gap-2 mb-1">
+              <div class="w-full sm:flex-1">
+                <input
+                  #newEn
+                  placeholder="Inglés"
+                  (input)="enError.set(false)"
+                  class="w-full bg-white border rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:text-slate-200 focus:ring-2"
+                  [class.border-blue-50]="!enError()"
+                  [class.border-rose-400]="enError()"
+                  [class.dark:border-slate-600]="!enError()"
+                  [class.dark:border-rose-500]="enError()"
+                  [class.focus:border-blue-200]="!enError()"
+                  [class.focus:ring-blue-100]="!enError()"
+                  [class.dark:focus:ring-blue-900/30]="!enError()"
+                  [class.dark:focus:border-blue-600]="!enError()"
+                  [class.focus:border-rose-300]="enError()"
+                  [class.focus:ring-rose-100]="enError()"
+                  [class.dark:focus:ring-rose-900/30]="enError()"
+                  [class.dark:focus:border-rose-500]="enError()"
+                />
+                @if (enError()) {
+                  <p class="text-[9px] font-bold text-rose-500 mt-1 ml-1">El campo Inglés es obligatorio</p>
+                }
+              </div>
+              <div class="w-full sm:flex-1">
+                <input
+                  #newEs
+                  placeholder="Español"
+                  (input)="esError.set(false)"
+                  class="w-full bg-white border rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:text-slate-200 focus:ring-2"
+                  [class.border-blue-50]="!esError()"
+                  [class.border-rose-400]="esError()"
+                  [class.dark:border-slate-600]="!esError()"
+                  [class.dark:border-rose-500]="esError()"
+                  [class.focus:border-blue-200]="!esError()"
+                  [class.focus:ring-blue-100]="!esError()"
+                  [class.dark:focus:ring-blue-900/30]="!esError()"
+                  [class.dark:focus:border-blue-600]="!esError()"
+                  [class.focus:border-rose-300]="esError()"
+                  [class.focus:ring-rose-100]="esError()"
+                  [class.dark:focus:ring-rose-900/30]="esError()"
+                  [class.dark:focus:border-rose-500]="esError()"
+                />
+                @if (esError()) {
+                  <p class="text-[9px] font-bold text-rose-500 mt-1 ml-1">El campo Español es obligatorio</p>
+                }
+              </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
               <input
@@ -309,6 +345,13 @@ export class FavoritesComponent {
       this.searchTerm();
       this.favCurrentPage.set(1);
     });
+
+    effect(() => {
+      if (!this.showAddPanel()) {
+        this.enError.set(false);
+        this.esError.set(false);
+      }
+    });
   }
 
   toastMessage = signal<string | null>(null);
@@ -397,8 +440,21 @@ export class FavoritesComponent {
     }, 200);
   }
 
+  enError = signal(false);
+  esError = signal(false);
+
   addNewWord(en: string, es: string, type: string): void {
-    if (!en.trim() || !es.trim()) return;
+    this.enError.set(!en.trim());
+    this.esError.set(!es.trim());
+
+    if (this.enError() || this.esError()) {
+      const parts: string[] = [];
+      if (this.enError()) parts.push('Inglés');
+      if (this.esError()) parts.push('Español');
+      this.showToast(`Los campos ${parts.join(' y ')} son obligatorios`, 'error');
+      return;
+    }
+
     try {
       this.storageService.addCustomWord({ en: en.trim(), es: es.trim(), type: type.trim() || 'custom' });
       this.showToast('Palabra agregada con éxito', 'success');

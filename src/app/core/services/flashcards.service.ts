@@ -182,11 +182,11 @@ export class FlashcardsService {
     this._frontField.set(fields.front);
     this._backField.set(fields.back);
 
+    this._input.set('');
     this._isFlipped.set(false);
 
     setTimeout(() => {
       this._result.set('idle');
-      this._input.set('');
     }, 400);
   }
 

@@ -1,14 +1,10 @@
 import { Injectable, signal, effect, inject } from '@angular/core';
 import { GeneralMistake, WordResult, Word } from '../models';
-import { getDb } from '../db/db';
+import { getDb, WordStatsEntry, type LingoflipDB } from '../db/db';
 
 @Injectable({ providedIn: 'root' })
 export class StorageService {
-  private readonly MISTAKES_KEY = 'lingoflip_mistakes';
   private readonly THEME_KEY = 'lingoflip_theme';
-  private readonly STATS_KEY = 'lingoflip_word_stats';
-  private readonly FAVORITES_KEY = 'lingoflip_favorites';
-  private readonly CUSTOM_FAVORITES_KEY = 'lingoflip_custom_favorites';
   private readonly SAVE_DELAY_MS = 300;
 
   mistakes = signal<GeneralMistake[]>([]);
@@ -21,37 +17,100 @@ export class StorageService {
   private statsSaveTimer: ReturnType<typeof setTimeout> | null = null;
   private favoritesTimer: ReturnType<typeof setTimeout> | null = null;
   private customFavoritesTimer: ReturnType<typeof setTimeout> | null = null;
+  private initialized = signal(false);
 
   constructor() {
-    this.loadMistakes();
     this.loadTheme();
-    this.loadWordStats();
-    this.loadFavorites();
-    this.loadCustomFavorites();
 
     effect(() => {
+      if (!this.initialized()) return;
       const mistakes = this.mistakes();
-      if (mistakes) {
-        this.scheduleSave(mistakes);
-      }
+      if (mistakes) this.scheduleSave(mistakes);
     });
 
     effect(() => {
+      if (!this.initialized()) return;
       const stats = this.wordStats();
-      if (stats) {
-        this.scheduleSaveStats(stats);
-      }
+      if (stats) this.scheduleSaveStats(stats);
     });
 
     effect(() => {
+      if (!this.initialized()) return;
       const favs = this.favorites();
       this.scheduleFavoritesSave(favs);
     });
 
     effect(() => {
+      if (!this.initialized()) return;
       const custom = this.customFavorites();
       this.scheduleCustomFavoritesSave(custom);
     });
+
+    this.initFromDb().then(() => this.initialized.set(true));
+  }
+
+  private async initFromDb(): Promise<void> {
+    try {
+      const db = await getDb();
+
+      await this.migrateFromLocalStorage(db);
+
+      const storedMistakes = await db.getAll('mistakes') as GeneralMistake[];
+      if (storedMistakes.length > 0) this.mistakes.set(storedMistakes);
+
+      const storedStats = await db.getAll('wordStats') as WordStatsEntry[];
+      if (storedStats.length > 0) {
+        const record: Record<string, WordResult> = {};
+        for (const s of storedStats) {
+          record[s.en] = { correct: s.correct, incorrect: s.incorrect };
+        }
+        this.wordStats.set(record);
+      }
+
+      const storedFavs = await db.getAll('favorites') as Word[];
+      if (storedFavs.length > 0) this.favorites.set(storedFavs);
+
+      const storedCustom = await db.getAll('customFavorites') as Word[];
+      if (storedCustom.length > 0) this.customFavorites.set(storedCustom);
+    } catch (e) {
+      console.error('Failed to init from IndexedDB', e);
+    }
+  }
+
+  private async migrateFromLocalStorage(db: LingoflipDB): Promise<void> {
+    const migrations: { key: string; store: 'mistakes' | 'wordStats' | 'favorites' | 'customFavorites' }[] = [
+      { key: 'lingoflip_mistakes', store: 'mistakes' },
+      { key: 'lingoflip_word_stats', store: 'wordStats' },
+      { key: 'lingoflip_favorites', store: 'favorites' },
+      { key: 'lingoflip_custom_favorites', store: 'customFavorites' },
+    ];
+
+    for (const { key, store } of migrations) {
+      try {
+        const stored = localStorage.getItem(key);
+        if (!stored) continue;
+
+        const count = await db.count(store);
+        if (count > 0) continue;
+
+        if (store === 'wordStats') {
+          const record = JSON.parse(stored) as Record<string, WordResult>;
+          for (const [en, s] of Object.entries(record)) {
+            await db.put(store, { en, correct: s.correct, incorrect: s.incorrect });
+          }
+        } else {
+          const items = JSON.parse(stored) as any[];
+          for (const item of items) {
+            await db.put(store, item);
+          }
+        }
+
+        localStorage.removeItem(key);
+        console.log(`[StorageService] Migrated ${key} -> IndexedDB`);
+      } catch (e) {
+        console.error(`[StorageService] Failed to migrate ${key}`, e);
+      }
+    }
   }
 
   private loadTheme(): void {
@@ -74,21 +133,49 @@ export class StorageService {
   private scheduleSave(mistakes: GeneralMistake[]): void {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => {
-      localStorage.setItem(this.MISTAKES_KEY, JSON.stringify(mistakes));
       this.saveTimer = null;
+      getDb().then(db => {
+        db.clear('mistakes');
+        return Promise.all(mistakes.map(m => db.put('mistakes', m)));
+      }).catch(() => {});
     }, this.SAVE_DELAY_MS);
   }
 
-  private loadMistakes(): void {
-    try {
-      const stored = localStorage.getItem(this.MISTAKES_KEY);
-      if (stored) {
-        this.mistakes.set(JSON.parse(stored));
-      }
-    } catch (e) {
-      console.error('Failed to load mistakes from localStorage', e);
-      this.mistakes.set([]);
-    }
+  private scheduleSaveStats(stats: Record<string, WordResult>): void {
+    if (this.statsSaveTimer) clearTimeout(this.statsSaveTimer);
+    this.statsSaveTimer = setTimeout(() => {
+      this.statsSaveTimer = null;
+      getDb().then(db => {
+        db.clear('wordStats');
+        return Promise.all(
+          Object.entries(stats).map(([en, s]) =>
+            db.put('wordStats', { en, correct: s.correct, incorrect: s.incorrect })
+          )
+        );
+      }).catch(() => {});
+    }, this.SAVE_DELAY_MS);
+  }
+
+  private scheduleFavoritesSave(favs: Word[]): void {
+    if (this.favoritesTimer) clearTimeout(this.favoritesTimer);
+    this.favoritesTimer = setTimeout(() => {
+      this.favoritesTimer = null;
+      getDb().then(db => {
+        db.clear('favorites');
+        return Promise.all(favs.map(w => db.put('favorites', w)));
+      }).catch(() => {});
+    }, this.SAVE_DELAY_MS);
+  }
+
+  private scheduleCustomFavoritesSave(custom: Word[]): void {
+    if (this.customFavoritesTimer) clearTimeout(this.customFavoritesTimer);
+    this.customFavoritesTimer = setTimeout(() => {
+      this.customFavoritesTimer = null;
+      getDb().then(db => {
+        db.clear('customFavorites');
+        return Promise.all(custom.map(w => db.put('customFavorites', w)));
+      }).catch(() => {});
+    }, this.SAVE_DELAY_MS);
   }
 
   addMistake(word: GeneralMistake): void {
@@ -126,90 +213,6 @@ export class StorageService {
         }
       };
     });
-  }
-
-  private loadWordStats(): void {
-    try {
-      const stored = localStorage.getItem(this.STATS_KEY);
-      if (stored) {
-        this.wordStats.set(JSON.parse(stored));
-      }
-    } catch (e) {
-      console.error('Failed to load word stats', e);
-      this.wordStats.set({});
-    }
-  }
-
-  private scheduleSaveStats(stats: Record<string, WordResult>): void {
-    if (this.statsSaveTimer) clearTimeout(this.statsSaveTimer);
-    this.statsSaveTimer = setTimeout(() => {
-      localStorage.setItem(this.STATS_KEY, JSON.stringify(stats));
-      this.statsSaveTimer = null;
-    }, this.SAVE_DELAY_MS);
-  }
-
-  private loadFavorites(): void {
-    try {
-      const stored = localStorage.getItem(this.FAVORITES_KEY);
-      if (stored) {
-        this.favorites.set(JSON.parse(stored));
-      }
-    } catch (e) {
-      this.favorites.set([]);
-    }
-    getDb().then(db => {
-      db.getAll('favorites').then(words => {
-        if (words.length > 0) {
-          this.favorites.set(words as Word[]);
-        }
-      });
-    }).catch(() => {});
-  }
-
-  private loadCustomFavorites(): void {
-    try {
-      const stored = localStorage.getItem(this.CUSTOM_FAVORITES_KEY);
-      if (stored) {
-        this.customFavorites.set(JSON.parse(stored));
-      }
-    } catch (e) {
-      this.customFavorites.set([]);
-    }
-    getDb().then(db => {
-      db.getAll('customFavorites').then(words => {
-        if (words.length > 0) {
-          this.customFavorites.set(words as Word[]);
-        }
-      });
-    }).catch(() => {});
-  }
-
-  private scheduleFavoritesSave(favs: Word[]): void {
-    if (this.favoritesTimer) clearTimeout(this.favoritesTimer);
-    this.favoritesTimer = setTimeout(() => {
-      localStorage.setItem(this.FAVORITES_KEY, JSON.stringify(favs));
-      getDb().then(db => {
-        db.clear('favorites');
-        for (const w of favs) {
-          db.put('favorites', w);
-        }
-      }).catch(() => {});
-      this.favoritesTimer = null;
-    }, this.SAVE_DELAY_MS);
-  }
-
-  private scheduleCustomFavoritesSave(custom: Word[]): void {
-    if (this.customFavoritesTimer) clearTimeout(this.customFavoritesTimer);
-    this.customFavoritesTimer = setTimeout(() => {
-      localStorage.setItem(this.CUSTOM_FAVORITES_KEY, JSON.stringify(custom));
-      getDb().then(db => {
-        db.clear('customFavorites');
-        for (const w of custom) {
-          db.put('customFavorites', w);
-        }
-      }).catch(() => {});
-      this.customFavoritesTimer = null;
-    }, this.SAVE_DELAY_MS);
   }
 
   toggleFavorite(word: Word): void {

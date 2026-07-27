@@ -114,12 +114,16 @@ export class VocabularyService {
     return result;
   }
 
+  private readonly nombreToCategory = new Map(
+    this.entries.map(e => [e.nombre, e.category])
+  );
+
   readonly sections = computed<{ name: string; categories: { key: Word['category']; title: string; items: number }[] }[]>(() => {
     const data = vocabularyData as unknown as VocabularyRaw;
     return data.secciones.map(sec => ({
       name: sec.nombre,
       categories: sec.categorias.map(cat => ({
-        key: toCategory(cat.nombre),
+        key: this.nombreToCategory.get(cat.nombre) ?? toCategory(cat.nombre),
         title: cat.titulo,
         items: cat.items.length,
       }))

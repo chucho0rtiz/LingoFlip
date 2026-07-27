@@ -1,28 +1,31 @@
 import { openDB, type IDBPDatabase } from 'idb';
+import type { Word, GeneralMistake } from '../models';
 
 const DB_NAME = 'lingoflip';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
-interface FavoriteWord {
+export interface WordStatsEntry {
   en: string;
-  es: string;
-  type: string;
-}
-
-interface CustomFavoriteWord {
-  en: string;
-  es: string;
-  type: string;
+  correct: number;
+  incorrect: number;
 }
 
 interface LingoflipDB extends IDBPDatabase {
   favorites: {
     key: string;
-    value: FavoriteWord;
+    value: Word;
   };
   customFavorites: {
     key: string;
-    value: CustomFavoriteWord;
+    value: Word;
+  };
+  mistakes: {
+    key: string;
+    value: GeneralMistake;
+  };
+  wordStats: {
+    key: string;
+    value: WordStatsEntry;
   };
 }
 
@@ -31,12 +34,22 @@ let dbPromise: Promise<LingoflipDB> | null = null;
 export function getDb(): Promise<LingoflipDB> {
   if (!dbPromise) {
     dbPromise = openDB<LingoflipDB>(DB_NAME, DB_VERSION, {
-      upgrade(db) {
-        if (!db.objectStoreNames.contains('favorites')) {
-          db.createObjectStore('favorites', { keyPath: 'en' });
+      upgrade(db, oldVersion) {
+        if (oldVersion < 1) {
+          if (!db.objectStoreNames.contains('favorites')) {
+            db.createObjectStore('favorites', { keyPath: 'en' });
+          }
+          if (!db.objectStoreNames.contains('customFavorites')) {
+            db.createObjectStore('customFavorites', { keyPath: 'en' });
+          }
         }
-        if (!db.objectStoreNames.contains('customFavorites')) {
-          db.createObjectStore('customFavorites', { keyPath: 'en' });
+        if (oldVersion < 2) {
+          if (!db.objectStoreNames.contains('mistakes')) {
+            db.createObjectStore('mistakes', { keyPath: 'en' });
+          }
+          if (!db.objectStoreNames.contains('wordStats')) {
+            db.createObjectStore('wordStats', { keyPath: 'en' });
+          }
         }
       },
     }) as Promise<LingoflipDB>;
@@ -44,4 +57,4 @@ export function getDb(): Promise<LingoflipDB> {
   return dbPromise;
 }
 
-export type { FavoriteWord, CustomFavoriteWord, LingoflipDB };
+export type { LingoflipDB };

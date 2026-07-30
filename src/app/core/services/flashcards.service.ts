@@ -223,10 +223,6 @@ export class FlashcardsService {
     return available[Math.floor(Math.random() * available.length)];
   }
 
-  flipCard(): void {
-    this._isFlipped.update(v => !v);
-  }
-
   setInput(value: string): void {
     this._input.set(value);
   }

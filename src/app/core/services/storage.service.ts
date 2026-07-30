@@ -202,16 +202,6 @@ export class StorageService {
     this.mistakes.update(prev => prev.filter(m => m.en !== en));
   }
 
-  incrementMistake(en: string): void {
-    this.mistakes.update(prev =>
-      prev.map(m => m.en === en ? { ...m, count: m.count + 1 } : m)
-    );
-  }
-
-  clearMistakes(): void {
-    this.mistakes.set([]);
-  }
-
   recordResult(wordEn: string, isCorrect: boolean): void {
     this.wordStats.update(prev => {
       const current = prev[wordEn] || { correct: 0, incorrect: 0 };
@@ -241,14 +231,6 @@ export class StorageService {
       if (exists) return prev;
       return [...prev, word];
     });
-  }
-
-  removeFavorite(en: string): void {
-    this.favorites.update(prev => prev.filter(w => w.en !== en));
-  }
-
-  removeCustomWord(en: string): void {
-    this.customFavorites.update(prev => prev.filter(w => w.en !== en));
   }
 
   isFavorite(word: Word): boolean {

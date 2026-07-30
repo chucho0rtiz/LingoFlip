@@ -420,10 +420,6 @@ export class FavoritesComponent {
     return this.storageService.isFavorite(word);
   }
 
-  addFromVocab(word: Word): void {
-    this.storageService.toggleFavorite(word);
-  }
-
   selectFromVocab(word: Word): void {
     if (!this.isAlreadyFavorite(word)) {
       this.storageService.toggleFavorite(word);

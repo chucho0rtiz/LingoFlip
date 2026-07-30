@@ -89,31 +89,6 @@ export class VocabularyService {
     return map;
   });
 
-  getByCategory(category: Word['category']): Word[] {
-    return this.byCategory().get(category) || [];
-  }
-
-  getAll(): Word[] {
-    return this.vocabulary();
-  }
-
-  getByCategories(categories: Word['category'][]): Word[] {
-    const result: Word[] = [];
-    const seen = new Set<string>();
-    for (const cat of categories) {
-      const words = this.byCategory().get(cat);
-      if (words) {
-        for (const w of words) {
-          if (!seen.has(w.en)) {
-            seen.add(w.en);
-            result.push(w);
-          }
-        }
-      }
-    }
-    return result;
-  }
-
   private readonly nombreToCategory = new Map(
     this.entries.map(e => [e.nombre, e.category])
   );

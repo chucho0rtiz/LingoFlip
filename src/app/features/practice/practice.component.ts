@@ -10,7 +10,7 @@ import { SessionCompleteComponent } from '../../shared/components/session-comple
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
 import { StorageService } from '../../core/services/storage.service';
-import { Word, PracticeMode, View } from '../../core/models';
+import { Word, View } from '../../core/models';
 
 @Component({
   selector: 'app-practice',
@@ -228,7 +228,6 @@ export class PracticeComponent {
   }
 
   private syncWithRoute(path: string): void {
-    const mode = this.getModeForRoute(path);
     const override = this.getOverrideForRoute();
 
     if (!path.includes('mistakes') && !path.includes('favorites/practice')) {
@@ -240,7 +239,6 @@ export class PracticeComponent {
       }
     }
 
-    this.flashcardsService.setPracticeMode(mode);
     this.flashcardsService.setAnswerFieldOverride(override);
   }
 
@@ -285,10 +283,6 @@ export class PracticeComponent {
     if (path.includes('favorites/practice')) return null;
     
     return null;
-  }
-
-  private getModeForRoute(path: string): PracticeMode {
-    return 'en-es';
   }
 
   private getOverrideForRoute(): keyof Word | undefined {

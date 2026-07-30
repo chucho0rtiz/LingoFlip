@@ -42,15 +42,9 @@ export const routes: Routes = [
     loadComponent: () => import('./features/grammar/grammar.component').then(m => m.GrammarComponent),
     data: { type: 'regular' }
   },
-  { 
-    path: 'grammar/verbs/regular', 
-    loadComponent: () => import('./features/grammar/grammar.component').then(m => m.GrammarComponent),
-    data: { type: 'regular' }
-  },
-  { 
-    path: 'grammar/verbs/irregular', 
-    loadComponent: () => import('./features/grammar/grammar.component').then(m => m.GrammarComponent),
-    data: { type: 'irregular' }
+  {
+    path: 'grammar/verbs/rules',
+    loadComponent: () => import('./shared/components/grammar-rules/verbs-rules-content.component').then(m => m.VerbsRulesContentComponent)
   },
   
   // Vocabulary lists (general)

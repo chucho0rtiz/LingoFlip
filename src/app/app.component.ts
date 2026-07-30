@@ -65,10 +65,10 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
       </div>
       
       @if (isPracticeView()) {
-        <app-footer 
-          (onSkip)="flashcardsService.reset()" 
-          (onShuffle)="flashcardsService.shuffleWords()" 
-          (onToggleMute)="flashcardsService.toggleMute()" 
+        <app-footer
+          (onSkip)="flashcardsService.reset()"
+          (onShuffle)="flashcardsService.shuffleWords()"
+          (onToggleMute)="flashcardsService.toggleMute()"
           [isMuted]="flashcardsService.isMuted()" />
       }
     </div>
@@ -95,8 +95,7 @@ export class AppComponent {
     'mistakes': { path: 'mistakes', label: 'FALLOS / RESUMEN' },
     'mistakes-practice': { path: 'mistakes/practice', label: 'FALLOS / CORREGIR' },
     'grammar-rules': { path: 'grammar', label: 'REGLAS GRAMATICALES' },
-    'verbs-regular-rules': { path: 'grammar/verbs/regular', label: 'VERBOS REGULARES / REGLAS' },
-    'verbs-irregular-rules': { path: 'grammar/verbs/irregular', label: 'VERBOS IRREGULARES / REGLAS' },
+    'verbs-rules': { path: 'grammar/verbs/rules', label: 'REGLAS DE VERBOS' },
     'verbs-regular-list': { path: 'vocabulary/verbs/regular', label: 'VERBOS REGULARES / LISTA' },
     'verbs-irregular-list': { path: 'vocabulary/verbs/irregular', label: 'VERBOS IRREGULARES / LISTA' },
     'animals-list': { path: 'vocabulary/animals', label: 'ANIMALES / LISTA' },

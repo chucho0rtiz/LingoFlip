@@ -31,6 +31,7 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
     icon: 'BookText',
     items: [
       { view: 'verbs-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'verbs-rules', label: 'Reglas de Verbos', icon: 'BookOpen', indent: 1 },
       { view: 'verbs-regular-practice', label: 'Verbos Regulares', icon: 'Dumbbell', indent: 1 },
       { view: 'verbs-irregular-practice', label: 'Verbos Irregulares', icon: 'Dumbbell', indent: 1 },
       { view: 'verbs-irregular-practice-past', label: 'Pasado', icon: 'RotateCcw', indent: 2 },

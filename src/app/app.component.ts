@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LucideAngularModule, X } from 'lucide-angular';
 
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
@@ -15,7 +16,7 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, NavbarComponent, SidebarComponent, MistakesColumnComponent, FooterComponent,],
+  imports: [CommonModule, RouterOutlet, LucideAngularModule, NavbarComponent, SidebarComponent, MistakesColumnComponent, FooterComponent,],
   template: `
     <div class="h-[100dvh] bg-[#F0F9FF] text-slate-800 flex flex-col overflow-hidden select-none dark:bg-slate-950 dark:text-slate-200">
       <app-navbar 
@@ -70,6 +71,15 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
           (onShuffle)="flashcardsService.shuffleWords()"
           (onToggleMute)="flashcardsService.toggleMute()"
           [isMuted]="flashcardsService.isMuted()" />
+      }
+
+      @if (storageService.saveError(); as err) {
+        <div class="fixed top-20 right-4 z-50 px-4 py-3 rounded-lg shadow-2xl border text-sm font-bold flex items-center gap-3 animate-fade-in bg-rose-600 text-white border-rose-400">
+          <span>{{ err }}</span>
+          <button (click)="storageService.saveError.set(null)" class="p-0.5 hover:bg-white/20 rounded transition-colors">
+            <lucide-icon [img]="X" class="w-3.5 h-3.5" />
+          </button>
+        </div>
       }
     </div>
   `,
@@ -167,6 +177,7 @@ export class AppComponent {
   flashcardsService = inject(FlashcardsService);
   storageService = inject(StorageService);
   router = inject(Router);
+  X = X;
 
   @ViewChild('scrollContainer', { static: true }) scrollContainer!: ElementRef<HTMLElement>;
 

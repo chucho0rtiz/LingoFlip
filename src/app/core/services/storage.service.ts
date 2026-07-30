@@ -12,6 +12,16 @@ export class StorageService {
   wordStats = signal<Record<string, WordResult>>({});
   favorites = signal<Word[]>([]);
   customFavorites = signal<Word[]>([]);
+  saveError = signal<string | null>(null);
+
+  private saveErrorTimer: ReturnType<typeof setTimeout> | null = null;
+
+  private reportSaveError(context: string, err: unknown): void {
+    console.error(`[StorageService] Error guardando ${context}`, err);
+    this.saveError.set('No se pudo guardar tu progreso');
+    if (this.saveErrorTimer) clearTimeout(this.saveErrorTimer);
+    this.saveErrorTimer = setTimeout(() => this.saveError.set(null), 4000);
+  }
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private statsSaveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -137,7 +147,7 @@ export class StorageService {
       getDb().then(db => {
         db.clear('mistakes');
         return Promise.all(mistakes.map(m => db.put('mistakes', m)));
-      }).catch(() => {});
+      }).catch(err => this.reportSaveError('fallos', err));
     }, this.SAVE_DELAY_MS);
   }
 
@@ -152,7 +162,7 @@ export class StorageService {
             db.put('wordStats', { en, correct: s.correct, incorrect: s.incorrect })
           )
         );
-      }).catch(() => {});
+      }).catch(err => this.reportSaveError('estadísticas', err));
     }, this.SAVE_DELAY_MS);
   }
 
@@ -163,7 +173,7 @@ export class StorageService {
       getDb().then(db => {
         db.clear('favorites');
         return Promise.all(favs.map(w => db.put('favorites', w)));
-      }).catch(() => {});
+      }).catch(err => this.reportSaveError('favoritos', err));
     }, this.SAVE_DELAY_MS);
   }
 
@@ -174,7 +184,7 @@ export class StorageService {
       getDb().then(db => {
         db.clear('customFavorites');
         return Promise.all(custom.map(w => db.put('customFavorites', w)));
-      }).catch(() => {});
+      }).catch(err => this.reportSaveError('favoritos personalizados', err));
     }, this.SAVE_DELAY_MS);
   }
 

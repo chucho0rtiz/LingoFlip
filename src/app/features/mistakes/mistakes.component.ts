@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@a
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { RotateCcw, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-angular';
+import { RotateCcw, AlertCircle, ChevronLeft, ChevronRight, Trash2 } from 'lucide-angular';
 
 import { StorageService } from '../../core/services/storage.service';
 import { FlashcardsService } from '../../core/services/flashcards.service';
@@ -70,7 +70,12 @@ import { TtsService } from '../../core/services/tts.service';
                   </button>
                 </div>
                 <div class="flex flex-col items-end gap-1">
-                  <span class="bg-rose-500 text-white w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-black shadow-sm shadow-rose-200 dark:shadow-rose-900/30">{{ m.count }}</span>
+                  <div class="flex items-center gap-1">
+                    <span class="bg-rose-500 text-white w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-black shadow-sm shadow-rose-200 dark:shadow-rose-900/30">{{ m.count }}</span>
+                    <button (click)="removeMistake(m.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Quitar de mis fallos">
+                      <lucide-icon [img]="Trash2" class="w-3 h-3" />
+                    </button>
+                  </div>
                   <span class="text-[8px] font-bold text-rose-400 uppercase tracking-widest leading-none bg-rose-50 px-2 py-1 rounded-lg dark:bg-rose-900/30 dark:text-rose-300 break-words max-w-28 text-right">{{ m.type }}</span>
                 </div>
               </div>
@@ -170,6 +175,11 @@ export class MistakesComponent {
   AlertCircle = AlertCircle;
   ChevronLeft = ChevronLeft;
   ChevronRight = ChevronRight;
+  Trash2 = Trash2;
+
+  removeMistake(en: string): void {
+    this.storageService.removeMistake(en);
+  }
 
   startMistakesPractice(): void {
     if (this.generalMistakes().length > 0) {

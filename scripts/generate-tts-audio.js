@@ -2,13 +2,15 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const API_KEY = process.argv.find(a => a.startsWith('--key='))?.split('=')[1];
+const API_KEY = process.argv.find(a => a.startsWith('--key='))?.split('=')[1] || process.env.GOOGLE_TTS_API_KEY;
+const FORCE = process.argv.includes('--force');
 if (!API_KEY) {
-  console.error('Uso: node scripts/generate-tts-audio.js --key=API_KEY');
+  console.error('Uso: node scripts/generate-tts-audio.js --key=API_KEY [--force]');
+  console.error('O define GOOGLE_TTS_API_KEY en el entorno (ver .env)');
   process.exit(1);
 }
 
-const VOCAB_PATH = path.join(__dirname, '..', 'src', 'assets', 'vocabularyV3.json');
+const VOCAB_PATH = path.join(__dirname, '..', 'src', 'assets', 'vocabularyV7.json');
 const AUDIO_DIR = path.join(__dirname, '..', 'public', 'audio');
 const INDEX_PATH = path.join(__dirname, '..', 'src', 'app', 'core', 'services', 'tts-audio-index.ts');
 
@@ -26,6 +28,13 @@ const words = [
 
 console.log(`Total palabras únicas: ${words.length}`);
 console.log(`Total caracteres: ${words.reduce((a, w) => a + w.length, 0)}`);
+
+if (FORCE) {
+  const files = fs.readdirSync(AUDIO_DIR).filter(f => f.endsWith('.mp3'));
+  for (const f of files) fs.unlinkSync(path.join(AUDIO_DIR, f));
+  console.log(`Eliminados ${files.length} audios existentes`);
+  try { fs.unlinkSync(INDEX_PATH); } catch {}
+}
 
 const existingFiles = new Set(
   fs.readdirSync(AUDIO_DIR).filter(f => f.endsWith('.mp3')).map(f => parseInt(f))
@@ -133,8 +142,19 @@ function writeIndex(allWords) {
   console.log(`Índice generado: ${entries.length} palabras en ${INDEX_PATH}`);
 }
 
-main().catch(e => {
-  console.error('Fatal:', e);
-  writeIndex(words);
-  process.exit(1);
-});
+(async () => {
+  while (true) {
+    await main().catch(e => {
+      console.error('Fatal:', e);
+      writeIndex(words);
+    });
+    const mp3s = fs.readdirSync(AUDIO_DIR).filter(f => f.endsWith('.mp3')).length;
+    if (mp3s >= words.length) {
+      console.log(`\n✅ Todos los ${words.length} audios generados`);
+      break;
+    }
+    const falta = words.length - mp3s;
+    console.log(`\n⏳ Faltan ${falta}, reintentando en 3s...`);
+    await sleep(3000);
+  }
+})();

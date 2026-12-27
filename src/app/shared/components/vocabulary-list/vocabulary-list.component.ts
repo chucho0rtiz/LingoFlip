@@ -4,6 +4,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
 import { StorageService } from '@app/core/services/storage.service';
 import { TtsService } from '@app/core/services/tts.service';
+import { AudioPanelComponent } from '../audio-panel/audio-panel.component';
 import { Search, AlertCircle, X, ChevronLeft, ChevronRight } from 'lucide-angular';
 
 interface SubFilter {
@@ -15,7 +16,7 @@ interface SubFilter {
 @Component({
   selector: 'app-vocabulary-list',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, AudioPanelComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
       <div class="text-center mb-4">
@@ -72,6 +73,8 @@ interface SubFilter {
           </div>
         }
       </div></div>
+
+      <app-audio-panel class="block mb-4" label="Guardar audio de esta sección" [texts]="sectionTexts()" />
 
       @let total = totalFiltered();
       @if (total === 0) {
@@ -239,6 +242,9 @@ export class VocabularyListComponent {
     const custom = this.storageService.customFavorites();
     return new Set([...favs, ...custom].map(w => w.en));
   });
+
+  protected readonly sectionTexts = computed(() =>
+    this.baseItems().flatMap(({ en, formPas, FormPart }) => [en, formPas ?? '', FormPart ?? '']));
 
   filteredItems = computed(() => {
     let result = this.baseItems();

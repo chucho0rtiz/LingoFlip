@@ -1,107 +1,64 @@
 import { Injectable, inject } from '@angular/core';
+import { pickVoice } from '../domain/voice';
+import { AudioLibraryService } from './audio-library.service';
 import { FlashcardsService } from './flashcards.service';
-import { TTS_AUDIO_INDEX } from './tts-audio-index';
 
+/** Un instante de silencio, para que el iPhone autorice el reproductor durante el toque. */
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+
+/** Pronuncia un texto con su grabación o, si no la hay, con la voz del equipo. */
 @Injectable({ providedIn: 'root' })
 export class TtsService {
-  private flashcardsService = inject(FlashcardsService);
-  private preferredVoice: SpeechSynthesisVoice | null = null;
-  private ready = false;
+  private readonly flashcardsService = inject(FlashcardsService);
+  private readonly library = inject(AudioLibraryService);
+  private player: HTMLAudioElement | null = null;
+  private playingUrl: string | null = null;
+  private lastRequest = 0;
 
-  constructor() {
-    this.loadVoices();
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
-    }
-  }
-
-  private loadVoices(): void {
-    const voices = window.speechSynthesis?.getVoices() || [];
-    this.preferredVoice = this.selectBestVoice(voices);
-    this.ready = true;
-  }
-
-  private selectBestVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-    const byLang = (lang: string) => (v: SpeechSynthesisVoice) => v.lang.startsWith(lang);
-
-    const nameMatch = (...keywords: string[]) => (v: SpeechSynthesisVoice) =>
-      keywords.some(k => v.name.toLowerCase().includes(k.toLowerCase()));
-
-    const usVoices = voices.filter(byLang('en-US'));
-
-    const remoteNeural = usVoices.find(
-      v => !v.localService && nameMatch('natural', 'neural')(v)
-    );
-    if (remoteNeural) return remoteNeural;
-
-    const neuralNatural = usVoices.find(
-      v => nameMatch('natural', 'neural', 'google us english', 'google uk english female')(v)
-    );
-    if (neuralNatural) return neuralNatural;
-
-    const remoteFemale = usVoices.find(
-      v => !v.localService && nameMatch('female', 'zira', 'samantha')(v)
-    );
-    const remoteAny = usVoices.find(v => !v.localService);
-    if (remoteFemale) return remoteFemale;
-    if (remoteAny) return remoteAny;
-
-    const female = usVoices.find(nameMatch('female', 'zira', 'samantha', 'linda', 'susan', 'hazel', 'emma', 'jenny', 'aria'));
-    if (female) return female;
-
-    const specific = ['Google US English', 'Microsoft Zira', 'Samantha', 'Microsoft Jenny', 'Microsoft Aria'];
-    for (const name of specific) {
-      const found = voices.find(v => v.name.includes(name));
-      if (found) return found;
-    }
-
-    const usVoice = voices.find(byLang('en-US'));
-    if (usVoice) return usVoice;
-
-    return voices.find(byLang('en')) || null;
-  }
-
-  async speak(text: string, lang: string = 'en-US'): Promise<void> {
+  async speak(text: string, lang = 'en-US'): Promise<void> {
     if (this.flashcardsService.isMuted()) return;
 
-    const key = text.toLowerCase();
-    const index = TTS_AUDIO_INDEX[key];
-    if (index !== undefined) {
-      const played = await this.tryPlayAudio(index);
-      if (played) return;
+    const request = ++this.lastRequest;
+    window.speechSynthesis?.cancel();
+    const player = this.unlockPlayer();
+    const audio = await this.library.get(text);
+    // Mientras cargaba se pidió otra palabra: solo suena la última.
+    if (request !== this.lastRequest) return;
+    if (audio && await this.play(player, audio)) return;
+    if (request === this.lastRequest) this.speakWithDeviceVoice(text, lang);
+  }
+
+  /** Un solo reproductor, activado en el primer toque: el iPhone no deja sonar a uno creado después. */
+  private unlockPlayer(): HTMLAudioElement {
+    if (!this.player) {
+      this.player = new Audio(SILENCE);
+      this.player.play().catch(() => undefined);
     }
-
-    this.speakWithWebSpeech(text, lang);
+    return this.player;
   }
 
-  private tryPlayAudio(index: number): Promise<boolean> {
-    return new Promise(resolve => {
-      const audio = new Audio(`audio/${index}.mp3`);
-      audio.oncanplaythrough = () => {
-        audio.play().then(() => resolve(true)).catch(() => resolve(false));
-      };
-      audio.onerror = () => resolve(false);
-      audio.load();
-    });
+  private async play(player: HTMLAudioElement, audio: Blob): Promise<boolean> {
+    if (this.playingUrl) URL.revokeObjectURL(this.playingUrl);
+    this.playingUrl = URL.createObjectURL(audio);
+    player.src = this.playingUrl;
+    try {
+      await player.play();
+      return true;
+    } catch (error) {
+      // Otra palabra tomó el reproductor: no es un fallo que deba suplir la voz del equipo.
+      return error instanceof DOMException && error.name === 'AbortError';
+    }
   }
 
-  private speakWithWebSpeech(text: string, lang: string): void {
+  private speakWithDeviceVoice(text: string, lang: string): void {
     if (!window.speechSynthesis) return;
 
-    window.speechSynthesis.cancel();
-
     const withProsody = text.length < 100 && !/[.!?…]/.test(text) ? text + '.' : text;
-
     const utterance = new SpeechSynthesisUtterance(withProsody);
     utterance.lang = lang;
     utterance.rate = 0.8;
-    utterance.pitch = 1.0;
-    utterance.volume = 1;
-
-    if (this.preferredVoice) {
-      utterance.voice = this.preferredVoice;
-    }
-
+    // Se consulta cada vez: la lista de voces tarda en cargar y depende de si hay internet.
+    utterance.voice = pickVoice(window.speechSynthesis.getVoices(), navigator.onLine);
     window.speechSynthesis.speak(utterance);
   }
 }

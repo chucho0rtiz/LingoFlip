@@ -5,6 +5,10 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { StorageService } from '@app/core/services/storage.service';
+import { AudioLibraryService } from '@app/core/services/audio-library.service';
+import { countRecentDays } from '@app/core/domain/practice-days';
+import { AudioPanelComponent } from '@app/shared/components/audio-panel/audio-panel.component';
+import { InstallPanelComponent } from '@app/shared/components/install-panel/install-panel.component';
 import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
 import { LevelProgressComponent } from '@app/shared/components/level-progress/level-progress.component';
 import { RoundLengthSelectComponent } from '@app/shared/components/round-length-select/round-length-select.component';
@@ -46,7 +50,7 @@ const SECTION_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, BackupPanelComponent, LevelProgressComponent, RoundLengthSelectComponent],
+  imports: [CommonModule, LucideAngularModule, AudioPanelComponent, InstallPanelComponent, BackupPanelComponent, LevelProgressComponent, RoundLengthSelectComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
@@ -92,6 +96,11 @@ const SECTION_COLORS: Record<string, string> = {
           <span class="block text-xs font-bold text-blue-100">Verbos básicos en pasado</span>
         </button>
         <div class="mb-4"><app-round-length-select /></div>
+        @if (practicedDays() > 0) {
+          <p class="mb-3 text-sm font-bold text-slate-700 dark:text-slate-200">
+            Practicaste {{ practicedDays() }} {{ practicedDays() === 1 ? 'día' : 'días' }}: {{ recentDays() }} en los últimos 7.
+          </p>
+        }
         @if (totalWords > 0) {
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-700">
             <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-700" [style.width.%]="progressPercent"></div>
@@ -224,6 +233,16 @@ const SECTION_COLORS: Record<string, string> = {
         }
       </div>
 
+      <app-install-panel />
+
+      <section aria-labelledby="audio-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
+        <h2 id="audio-title" class="text-sm font-black text-slate-800 dark:text-slate-200">Pronunciación sin internet</h2>
+        <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-300">
+          Lo que escuchas se guarda solo. También puedes guardarlo todo de una vez, mejor con wifi.
+        </p>
+        <app-audio-panel label="Guardar todo el audio" [texts]="allAudioTexts" [canDelete]="true" />
+      </section>
+
       <app-backup-panel />
     </div>
   `,
@@ -233,6 +252,11 @@ export class DashboardComponent {
   private vocabularyService = inject(VocabularyService);
   private storageService = inject(StorageService);
   private router = inject(Router);
+
+  protected readonly allAudioTexts = inject(AudioLibraryService).allTexts;
+  protected readonly practicedDays = computed(() => this.storageService.practiceDays().length);
+  protected readonly recentDays = computed(() =>
+    countRecentDays(this.storageService.practiceDays(), new Date(), 7));
 
   protected readonly ChevronRight = ChevronRight;
   protected readonly ChevronDown = ChevronDown;

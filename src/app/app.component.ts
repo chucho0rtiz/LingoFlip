@@ -11,12 +11,14 @@ import { MistakesColumnComponent } from './shared/components/mistakes-column/mis
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { FlashcardsService } from './core/services/flashcards.service';
 import { StorageService } from './core/services/storage.service';
+import { InstallService } from './core/services/install.service';
+import { UpdateNoticeComponent } from './shared/components/update-notice/update-notice.component';
 import { View, PracticeMode } from './core/models';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, LucideAngularModule, NavbarComponent, SidebarComponent, MistakesColumnComponent, FooterComponent,],
+  imports: [CommonModule, RouterOutlet, LucideAngularModule, NavbarComponent, SidebarComponent, MistakesColumnComponent, FooterComponent, UpdateNoticeComponent],
   template: `
     <div class="h-[100dvh] bg-[#F0F9FF] text-slate-800 flex flex-col overflow-hidden select-none dark:bg-slate-950 dark:text-slate-200">
       <app-navbar 
@@ -27,6 +29,8 @@ import { View, PracticeMode } from './core/models';
         [isDarkMode]="storageService.isDarkMode()"
         (toggleTheme)="storageService.toggleTheme()" />
       
+      <app-update-notice [isBusy]="isPracticeView() && !flashcardsService.isFinished()" />
+
       <div class="flex-1 flex overflow-hidden relative">
         <app-sidebar 
           [mistakesList]="flashcardsService.mistakesList()" 
@@ -198,6 +202,9 @@ export class AppComponent {
   });
 
   constructor() {
+    // Chrome ofrece instalar una sola vez, al cargar: hay que estar escuchando desde el principio.
+    inject(InstallService);
+
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       takeUntilDestroyed()

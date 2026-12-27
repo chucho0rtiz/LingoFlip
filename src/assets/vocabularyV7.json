@@ -1178,6 +1178,7 @@
                             "en": "sweep",
                             "es": "barrer",
                             "formPas": "swept",
+                            "FormPart": "swept",
                             "example": "Barro el piso. / I sweep the floor.",
                             "type": "verb",
                             "nivel": "A2",

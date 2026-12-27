@@ -1,4 +1,4 @@
-import { Component, inject, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { StorageService } from '../../core/services/storage.service';
@@ -10,42 +10,43 @@ import { SessionCompleteComponent } from '../../shared/components/session-comple
   standalone: true,
   imports: [PracticeComponent, SessionCompleteComponent],
   template: `
-    @if (isFinished()) {
+    @if (flashcardsService.isFinished()) {
       <app-session-complete
-        message="Has resuelto todos tus errores pendientes, sigue practicando"
+        [message]="message()"
+        [showRestart]="remaining() > 0"
+        restartLabel="Seguir corrigiendo"
         buttonLabel="Regresar al Resumen"
+        (restart)="flashcardsService.restart()"
         (action)="goToMistakes()"
       />
     } @else {
-      <app-practice></app-practice>
+      <app-practice />
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MistakesPracticeComponent {
-  private flashcardsService = inject(FlashcardsService);
-  private storageService = inject(StorageService);
-  private router = inject(Router);
+  protected readonly flashcardsService = inject(FlashcardsService);
+  private readonly storageService = inject(StorageService);
+  private readonly router = inject(Router);
 
-  generalMistakes = this.storageService.mistakes;
-  isFinished = this.flashcardsService.isFinished;
+  protected readonly remaining = computed(() => this.storageService.mistakes().length);
+  protected readonly message = computed(() => this.remaining() === 0
+    ? 'Has resuelto todos tus errores pendientes, sigue practicando'
+    : `Ronda terminada. Palabras que aún te faltan por corregir: ${this.remaining()}.`);
 
   constructor() {
-    effect(() => {
-      const isFlipped = this.flashcardsService.isFlipped();
-      const result = this.flashcardsService.result();
-      if (isFlipped || result !== 'idle') return;
-
-      const remaining = this.generalMistakes();
-      if (remaining.length > 0) {
-        this.flashcardsService.setCustomVocabulary(remaining);
-      } else {
-        this.router.navigate(['/mistakes']);
-      }
-    });
+    // La lista se fija al empezar la ronda: corregir una palabra ya no la reinicia.
+    this.flashcardsService.start({ words: () => this.storageService.mistakes() });
+    void this.leaveIfEmpty();
   }
 
-  goToMistakes(): void {
-    this.router.navigate(['/', 'mistakes']);
+  private async leaveIfEmpty(): Promise<void> {
+    await this.storageService.whenLoaded;
+    if (this.remaining() === 0) this.goToMistakes();
+  }
+
+  protected goToMistakes(): void {
+    void this.router.navigate(['/mistakes']);
   }
 }

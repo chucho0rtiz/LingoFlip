@@ -16,6 +16,10 @@ import { Send, RotateCcw } from 'lucide-angular';
             type="text"
             name="answer"
             maxlength="120"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
             [attr.aria-label]="placeholder()"
             [placeholder]="placeholder()"
             [ngModel]="input()" (ngModelChange)="onInputChange($event)"
@@ -31,6 +35,13 @@ import { Send, RotateCcw } from 'lucide-angular';
           </button>
         </form>
       </div>
+      <button
+        type="button"
+        (click)="giveUp.emit()"
+        class="mt-2 w-full min-h-11 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors dark:text-slate-300 dark:hover:bg-slate-800"
+      >
+        No lo sé, muéstrame la respuesta
+      </button>
     } @else {
       <div class="w-full grid grid-cols-2 gap-1.5">
         <button
@@ -72,6 +83,7 @@ export class InputAreaComponent {
   input = input.required<string>();
   setInput = output<string>();
   handleSubmit = output<void>();
+  giveUp = output<void>();
   isFlipped = input.required<boolean>();
   result = input.required<'correct' | 'incorrect' | null>();
   lastAttempt = input.required<string>();

@@ -1,0 +1,98 @@
+import { TestBed } from '@angular/core/testing';
+import { ProgressRepository } from '../data/progress-repository';
+import { answerVariants, checkAnswer } from '../domain/answer-checker';
+import { STARTER_VERBS } from '../data/starter-verbs';
+import { FlashcardsService } from './flashcards.service';
+import { StorageService } from './storage.service';
+import { VocabularyService } from './vocabulary.service';
+
+describe('FlashcardsService', () => {
+  let cards: FlashcardsService;
+  let storage: StorageService;
+
+  beforeEach(async () => {
+    await new ProgressRepository().replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [] });
+    TestBed.resetTestingModule();
+    cards = TestBed.inject(FlashcardsService);
+    storage = TestBed.inject(StorageService);
+    cards.toggleMute();
+    await storage.whenLoaded;
+  });
+
+  const vocabulary = () => TestBed.inject(VocabularyService).vocabulary();
+  const start = (request: Parameters<FlashcardsService['start']>[0]) => {
+    cards.start(request);
+    TestBed.tick();
+  };
+  const answerRight = () => {
+    cards.setInput(cards.currentWord()![cards.backField()]!);
+    cards.submit();
+  };
+
+  it('con las 3.493 palabras, 10 aciertos terminan la sesión y quedan guardados', async () => {
+    start({ words: vocabulary });
+    for (let i = 0; i < 10; i++) {
+      expect(cards.isFinished()).toBe(false);
+      answerRight();
+      expect(cards.result()).toBe('correct');
+      expect(cards.isFinished()).toBe(false);
+      cards.next();
+    }
+    expect(cards.isFinished()).toBe(true);
+    expect(cards.stats()).toMatchObject({ correct: 10, total: 10 });
+  });
+
+  it('corregir un fallo no reinicia la ronda ni borra lo escrito', async () => {
+    for (const en of ['a', 'b', 'c']) await storage.recordAnswer({ en, es: en }, false);
+    start({ words: () => storage.mistakes() });
+    answerRight();
+    cards.next();
+    cards.setInput('a medias');
+    TestBed.tick();
+    expect(storage.mistakes()).toHaveLength(2);
+    expect(cards.stats()).toMatchObject({ correct: 1, total: 3 });
+    expect(cards.input()).toBe('a medias');
+  });
+
+  it('"No lo sé" enseña la respuesta y cuenta como fallo una sola vez', () => {
+    start({ words: () => [{ en: 'go', es: 'ir' }, { en: 'see', es: 'ver' }] });
+    const word = cards.currentWord()!;
+    cards.giveUp();
+    cards.giveUp();
+    expect(cards.isFlipped()).toBe(true);
+    expect(cards.result()).toBe('incorrect');
+    expect(storage.wordStats()[word.en]).toEqual({ correct: 0, incorrect: 1 });
+    expect(storage.mistakes().map(m => m.en)).toEqual([word.en]);
+  });
+
+  it('pasar dos veces seguidas avanza una sola tarjeta', () => {
+    start({ words: vocabulary });
+    answerRight();
+    cards.next();
+    const word = cards.currentWord();
+    cards.next();
+    expect(cards.currentWord()).toBe(word);
+  });
+
+  it('todo el vocabulario acepta su propia solución', () => {
+    const words = vocabulary();
+    const knownWords = new Set(words.flatMap(w => answerVariants(w.es)));
+    const rejected = words.flatMap(word => (['en', 'es', 'formPas', 'FormPart'] as const)
+      .filter(field => word[field])
+      .filter(field => !checkAnswer(word[field]!, {
+        accepted: [word[field]!], language: field === 'es' ? 'es' : 'en', knownWords,
+      }).correct)
+      .map(field => `${word.en}:${field}`));
+    expect(words).toHaveLength(3493);
+    expect(rejected).toEqual([]);
+  });
+
+  it('el lote inicial son verbos A1, con pasado y sin repetir en otras categorías', () => {
+    for (const en of STARTER_VERBS) {
+      const entries = vocabulary().filter(w => w.en === en) as (ReturnType<typeof vocabulary>[number] & { nivel: string })[];
+      expect(entries.map(w => [w.en, w.category, w.nivel])).toEqual([[en, 'verbs-irregular', 'A1']]);
+      expect(entries[0].formPas).toBeTruthy();
+    }
+    expect(STARTER_VERBS.size).toBeGreaterThanOrEqual(10);
+  });
+});

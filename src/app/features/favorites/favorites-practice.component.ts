@@ -1,4 +1,4 @@
-import { Component, inject, signal, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
@@ -6,6 +6,7 @@ import { Star, ArrowLeft } from 'lucide-angular';
 import { FlashcardsService } from '@app/core/services/flashcards.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
+import { Word } from '@app/core/models';
 import { PracticeComponent } from '../practice/practice.component';
 
 @Component({
@@ -47,31 +48,20 @@ export class FavoritesPracticeComponent {
   readonly Star = Star;
   readonly ArrowLeft = ArrowLeft;
 
-  isEmpty = signal(true);
+  isEmpty = signal(false);
 
   constructor() {
-    effect(() => {
-      const favWords = this.storageService.getAllFavoriteWords(this.vocabularyService.vocabulary());
-      const sessionWords = this.flashcardsService.sessionWords();
-      const isFlipped = this.flashcardsService.isFlipped();
-      const result = this.flashcardsService.result();
+    this.flashcardsService.start({ words: () => this.favoriteWords() });
+    void this.checkIfEmpty();
+  }
 
-      if (favWords.length === 0) {
-        this.isEmpty.set(true);
-        return;
-      }
-      this.isEmpty.set(false);
+  private favoriteWords(): Word[] {
+    return this.storageService.getAllFavoriteWords(this.vocabularyService.vocabulary());
+  }
 
-      if (isFlipped || result !== 'idle') return;
-
-      const sessionSet = new Set(sessionWords.map(w => w.en));
-      const favSet = new Set(favWords.map(w => w.en));
-      if (sessionSet.size === favSet.size && [...favSet].every(en => sessionSet.has(en))) {
-        return;
-      }
-
-      this.flashcardsService.setCustomVocabulary(favWords);
-    });
+  private async checkIfEmpty(): Promise<void> {
+    await this.storageService.whenLoaded;
+    this.isEmpty.set(this.favoriteWords().length === 0);
   }
 
   goToFavorites(): void {

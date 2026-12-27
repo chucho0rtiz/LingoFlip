@@ -5,7 +5,6 @@ import { LucideAngularModule } from 'lucide-angular';
 import { RotateCcw, AlertCircle, ChevronLeft, ChevronRight, Trash2 } from 'lucide-angular';
 
 import { StorageService } from '../../core/services/storage.service';
-import { FlashcardsService } from '../../core/services/flashcards.service';
 import { TtsService } from '../../core/services/tts.service';
 
 @Component({
@@ -127,7 +126,6 @@ import { TtsService } from '../../core/services/tts.service';
 export class MistakesComponent {
   private storageService = inject(StorageService);
   private ttsService = inject(TtsService);
-  private flashcardsService = inject(FlashcardsService);
   private router = inject(Router);
 
   generalMistakes = this.storageService.mistakes;
@@ -183,7 +181,6 @@ export class MistakesComponent {
 
   startMistakesPractice(): void {
     if (this.generalMistakes().length > 0) {
-      this.flashcardsService.setCustomVocabulary(this.generalMistakes());
       this.router.navigate(['/mistakes/practice']);
     }
   }

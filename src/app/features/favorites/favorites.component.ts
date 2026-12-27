@@ -439,7 +439,7 @@ export class FavoritesComponent {
   enError = signal(false);
   esError = signal(false);
 
-  addNewWord(en: string, es: string, type: string): void {
+  async addNewWord(en: string, es: string, type: string): Promise<void> {
     this.enError.set(!en.trim());
     this.esError.set(!es.trim());
 
@@ -451,11 +451,12 @@ export class FavoritesComponent {
       return;
     }
 
-    try {
-      this.storageService.addCustomWord({ en: en.trim(), es: es.trim(), type: type.trim() || 'custom' });
+    const added = await this.storageService.addCustomWord({ en: en.trim(), es: es.trim(), type: type.trim() || 'custom' });
+    if (this.storageService.saveError()) return;
+    if (added) {
       this.showToast('Palabra agregada con éxito', 'success');
-    } catch {
-      this.showToast('Error al guardar la palabra', 'error');
+    } else {
+      this.showToast(`Ya tienes "${en.trim()}" en tus palabras`, 'error');
     }
   }
 

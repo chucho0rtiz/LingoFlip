@@ -1,134 +1,82 @@
-import { Injectable, signal, effect, inject } from '@angular/core';
-import { GeneralMistake, WordResult, Word } from '../models';
-import { getDb, WordStatsEntry, type LingoflipDB } from '../db/db';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { GeneralMistake, Word, WordResult } from '../models';
+import { ProgressRepository } from '../data/progress-repository';
+import { parseBackup, serializeBackup, type ProgressSnapshot } from '../domain/backup';
 
+type LoadState = 'loading' | 'ready' | 'failed';
+
+const THEME_KEY = 'lingoflip_theme';
+const SAVE_ERROR_MS = 4000;
+const LOAD_FAILED_MESSAGE =
+  'No se pudo leer tu progreso guardado. Sigue intacto, pero lo que hagas ahora no se guardará. Recarga la página.';
+
+/** Progreso en memoria para la interfaz; cada cambio se guarda por separado en el repositorio. */
 @Injectable({ providedIn: 'root' })
 export class StorageService {
-  private readonly THEME_KEY = 'lingoflip_theme';
-  private readonly SAVE_DELAY_MS = 300;
-
-  mistakes = signal<GeneralMistake[]>([]);
-  isDarkMode = signal(false);
-  wordStats = signal<Record<string, WordResult>>({});
-  favorites = signal<Word[]>([]);
-  customFavorites = signal<Word[]>([]);
-  saveError = signal<string | null>(null);
-
+  private readonly repository = inject(ProgressRepository);
+  private readonly loadState = signal<LoadState>('loading');
   private saveErrorTimer: ReturnType<typeof setTimeout> | null = null;
 
-  private reportSaveError(context: string, err: unknown): void {
-    console.error(`[StorageService] Error guardando ${context}`, err);
-    this.saveError.set('No se pudo guardar tu progreso');
-    if (this.saveErrorTimer) clearTimeout(this.saveErrorTimer);
-    this.saveErrorTimer = setTimeout(() => this.saveError.set(null), 4000);
-  }
+  readonly mistakes = signal<GeneralMistake[]>([]);
+  readonly isDarkMode = signal(false);
+  readonly wordStats = signal<Record<string, WordResult>>({});
+  readonly favorites = signal<Word[]>([]);
+  readonly customFavorites = signal<Word[]>([]);
+  readonly saveError = signal<string | null>(null);
+  readonly isLoaded = computed(() => this.loadState() !== 'loading');
 
-  private saveTimer: ReturnType<typeof setTimeout> | null = null;
-  private statsSaveTimer: ReturnType<typeof setTimeout> | null = null;
-  private favoritesTimer: ReturnType<typeof setTimeout> | null = null;
-  private customFavoritesTimer: ReturnType<typeof setTimeout> | null = null;
-  private initialized = signal(false);
+  /** Se cumple cuando terminó la lectura inicial, haya salido bien o mal. */
+  readonly whenLoaded: Promise<void>;
 
   constructor() {
     this.loadTheme();
-
-    effect(() => {
-      if (!this.initialized()) return;
-      const mistakes = this.mistakes();
-      if (mistakes) this.scheduleSave(mistakes);
-    });
-
-    effect(() => {
-      if (!this.initialized()) return;
-      const stats = this.wordStats();
-      if (stats) this.scheduleSaveStats(stats);
-    });
-
-    effect(() => {
-      if (!this.initialized()) return;
-      const favs = this.favorites();
-      this.scheduleFavoritesSave(favs);
-    });
-
-    effect(() => {
-      if (!this.initialized()) return;
-      const custom = this.customFavorites();
-      this.scheduleCustomFavoritesSave(custom);
-    });
-
-    this.initFromDb().then(() => this.initialized.set(true));
+    this.whenLoaded = this.load();
   }
 
-  private async initFromDb(): Promise<void> {
+  private async load(): Promise<void> {
     try {
-      const db = await getDb();
-
-      await this.migrateFromLocalStorage(db);
-
-      const storedMistakes = await db.getAll('mistakes') as GeneralMistake[];
-      if (storedMistakes.length > 0) this.mistakes.set(storedMistakes);
-
-      const storedStats = await db.getAll('wordStats') as WordStatsEntry[];
-      if (storedStats.length > 0) {
-        const record: Record<string, WordResult> = {};
-        for (const s of storedStats) {
-          record[s.en] = { correct: s.correct, incorrect: s.incorrect };
-        }
-        this.wordStats.set(record);
-      }
-
-      const storedFavs = await db.getAll('favorites') as Word[];
-      if (storedFavs.length > 0) this.favorites.set(storedFavs);
-
-      const storedCustom = await db.getAll('customFavorites') as Word[];
-      if (storedCustom.length > 0) this.customFavorites.set(storedCustom);
-    } catch (e) {
-      console.error('Failed to init from IndexedDB', e);
+      this.show(await this.repository.load());
+      this.loadState.set('ready');
+    } catch (error) {
+      console.error('[StorageService] No se pudo leer el progreso', error);
+      this.saveError.set(LOAD_FAILED_MESSAGE);
+      this.loadState.set('failed');
     }
   }
 
-  private async migrateFromLocalStorage(db: LingoflipDB): Promise<void> {
-    const migrations: { key: string; store: 'mistakes' | 'wordStats' | 'favorites' | 'customFavorites' }[] = [
-      { key: 'lingoflip_mistakes', store: 'mistakes' },
-      { key: 'lingoflip_word_stats', store: 'wordStats' },
-      { key: 'lingoflip_favorites', store: 'favorites' },
-      { key: 'lingoflip_custom_favorites', store: 'customFavorites' },
-    ];
+  private show(progress: ProgressSnapshot): void {
+    this.mistakes.set(progress.mistakes);
+    this.favorites.set(progress.favorites);
+    this.customFavorites.set(progress.customFavorites);
+    this.wordStats.set(Object.fromEntries(
+      progress.wordStats.map(({ en, correct, incorrect }) => [en, { correct, incorrect }])));
+  }
 
-    for (const { key, store } of migrations) {
-      try {
-        const stored = localStorage.getItem(key);
-        if (!stored) continue;
-
-        const count = await db.count(store);
-        if (count > 0) continue;
-
-        if (store === 'wordStats') {
-          const record = JSON.parse(stored) as Record<string, WordResult>;
-          for (const [en, s] of Object.entries(record)) {
-            await db.put(store, { en, correct: s.correct, incorrect: s.incorrect });
-          }
-        } else {
-          const items = JSON.parse(stored) as any[];
-          for (const item of items) {
-            await db.put(store, item);
-          }
-        }
-
-        localStorage.removeItem(key);
-        console.log(`[StorageService] Migrated ${key} -> IndexedDB`);
-      } catch (e) {
-        console.error(`[StorageService] Failed to migrate ${key}`, e);
-      }
+  /** Espera la lectura inicial para no pisarla, y no escribe nada si esa lectura falló. */
+  private async change(updateMemory: () => void, save: () => Promise<void>): Promise<void> {
+    if (!this.isLoaded()) await this.whenLoaded;
+    updateMemory();
+    if (this.loadState() === 'failed') return;
+    try {
+      await save();
+    } catch (error) {
+      this.reportSaveError(error);
     }
+  }
+
+  private reportSaveError(error: unknown): void {
+    console.error('[StorageService] No se pudo guardar', error);
+    this.saveError.set('No se pudo guardar tu progreso');
+    if (this.saveErrorTimer) clearTimeout(this.saveErrorTimer);
+    this.saveErrorTimer = setTimeout(() => this.saveError.set(null), SAVE_ERROR_MS);
   }
 
   private loadTheme(): void {
     try {
-      const stored = localStorage.getItem(this.THEME_KEY);
+      const stored = localStorage.getItem(THEME_KEY);
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       this.isDarkMode.set(stored === 'dark' || (!stored && prefersDark));
-    } catch (e) {
+    } catch {
       this.isDarkMode.set(false);
     }
   }
@@ -136,100 +84,63 @@ export class StorageService {
   toggleTheme(): void {
     this.isDarkMode.update(v => !v);
     const isDark = this.isDarkMode();
-    localStorage.setItem(this.THEME_KEY, isDark ? 'dark' : 'light');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
     document.documentElement.classList.toggle('dark', isDark);
   }
 
-  private scheduleSave(mistakes: GeneralMistake[]): void {
-    if (this.saveTimer) clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => {
-      this.saveTimer = null;
-      getDb().then(db => {
-        db.clear('mistakes');
-        return Promise.all(mistakes.map(m => db.put('mistakes', m)));
-      }).catch(err => this.reportSaveError('fallos', err));
-    }, this.SAVE_DELAY_MS);
+  /** Suma el acierto o el fallo y actualiza la lista de fallos pendientes. */
+  recordAnswer(word: Word, correct: boolean): Promise<void> {
+    return this.change(() => {
+      this.wordStats.update(stats => {
+        const previous = stats[word.en] ?? { correct: 0, incorrect: 0 };
+        return {
+          ...stats,
+          [word.en]: {
+            correct: previous.correct + (correct ? 1 : 0),
+            incorrect: previous.incorrect + (correct ? 0 : 1),
+          },
+        };
+      });
+      this.mistakes.update(list => correct ? withoutWord(list, word.en) : withMistake(list, word));
+    }, () => this.repository.recordAnswer(word, correct));
   }
 
-  private scheduleSaveStats(stats: Record<string, WordResult>): void {
-    if (this.statsSaveTimer) clearTimeout(this.statsSaveTimer);
-    this.statsSaveTimer = setTimeout(() => {
-      this.statsSaveTimer = null;
-      getDb().then(db => {
-        db.clear('wordStats');
-        return Promise.all(
-          Object.entries(stats).map(([en, s]) =>
-            db.put('wordStats', { en, correct: s.correct, incorrect: s.incorrect })
-          )
-        );
-      }).catch(err => this.reportSaveError('estadísticas', err));
-    }, this.SAVE_DELAY_MS);
+  removeMistake(en: string): Promise<void> {
+    return this.change(
+      () => this.mistakes.update(list => withoutWord(list, en)),
+      () => this.repository.removeMistake(en));
   }
 
-  private scheduleFavoritesSave(favs: Word[]): void {
-    if (this.favoritesTimer) clearTimeout(this.favoritesTimer);
-    this.favoritesTimer = setTimeout(() => {
-      this.favoritesTimer = null;
-      getDb().then(db => {
-        db.clear('favorites');
-        return Promise.all(favs.map(w => db.put('favorites', w)));
-      }).catch(err => this.reportSaveError('favoritos', err));
-    }, this.SAVE_DELAY_MS);
+  toggleFavorite(word: Word): Promise<void> {
+    if (!this.favorites().some(w => w.en === word.en)) return this.addToFavorites(word);
+    return this.change(
+      () => this.favorites.update(list => withoutWord(list, word.en)),
+      () => this.repository.removeFavorite('favorites', word.en));
   }
 
-  private scheduleCustomFavoritesSave(custom: Word[]): void {
-    if (this.customFavoritesTimer) clearTimeout(this.customFavoritesTimer);
-    this.customFavoritesTimer = setTimeout(() => {
-      this.customFavoritesTimer = null;
-      getDb().then(db => {
-        db.clear('customFavorites');
-        return Promise.all(custom.map(w => db.put('customFavorites', w)));
-      }).catch(err => this.reportSaveError('favoritos personalizados', err));
-    }, this.SAVE_DELAY_MS);
+  addToFavorites(word: Word): Promise<void> {
+    return this.change(
+      () => this.favorites.update(list => [...withoutWord(list, word.en), word]),
+      () => this.repository.saveFavorite('favorites', word));
   }
 
-  addMistake(word: GeneralMistake): void {
-    this.mistakes.update(prev => {
-      const exists = prev.find(m => m.en === word.en);
-      if (exists) {
-        return prev.map(m => m.en === word.en ? { ...m, count: m.count + 1 } : m);
-      }
-      return [...prev, { ...word, count: 1 }];
-    });
+  /** Devuelve false, sin tocar nada, si ya hay una palabra propia con ese texto en inglés. */
+  async addCustomWord(word: Word): Promise<boolean> {
+    await this.whenLoaded;
+    if (this.customFavorites().some(w => w.en === word.en)) return false;
+    await this.change(
+      () => this.customFavorites.update(list => [...list, word]),
+      () => this.repository.saveFavorite('customFavorites', word));
+    return true;
   }
 
-  removeMistake(en: string): void {
-    this.mistakes.update(prev => prev.filter(m => m.en !== en));
-  }
-
-  recordResult(wordEn: string, isCorrect: boolean): void {
-    this.wordStats.update(prev => {
-      const current = prev[wordEn] || { correct: 0, incorrect: 0 };
-      return {
-        ...prev,
-        [wordEn]: {
-          correct: current.correct + (isCorrect ? 1 : 0),
-          incorrect: current.incorrect + (isCorrect ? 0 : 1)
-        }
-      };
-    });
-  }
-
-  toggleFavorite(word: Word): void {
-    this.favorites.update(prev => {
-      const exists = prev.find(w => w.en === word.en);
-      if (exists) {
-        return prev.filter(w => w.en !== word.en);
-      }
-      return [...prev, word];
-    });
-  }
-
-  addCustomWord(word: Word): void {
-    this.customFavorites.update(prev => {
-      const exists = prev.find(w => w.en === word.en);
-      if (exists) return prev;
-      return [...prev, word];
+  removeFromAny(word: Word): Promise<void> {
+    return this.change(() => {
+      this.favorites.update(list => withoutWord(list, word.en));
+      this.customFavorites.update(list => withoutWord(list, word.en));
+    }, async () => {
+      await this.repository.removeFavorite('favorites', word.en);
+      await this.repository.removeFavorite('customFavorites', word.en);
     });
   }
 
@@ -238,18 +149,32 @@ export class StorageService {
         || this.customFavorites().some(w => w.en === word.en);
   }
 
-  removeFromAny(word: Word): void {
-    this.favorites.update(prev => prev.filter(w => w.en !== word.en));
-    this.customFavorites.update(prev => prev.filter(w => w.en !== word.en));
-  }
-
-  addToFavorites(word: Word): void {
-    this.favorites.update(prev => [...prev, word]);
-  }
-
   getAllFavoriteWords(allVocab: Word[]): Word[] {
     const favSet = new Set(this.favorites().map(w => w.en));
     const fromMain = allVocab.filter(w => favSet.has(w.en));
     return [...fromMain, ...this.customFavorites()];
   }
+
+  /** Lee de la base, no de la memoria, para incluir lo guardado desde otras pestañas. */
+  async exportBackup(): Promise<string> {
+    return serializeBackup(await this.repository.load(), new Date());
+  }
+
+  async importBackup(text: string): Promise<void> {
+    const progress = parseBackup(text);
+    await this.repository.replaceAll(progress);
+    this.show(progress);
+    this.loadState.set('ready');
+    this.saveError.set(null);
+  }
+}
+
+function withoutWord<T extends Word>(list: T[], en: string): T[] {
+  return list.filter(w => w.en !== en);
+}
+
+function withMistake(list: GeneralMistake[], word: Word): GeneralMistake[] {
+  return list.some(m => m.en === word.en)
+    ? list.map(m => m.en === word.en ? { ...m, count: m.count + 1 } : m)
+    : [...list, { ...word, count: 1 }];
 }

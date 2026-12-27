@@ -1,60 +1,41 @@
-import { openDB, type IDBPDatabase } from 'idb';
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Word, GeneralMistake } from '../models';
+import type { WordStatsEntry } from '../domain/backup';
 
 const DB_NAME = 'lingoflip';
 const DB_VERSION = 2;
 
-export interface WordStatsEntry {
-  en: string;
-  correct: number;
-  incorrect: number;
+export interface LingoflipSchema extends DBSchema {
+  favorites: { key: string; value: Word };
+  customFavorites: { key: string; value: Word };
+  mistakes: { key: string; value: GeneralMistake };
+  wordStats: { key: string; value: WordStatsEntry };
 }
 
-interface LingoflipDB extends IDBPDatabase {
-  favorites: {
-    key: string;
-    value: Word;
-  };
-  customFavorites: {
-    key: string;
-    value: Word;
-  };
-  mistakes: {
-    key: string;
-    value: GeneralMistake;
-  };
-  wordStats: {
-    key: string;
-    value: WordStatsEntry;
-  };
-}
+export type LingoflipDB = IDBPDatabase<LingoflipSchema>;
+export type ProgressStore = 'favorites' | 'customFavorites' | 'mistakes' | 'wordStats';
+
+export const PROGRESS_STORES: ProgressStore[] = ['favorites', 'customFavorites', 'mistakes', 'wordStats'];
 
 let dbPromise: Promise<LingoflipDB> | null = null;
 
 export function getDb(): Promise<LingoflipDB> {
-  if (!dbPromise) {
-    dbPromise = openDB<LingoflipDB>(DB_NAME, DB_VERSION, {
-      upgrade(db, oldVersion) {
-        if (oldVersion < 1) {
-          if (!db.objectStoreNames.contains('favorites')) {
-            db.createObjectStore('favorites', { keyPath: 'en' });
-          }
-          if (!db.objectStoreNames.contains('customFavorites')) {
-            db.createObjectStore('customFavorites', { keyPath: 'en' });
-          }
-        }
-        if (oldVersion < 2) {
-          if (!db.objectStoreNames.contains('mistakes')) {
-            db.createObjectStore('mistakes', { keyPath: 'en' });
-          }
-          if (!db.objectStoreNames.contains('wordStats')) {
-            db.createObjectStore('wordStats', { keyPath: 'en' });
-          }
-        }
-      },
-    }) as Promise<LingoflipDB>;
-  }
+  dbPromise ??= openDatabase().catch((error: unknown) => {
+    // Sin esto, un fallo pasajero al abrir dejaría la base inaccesible hasta recargar.
+    dbPromise = null;
+    throw error;
+  });
   return dbPromise;
 }
 
-export type { LingoflipDB };
+function openDatabase(): Promise<LingoflipDB> {
+  return openDB<LingoflipSchema>(DB_NAME, DB_VERSION, {
+    upgrade(db) {
+      for (const store of PROGRESS_STORES) {
+        if (!db.objectStoreNames.contains(store)) {
+          db.createObjectStore(store, { keyPath: 'en' });
+        }
+      }
+    },
+  });
+}

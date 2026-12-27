@@ -17,6 +17,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/practice/practice.component').then(m => m.PracticeComponent),
     data: { mode: 'participle' }
   },
+  {
+    path: 'practice/starter',
+    loadComponent: () => import('./features/practice/practice.component').then(m => m.PracticeComponent),
+    data: { mode: 'past' }
+  },
   { 
     path: 'practice/:category1', 
     loadComponent: () => import('./features/practice/practice.component').then(m => m.PracticeComponent),

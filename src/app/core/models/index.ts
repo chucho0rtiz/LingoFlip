@@ -2,6 +2,7 @@ export type PracticeMode = 'en-es' | 'es-en' | 'mixed';
 
 export type View = 
   | 'dashboard'
+  | 'starter-practice'
   | 'practice-all'
   | 'grammar-rules'
   | 'verbs-rules'
@@ -109,9 +110,6 @@ export interface GeneralMistake extends Word {
   count: number;
 }
 
-export interface ReviewItem extends Word {
-  reviewTurn: number;
-}
 
 export interface Stats {
   correct: number;

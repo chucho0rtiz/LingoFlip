@@ -5,6 +5,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { StorageService } from '@app/core/services/storage.service';
+import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
 import { SectionStats, CategoryStats } from '@app/core/models';
 
 const SECTION_ICONS: Record<string, any> = {
@@ -43,7 +44,7 @@ const SECTION_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, BackupPanelComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
@@ -80,6 +81,14 @@ const SECTION_COLORS: Record<string, string> = {
             </div>
           }
         </div>
+        <button
+          type="button"
+          (click)="startPractice()"
+          class="w-full mb-4 min-h-14 px-6 bg-blue-600 text-white rounded-2xl font-black text-base shadow-lg shadow-blue-200 hover:bg-blue-700 active:scale-[0.99] transition-all dark:shadow-blue-900/30"
+        >
+          Practicar ahora
+          <span class="block text-xs font-bold text-blue-100">10 verbos básicos en pasado</span>
+        </button>
         @if (totalWords > 0) {
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-700">
             <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-700" [style.width.%]="progressPercent"></div>
@@ -209,6 +218,8 @@ const SECTION_COLORS: Record<string, string> = {
           </div>
         }
       </div>
+
+      <app-backup-panel />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -284,6 +295,10 @@ export class DashboardComponent {
     if (pct >= 0.8) return '#10B981';
     if (pct >= 0.5) return '#F59E0B';
     return '#F43F5E';
+  }
+
+  protected startPractice(): void {
+    void this.router.navigate(['/practice/starter']);
   }
 
   protected goToSection(name: string): void {

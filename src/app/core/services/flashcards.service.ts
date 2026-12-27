@@ -1,229 +1,191 @@
-import { Injectable, signal, computed, effect, inject } from '@angular/core';
-import { PracticeMode, Word, ReviewItem, Stats } from '../models';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import { PracticeMode, Stats, Word } from '../models';
+import { answerVariants, checkAnswer } from '../domain/answer-checker';
+import { advance, answerCurrent, createSession, pickSessionItems } from '../domain/study-session';
 import { AudioService } from './audio.service';
+import { StorageService } from './storage.service';
 import { VocabularyService } from './vocabulary.service';
 
-function shuffleFisherYates<T>(array: T[]): T[] {
-  const result = [...array];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
+type AnswerField = 'en' | 'es' | 'formPas' | 'FormPart';
+type AnswerResult = 'idle' | 'correct' | 'incorrect';
+
+interface CardFields {
+  front: 'en' | 'es';
+  back: AnswerField;
 }
 
-function getFieldsForMode(mode: PracticeMode, override?: keyof Word): { front: keyof Word; back: keyof Word } {
-  if (override) return { front: 'en', back: override };
-  switch (mode) {
-    case 'es-en': return { front: 'es', back: 'en' };
-    case 'mixed': {
-      const isEnFront = Math.random() > 0.5;
-      return isEnFront ? { front: 'en', back: 'es' } : { front: 'es', back: 'en' };
-    }
-    default: return { front: 'en', back: 'es' };
-  }
+interface SessionRequest {
+  /** Se consulta al empezar cada ronda; así "Corregir Fallos" solo trae los que siguen pendientes. */
+  words: () => Word[];
+  /** Campo que hay que escribir en vez de la traducción, por ejemplo el pasado. */
+  answerField?: AnswerField;
 }
 
+const FLIP_MS = 400;
+const NO_ATTEMPT = 'No lo sé';
+
+function getFieldsForMode(mode: PracticeMode, answerField?: AnswerField): CardFields {
+  if (answerField) return { front: 'en', back: answerField };
+  const showsSpanish = mode === 'es-en' || (mode === 'mixed' && Math.random() < 0.5);
+  return showsSpanish ? { front: 'es', back: 'en' } : { front: 'en', back: 'es' };
+}
+
+/** Une las reglas de `domain/` con la interfaz: qué tarjeta se ve, qué se escribió y qué se guarda. */
 @Injectable({ providedIn: 'root' })
 export class FlashcardsService {
-  private audioService = inject(AudioService);
-  private vocabularyService = inject(VocabularyService);
+  private readonly audioService = inject(AudioService);
+  private readonly storageService = inject(StorageService);
+  private readonly vocabularyService = inject(VocabularyService);
 
-  practiceMode = signal<PracticeMode>('en-es');
-  answerFieldOverride = signal<keyof Word | undefined>(undefined);
-  customVocabulary = signal<Word[] | null>(null);
+  private readonly request = signal<SessionRequest | null>(null);
+  private readonly session = signal(createSession(0));
+  private readonly backIndex = signal(0);
+  private readonly fields = signal<CardFields>({ front: 'en', back: 'es' });
+  private readonly _practiceMode = signal<PracticeMode>('en-es');
+  private readonly _sessionWords = signal<Word[]>([]);
+  private readonly _input = signal('');
+  private readonly _lastAttempt = signal('');
+  private readonly _accentHint = signal<string | null>(null);
+  private readonly _mistakesList = signal<Word[]>([]);
+  private readonly _isFlipped = signal(false);
+  private readonly _result = signal<AnswerResult>('idle');
+  private readonly _stats = signal<Stats>({ correct: 0, mistakes: 0, streak: 0, total: 0 });
+  private readonly _isMuted = signal(false);
+  private flipTimer: ReturnType<typeof setTimeout> | null = null;
 
-  private _sessionWords = signal<Word[]>([]);
-  private _currentIndex = signal(0);
-  private _backIndex = signal(0);
-  private _frontField = signal<keyof Word>('en');
-  private _backField = signal<keyof Word>('es');
-  private _input = signal('');
-  private _lastAttempt = signal('');
-  private _mistakesList = signal<Word[]>([]);
-  private _reviewQueue = signal<ReviewItem[]>([]);
-  private _sessionCounter = signal(0);
-  private _isFlipped = signal(false);
-  private _unsolvedEn = signal<Set<string>>(new Set());
-  private _result = signal<'idle' | 'correct' | 'incorrect'>('idle');
-  private _stats = signal<Stats>({ correct: 0, mistakes: 0, streak: 0, total: 0 });
-  private _isMuted = signal(false);
-  private _recentIndices = signal<number[]>([]);
-
+  readonly practiceMode = this._practiceMode.asReadonly();
   readonly sessionWords = this._sessionWords.asReadonly();
-  readonly currentIndex = this._currentIndex.asReadonly();
-  readonly frontField = this._frontField.asReadonly();
-  readonly backField = this._backField.asReadonly();
   readonly input = this._input.asReadonly();
   readonly lastAttempt = this._lastAttempt.asReadonly();
+  readonly accentHint = this._accentHint.asReadonly();
   readonly mistakesList = this._mistakesList.asReadonly();
-  readonly reviewQueue = this._reviewQueue.asReadonly();
   readonly isFlipped = this._isFlipped.asReadonly();
   readonly result = this._result.asReadonly();
   readonly stats = this._stats.asReadonly();
   readonly isMuted = this._isMuted.asReadonly();
-  readonly recentIndices = this._recentIndices.asReadonly();
+  readonly frontField = computed(() => this.fields().front);
+  readonly backField = computed(() => this.fields().back);
+  readonly currentWord = computed<Word | undefined>(() => this._sessionWords()[this.session().current]);
+  readonly wordOnBack = computed<Word | undefined>(() => this._sessionWords()[this.backIndex()]);
 
-  readonly currentWord = computed(() =>
-    this._sessionWords()[this._currentIndex()] ?? this._sessionWords()[0]
-  );
-  readonly wordOnBack = computed(() =>
-    this._sessionWords()[this._backIndex()] ?? this._sessionWords()[0]
-  );
+  /** La sesión termina al pasar la última tarjeta, para que alcance a verse su resultado. */
   readonly isFinished = computed(() =>
-    this._unsolvedEn().size === 0 && this._sessionWords().length > 0
-  );
+    this._sessionWords().length > 0 && this.session().pending.size === 0 && !this._isFlipped());
+
+  private readonly spanishWords = computed(() =>
+    new Set(this.vocabularyService.vocabulary().flatMap(word => answerVariants(word.es))));
 
   constructor() {
     effect(() => {
-      const vocab = this.customVocabulary() ?? this.vocabularyService.vocabulary();
-      const mode = this.practiceMode();
-      const override = this.answerFieldOverride();
-      if (vocab.length > 0) {
-        this.initializeSession(vocab, mode, override);
-      }
+      this.request();
+      this._practiceMode();
+      if (this.storageService.isLoaded()) untracked(() => this.restart());
     });
   }
 
-  private initializeSession(words: Word[], mode: PracticeMode, override?: keyof Word): void {
-    const fields = getFieldsForMode(mode, override);
-    const shuffled = shuffleFisherYates(words);
-
-    this._sessionWords.set(shuffled);
-    this._currentIndex.set(0);
-    this._backIndex.set(0);
-    this._frontField.set(fields.front);
-    this._backField.set(fields.back);
-    this._input.set('');
-    this._lastAttempt.set('');
-    this._mistakesList.set([]);
-    this._reviewQueue.set([]);
-    this._sessionCounter.set(0);
-    this._isFlipped.set(false);
-    this._unsolvedEn.set(new Set(shuffled.map(w => w.en)));
-    this._result.set('idle');
-    this._stats.set({ correct: 0, mistakes: 0, streak: 0, total: words.length });
+  start(request: SessionRequest): void {
+    this._sessionWords.set([]);
+    this.request.set({ ...request });
   }
 
-  shuffleWords(): void {
-    const vocab = this.customVocabulary() ?? this.vocabularyService.vocabulary();
-    this.initializeSession(vocab, this.practiceMode(), this.answerFieldOverride());
+  restart(): void {
+    const request = this.request();
+    const pool = request?.words() ?? [];
+    if (pool.length === 0) return;
+
+    const stats = this.storageService.wordStats();
+    const words = pickSessionItems(pool, ({ en }) => (stats[en]?.correct ?? 0) + (stats[en]?.incorrect ?? 0));
+
+    this.cancelFlip();
+    this.session.set(createSession(words.length));
+    this._sessionWords.set(words);
+    this.backIndex.set(0);
+    this._mistakesList.set([]);
+    this._lastAttempt.set('');
+    this._accentHint.set(null);
+    this._result.set('idle');
+    this._stats.set({ correct: 0, mistakes: 0, streak: 0, total: words.length });
+    this.showFront();
   }
 
   setPracticeMode(mode: PracticeMode): void {
-    this.practiceMode.set(mode);
+    this._practiceMode.set(mode);
   }
 
-  setAnswerFieldOverride(field: keyof Word | undefined): void {
-    this.answerFieldOverride.set(field);
-  }
-
-  setCustomVocabulary(words: Word[] | null): void {
-    this.customVocabulary.set(words);
+  setInput(value: string): void {
+    this._input.set(value);
   }
 
   toggleMute(): void {
     this._isMuted.update(v => !v);
   }
 
-  setMuted(muted: boolean): void {
-    this._isMuted.set(muted);
-  }
+  submit(): void {
+    const word = this.currentWord();
+    const given = this._input().trim();
+    if (!word || !given || this._isFlipped()) return;
 
-  handleSubmit(): void {
-    if (this._isFlipped() || !this._input().trim()) return;
-
-    const currentWord = this.currentWord();
-    const backField = this._backField();
-    const targetAnswers = String(currentWord[backField] || '').split('/').map(a => a.trim().toLowerCase());
-    const isCorrect = targetAnswers.includes(this._input().trim().toLowerCase());
-
-    this._lastAttempt.set(this._input().trim());
-    this._backIndex.set(this._currentIndex());
-    this._result.set(isCorrect ? 'correct' : 'incorrect');
-    this._isFlipped.set(true);
-
-    this.audioService.playFeedbackSound(isCorrect ? 'correct' : 'incorrect', this._isMuted());
-
-    if (isCorrect) {
-      this.onCorrectAnswer(currentWord);
-    } else {
-      this.onIncorrectAnswer(currentWord);
-    }
-    this._sessionCounter.update(c => c + 1);
-  }
-
-  private onCorrectAnswer(word: Word): void {
-    this._stats.update(prev => ({ ...prev, correct: prev.correct + 1, streak: prev.streak + 1 }));
-    this._unsolvedEn.update(prev => {
-      const next = new Set(prev);
-      next.delete(word.en);
-      return next;
+    const field = this.backField();
+    const { correct, accentHint } = checkAnswer(given, {
+      accepted: [word[field] ?? ''],
+      language: field === 'es' ? 'es' : 'en',
+      knownWords: this.spanishWords(),
     });
-    this._mistakesList.update(prev => prev.filter(m => m.en !== word.en));
+    this.reveal(word, correct, given, accentHint);
   }
 
-  private onIncorrectAnswer(word: Word): void {
-    this._stats.update(prev => ({ ...prev, mistakes: prev.mistakes + 1, streak: 0 }));
-    this._mistakesList.update(prev => [word, ...prev.filter(m => m.en !== word.en)]);
-    const randomInterval = Math.floor(Math.random() * 13) + 2;
-    this._reviewQueue.update(prev => [...prev, { ...word, reviewTurn: this._sessionCounter() + randomInterval }]);
+  /** "No lo sé": enseña la respuesta y cuenta como fallo. */
+  giveUp(): void {
+    const word = this.currentWord();
+    if (word && !this._isFlipped()) this.reveal(word, false, NO_ATTEMPT, null);
   }
 
-  reset(): void {
-    if (this._currentIndex() >= 0) {
-      this.pushRecent(this._currentIndex());
-    }
+  next(): void {
+    if (this._isFlipped()) this.goToNextCard();
+  }
 
-    const nextIndex = this.pickNextWordIndex();
-    this._currentIndex.set(nextIndex);
+  skip(): void {
+    if (!this.isFinished()) this.goToNextCard();
+  }
 
-    const fields = getFieldsForMode(this.practiceMode(), this.answerFieldOverride());
-    this._frontField.set(fields.front);
-    this._backField.set(fields.back);
+  private reveal(word: Word, correct: boolean, attempt: string, accentHint: string | null): void {
+    this.cancelFlip();
+    this._lastAttempt.set(attempt);
+    this._accentHint.set(accentHint);
+    this.backIndex.set(this.session().current);
+    this._result.set(correct ? 'correct' : 'incorrect');
+    this._isFlipped.set(true);
+    this.session.update(session => answerCurrent(session, correct));
+    this._stats.update(stats => ({
+      ...stats,
+      correct: stats.correct + (correct ? 1 : 0),
+      mistakes: stats.mistakes + (correct ? 0 : 1),
+      streak: correct ? stats.streak + 1 : 0,
+    }));
+    this._mistakesList.update(list => {
+      const others = list.filter(m => m !== word);
+      return correct ? others : [word, ...others];
+    });
+    this.audioService.playFeedbackSound(correct ? 'correct' : 'incorrect', this._isMuted());
+    void this.storageService.recordAnswer(word, correct);
+  }
 
+  private goToNextCard(): void {
+    this.session.update(session => advance(session));
+    this.showFront();
+    // El reverso conserva su color hasta que termina de girar.
+    this.cancelFlip();
+    this.flipTimer = setTimeout(() => this._result.set('idle'), FLIP_MS);
+  }
+
+  private showFront(): void {
+    this.fields.set(getFieldsForMode(this._practiceMode(), this.request()?.answerField));
     this._input.set('');
     this._isFlipped.set(false);
-
-    setTimeout(() => {
-      this._result.set('idle');
-    }, 400);
   }
 
-  pushRecent(index: number): void {
-    this._recentIndices.update(prev => {
-      const next = [...prev, index];
-      return next.slice(-6);
-    });
-  }
-
-  private pickNextWordIndex(): number {
-    const sessionWords = this._sessionWords();
-    const total = sessionWords.length;
-    if (total === 0) return 0;
-
-    const nextReview = this._reviewQueue().find(i => i.reviewTurn <= this._sessionCounter());
-    if (nextReview) {
-      const idx = sessionWords.findIndex(v => v.en === nextReview.en);
-      this._reviewQueue.update(prev => prev.filter(i => i.en !== nextReview.en));
-      if (idx !== -1) return idx;
-    }
-
-    const recent = this._recentIndices();
-    const currentIdx = this._currentIndex();
-    const excluded = new Set(recent);
-    if (currentIdx >= 0) excluded.add(currentIdx);
-
-    const available = Array.from({ length: total }, (_, i) => i).filter(i => !excluded.has(i));
-
-    if (available.length === 0) {
-      return Math.floor(Math.random() * total);
-    }
-
-    return available[Math.floor(Math.random() * available.length)];
-  }
-
-  setInput(value: string): void {
-    this._input.set(value);
+  private cancelFlip(): void {
+    if (this.flipTimer) clearTimeout(this.flipTimer);
+    this.flipTimer = null;
   }
 }

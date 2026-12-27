@@ -1,4 +1,4 @@
-import { Component, inject, computed, effect, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -9,8 +9,8 @@ import { InputAreaComponent } from '../../shared/components/input-area/input-are
 import { SessionCompleteComponent } from '../../shared/components/session-complete/session-complete.component';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
-import { StorageService } from '../../core/services/storage.service';
-import { Word, View } from '../../core/models';
+import { STARTER_VERBS } from '../../core/data/starter-verbs';
+import { Word } from '../../core/models';
 
 @Component({
   selector: 'app-practice',
@@ -22,12 +22,12 @@ import { Word, View } from '../../core/models';
         [title]="completionTitle()"
         [message]="completionMessage()"
         [buttonLabel]="completionButtonLabel()"
-        [showRestart]="showRestartButton()"
-        [restartLabel]="restartLabel()"
+        [showRestart]="true"
+        restartLabel="Otra ronda"
         (action)="goToDashboard()"
-        (restart)="onRestart()"
+        (restart)="flashcardsService.restart()"
       />
-    } @else {
+    } @else if (currentWord(); as word) {
       <div class="flex flex-col items-center justify-center gap-5 w-full pt-2">
         <div class="text-center">
           <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">{{ pageTitle() }}</h2>
@@ -50,26 +50,27 @@ import { Word, View } from '../../core/models';
         
         <div class="relative w-full max-w-[420px]">
           <app-flashcard
-            [currentWord]="currentWord()!"
-            [wordOnBack]="wordOnBack()!"
+            [currentWord]="word"
+            [wordOnBack]="wordOnBack() ?? word"
             [frontField]="frontField()"
             [backField]="backField()"
             [isFlipped]="isFlipped()"
             [result]="getResultForFlashcard()"
             [showSpanishTranslation]="showSpanishTranslation()"
-            [isMuted]="isMuted()"
+            [accentHint]="accentHint()"
           />
         </div>
         
         <div class="w-full max-w-[420px]">
           <app-input-area
             [input]="input()"
-            (setInput)="inputChange($event)"
-            (handleSubmit)="handleSubmit()"
+            (setInput)="flashcardsService.setInput($event)"
+            (handleSubmit)="flashcardsService.submit()"
+            (giveUp)="flashcardsService.giveUp()"
             [isFlipped]="isFlipped()"
             [result]="getResultForFlashcard()"
             [lastAttempt]="lastAttempt()"
-            (onNext)="onNext()"
+            (onNext)="flashcardsService.next()"
             [placeholder]="placeholder()"
           />
         </div>
@@ -84,7 +85,6 @@ import { Word, View } from '../../core/models';
 export class PracticeComponent {
   flashcardsService = inject(FlashcardsService);
   vocabularyService = inject(VocabularyService);
-  storageService = inject(StorageService);
   router = inject(Router);
   route = inject(ActivatedRoute);
 
@@ -98,28 +98,26 @@ export class PracticeComponent {
   input = this.flashcardsService.input;
   lastAttempt = this.flashcardsService.lastAttempt;
   isFinished = this.flashcardsService.isFinished;
-  isMuted = this.flashcardsService.isMuted;
+  accentHint = this.flashcardsService.accentHint;
 
-  inputChange = (val: string) => this.flashcardsService.setInput(val);
-  handleSubmit = () => this.flashcardsService.handleSubmit();
-  onNext = () => { this.flashcardsService.reset(); };
-
-  private isFavoritesRoute = signal(false);
+  private url = signal(this.router.url);
 
   placeholder = computed(() => {
-    const view = this.route.snapshot.url.join('/');
-    if (view.includes('irregular/past')) return 'Escribe el pasado...';
-    if (view.includes('irregular/participle')) return 'Escribe el participio...';
+    const field = this.backField();
+    if (field === 'formPas') return 'Escribe el pasado...';
+    if (field === 'FormPart') return 'Escribe el participio...';
     return 'Responde...';
   });
 
+  private isFavoritesRoute = computed(() => this.url().includes('favorites/practice'));
+
   private routePath = computed(() => {
-    const url = this.router.url;
-    return url.split('?')[0];
+    return this.url().split('?')[0];
   });
 
   pageTitle = computed(() => {
     const path = this.routePath();
+    if (path.includes('practice/starter')) return 'Verbos en pasado';
     if (path.includes('favorites/practice')) return 'Favoritos';
     if (path.includes('mistakes/practice')) return 'Corregir Fallos';
     if (path.includes('verbs/irregular/past')) return 'Verbos Irregulares / Pasado';
@@ -168,7 +166,7 @@ export class PracticeComponent {
     if (path.includes('favorites/practice')) return 'Practica tus palabras favoritas.';
     if (path.includes('mistakes/practice')) return 'Repasa las palabras que tuviste mal.';
 
-    if (path.includes('verbs/irregular/past')) {
+    if (path.includes('practice/starter') || path.includes('verbs/irregular/past')) {
       return 'Escribe en inglés el pasado de cada verbo irregular.';
     }
     if (path.includes('verbs/irregular/participle')) {
@@ -191,60 +189,43 @@ export class PracticeComponent {
   });
 
   completionMessage = computed(() => {
-    if (this.isFavoritesRoute()) {
-      const stats = this.flashcardsService.stats();
-      return `Has completado tu sesión de práctica de favoritos con ${stats.correct} aciertos y ${stats.mistakes} errores.`;
-    }
-    const isMistakesPractice = this.route.snapshot.url.join('/').includes('mistakes/practice');
-    return isMistakesPractice
-      ? "Has resuelto todos tus errores pendientes, sigue practicando"
-      : "Has completado todas las palabras de esta sección.";
+    const { total, mistakes } = this.flashcardsService.stats();
+    const words = total === 1 ? '1 palabra' : `${total} palabras`;
+    const attempts = mistakes === 1 ? '1 fallo' : `${mistakes} fallos`;
+    return mistakes === 0
+      ? `Acertaste ${words} sin ningún fallo.`
+      : `Acertaste ${words}, con ${attempts} por el camino.`;
   });
 
   completionButtonLabel = computed(() => {
     return this.isFavoritesRoute() ? 'Regresar a Favoritos' : 'Regresar al Inicio';
   });
 
-  showRestartButton = computed(() => {
-    return this.isFavoritesRoute();
-  });
-
-  restartLabel = computed(() => {
-    return 'Sigue Practicando';
-  });
-
   constructor() {
-    const initialPath = this.route.snapshot.url.join('/');
-    this.isFavoritesRoute.set(initialPath.includes('favorites/practice'));
-    this.syncWithRoute(initialPath);
+    this.syncWithRoute(this.url());
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       takeUntilDestroyed()
     ).subscribe((event: NavigationEnd) => {
-      this.isFavoritesRoute.set(event.urlAfterRedirects.includes('favorites/practice'));
+      this.url.set(event.urlAfterRedirects);
       this.syncWithRoute(event.urlAfterRedirects);
     });
   }
 
+  /** "Corregir Fallos" y "Favoritos" empiezan su propia sesión. */
   private syncWithRoute(path: string): void {
-    const override = this.getOverrideForRoute();
-
-    if (!path.includes('mistakes') && !path.includes('favorites/practice')) {
-      const vocab = this.getVocabularyForRoute(path);
-      if (vocab && vocab.length > 0) {
-        this.flashcardsService.setCustomVocabulary(vocab);
-      } else {
-        this.flashcardsService.setCustomVocabulary(null);
-      }
-    }
-
-    this.flashcardsService.setAnswerFieldOverride(override);
+    if (path.includes('mistakes') || path.includes('favorites')) return;
+    const words = this.getVocabularyForRoute(path) ?? this.vocabularyService.vocabulary();
+    this.flashcardsService.start({ words: () => words, answerField: this.getAnswerFieldForRoute() });
   }
 
   private getVocabularyForRoute(path: string): Word[] | null {
     const allVocab = this.vocabularyService.vocabulary();
     
+    if (path.includes('practice/starter')) {
+      return allVocab.filter(w => w.category === 'verbs-irregular' && STARTER_VERBS.has(w.en));
+    }
     if (path.includes('practice/all')) return allVocab;
     if (path.includes('verbs/regular')) return allVocab.filter(w => w.category === 'verbs-regular');
     if (path.includes('verbs/irregular')) return allVocab.filter(w => w.category === 'verbs-irregular');
@@ -279,13 +260,10 @@ export class PracticeComponent {
     if (path.includes('health')) return allVocab.filter(w => w.category === 'health');
     if (path.includes('sports-hobbies')) return allVocab.filter(w => w.category === 'sports-hobbies');
     if (path.includes('transportation')) return allVocab.filter(w => w.category === 'transportation');
-    if (path.includes('mistakes/practice')) return null;
-    if (path.includes('favorites/practice')) return null;
-    
     return null;
   }
 
-  private getOverrideForRoute(): keyof Word | undefined {
+  private getAnswerFieldForRoute(): 'formPas' | 'FormPart' | undefined {
     const mode = this.route.snapshot.data['mode'] as string | undefined;
     if (mode === 'past') return 'formPas';
     if (mode === 'participle') return 'FormPart';
@@ -294,17 +272,15 @@ export class PracticeComponent {
 
   showSpanishTranslation = computed(() => {
     const path = this.routePath();
-    return path.includes('verbs/irregular/past') || path.includes('verbs/irregular/participle');
+    return path.includes('practice/starter')
+      || path.includes('verbs/irregular/past')
+      || path.includes('verbs/irregular/participle');
   });
 
   getResultForFlashcard(): 'correct' | 'incorrect' | null {
     const r = this.result();
     if (r === 'idle') return null;
     return r;
-  }
-
-  onRestart(): void {
-    this.flashcardsService.shuffleWords();
   }
 
   goToDashboard(): void {
@@ -316,11 +292,9 @@ export class PracticeComponent {
 }
 
   handleKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Enter' && this.flashcardsService.isFlipped()) {
-      this.flashcardsService.reset();
-    }
-    if (event.key === 'Escape') {
-      this.flashcardsService.reset();
-    }
+    if (event.repeat) return;
+    if (event.key === 'Escape') this.flashcardsService.skip();
+    // Un botón enfocado ya responde a Enter por su cuenta.
+    if (event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) this.flashcardsService.next();
   }
 }

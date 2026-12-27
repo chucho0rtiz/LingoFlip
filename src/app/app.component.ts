@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, effect, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { MistakesColumnComponent } from './shared/components/mistakes-column/mis
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { FlashcardsService } from './core/services/flashcards.service';
 import { StorageService } from './core/services/storage.service';
-import { View, PracticeMode, GeneralMistake, Word } from './core/models';
+import { View, PracticeMode } from './core/models';
 
 @Component({
   selector: 'app-root',
@@ -36,7 +36,7 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
           [practiceMode]="flashcardsService.practiceMode()" 
           (onViewChange)="onViewChange($event)" 
           (onPracticeModeChange)="onPracticeModeChange($event)" 
-          (onStartCorrection)="startMistakesPractice()"
+          (onStartCorrection)="onViewChange('mistakes-practice')"
           (onCloseSidebar)="closeSidebar()" />
         
         @if (showMistakesColumn()) {
@@ -67,8 +67,8 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
       
       @if (isPracticeView()) {
         <app-footer
-          (onSkip)="flashcardsService.reset()"
-          (onShuffle)="flashcardsService.shuffleWords()"
+          (onSkip)="flashcardsService.skip()"
+          (onShuffle)="flashcardsService.restart()"
           (onToggleMute)="flashcardsService.toggleMute()"
           [isMuted]="flashcardsService.isMuted()" />
       }
@@ -83,14 +83,12 @@ import { View, PracticeMode, GeneralMistake, Word } from './core/models';
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(window:keydown)': 'handleKeydown($event)'
-  }
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   private static readonly ROUTE_CONFIG: Record<View, { path: string; label: string }> = {
     'dashboard': { path: '', label: 'DASHBOARD' },
+    'starter-practice': { path: 'practice/starter', label: 'PRACTICAR AHORA' },
     'practice-all': { path: 'practice/all', label: 'PRACTICA GENERAL' },
     'verbs-regular-practice': { path: 'practice/verbs/regular', label: 'VERBOS REGULARES / PRACTICA' },
     'verbs-irregular-practice': { path: 'practice/verbs/irregular', label: 'VERBOS IRREGULARES / PRACTICA' },
@@ -208,25 +206,6 @@ export class AppComponent {
       this.scrollContainer.nativeElement.scrollTo(0, 0);
     });
 
-    effect(() => {
-      const result = this.flashcardsService.result();
-      const isFlipped = this.flashcardsService.isFlipped();
-      const currentWord = this.flashcardsService.currentWord();
-      if (!currentWord || result === 'idle') return;
-
-      if (isFlipped) {
-        this.storageService.recordResult(currentWord.en, result === 'correct');
-
-        if (result === 'incorrect') {
-          const word: GeneralMistake = { ...currentWord, count: 1 };
-          this.storageService.addMistake(word);
-        }
-
-        if (result === 'correct') {
-          this.storageService.removeMistake(currentWord.en);
-        }
-      }
-    });
   }
 
   private extractViewFromUrl(url: string): View {
@@ -248,13 +227,9 @@ export class AppComponent {
   onViewChange(view: View | Event): void {
     const viewValue = view instanceof Event ? undefined : view;
     if (viewValue) {
-      if (viewValue === 'mistakes-practice') {
-        this.closeSidebar();
-        this.startMistakesPractice();
-        return;
-      }
       if (this.currentView() === viewValue && viewValue.includes('practice')) {
-        this.flashcardsService.shuffleWords();
+        this.flashcardsService.restart();
+        this.closeSidebar();
       } else {
         this.closeSidebar();
         requestAnimationFrame(() => this.navigateToView(viewValue));
@@ -269,15 +244,6 @@ export class AppComponent {
     }
   }
 
-  startMistakesPractice(): void {
-    const mistakes = this.storageService.mistakes();
-    if (mistakes.length > 0) {
-      this.flashcardsService.setCustomVocabulary(mistakes);
-      this.closeSidebar();
-      requestAnimationFrame(() => this.router.navigate(['/', 'mistakes', 'practice']));
-    }
-  }
-
   private navigateToView(view: View): void {
     const config = AppComponent.ROUTE_CONFIG[view];
     if (config) {
@@ -288,15 +254,5 @@ export class AppComponent {
 
   getViewPath(): string {
     return AppComponent.ROUTE_CONFIG[this.currentView()]?.label || 'LINGOFLIP';
-  }
-
-  handleKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Enter' && this.flashcardsService.isFlipped()) {
-      this.flashcardsService.reset();
-    }
-    if (event.key === 'Escape') {
-      this.flashcardsService.reset();
-    }
-
   }
 }

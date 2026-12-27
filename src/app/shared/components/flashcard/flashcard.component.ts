@@ -31,6 +31,9 @@ import { TtsService } from '@app/core/services/tts.service';
             </svg>
           </button>
            <h2 [class]="getFrontTextClass()">{{ getFrontText() }}</h2>
+          @if (showSpanishTranslation()) {
+            <p class="mt-1 text-base font-bold text-slate-500 dark:text-slate-400">{{ currentWord().es }}</p>
+          }
           @if (frontField() === 'en') {
             <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-500 hover:text-blue-600 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -51,7 +54,13 @@ import { TtsService } from '@app/core/services/tts.service';
               {{ getTypeLabel(wordOnBack()) }}
             </span>
           </div>
+          @if (backField() !== frontField()) {
+            <p class="text-sm md:text-base font-bold opacity-90 break-words max-w-full">{{ wordOnBack()[frontField()] }}</p>
+          }
            <h2 [class]="getBackTextClass()">{{ getBackText() }}</h2>
+          @if (accentHint(); as hint) {
+            <p class="mt-2 text-sm font-bold">Ojo con la tilde: se escribe «{{ hint }}».</p>
+          }
           @if (backField() === 'en') {
             <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-all active:scale-90" title="Escuchar pronunciación">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -113,7 +122,7 @@ import { TtsService } from '@app/core/services/tts.service';
                [style.opacity]="isFlipped() ? 1 : 0"
                [style.transform]="isFlipped() ? 'translateY(0)' : 'translateY(10px)'"
                style="transition: opacity 0.3s, transform 0.3s">
-            {{ result() === 'correct' ? '\u00A1Excelente!' : '\u00A1Oops! Intenta de nuevo' }}
+            {{ result() === 'correct' ? '\u00A1Excelente!' : 'Volverá a salir en un rato' }}
           </div>
         </div>
       </div>
@@ -122,7 +131,7 @@ import { TtsService } from '@app/core/services/tts.service';
         <div role="status" class="absolute -top-4 -right-2 md:-top-6 md:-right-6 px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-xs md:text-sm shadow-xl border-2 md:border-4 border-white z-10
              {{ result() === 'correct' ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white' }}"
              style="animation: badgeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1)">
-          {{ result() === 'correct' ? '\u00A1Bien!' : 'Incorrecto' }}
+          {{ result() === 'correct' ? '\u00A1Bien!' : 'Para repasar' }}
         </div>
       }
     </div>
@@ -143,7 +152,7 @@ export class FlashcardComponent {
   isFlipped = input.required<boolean>();
   result = input.required<'idle' | 'correct' | 'incorrect' | null>();
   showSpanishTranslation = input(false);
-  isMuted = input(false);
+  accentHint = input<string | null>(null);
 
   private storageService = inject(StorageService);
   private ttsService = inject(TtsService);

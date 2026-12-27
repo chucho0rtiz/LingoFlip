@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import type { Word } from '../models';
 import type { ProgressSnapshot } from '../domain/backup';
+import { addAnswer, dayKey } from '../domain/practice-days';
 import { getDb, PROGRESS_STORES, type LingoflipSchema, type ProgressStore } from '../db/db';
 import { migrateFromLocalStorage } from './legacy-migration';
 
@@ -15,21 +16,28 @@ export class ProgressRepository {
   async load(): Promise<ProgressSnapshot> {
     const db = await getDb();
     await migrateFromLocalStorage(db);
-    const [favorites, customFavorites, mistakes, wordStats] = await Promise.all([
+    const [favorites, customFavorites, mistakes, wordStats, practiceDays] = await Promise.all([
       db.getAll('favorites'),
       db.getAll('customFavorites'),
       db.getAll('mistakes'),
       db.getAll('wordStats'),
+      db.getAll('practiceDays'),
     ]);
-    return { favorites, customFavorites, mistakes, wordStats };
+    return { favorites, customFavorites, mistakes, wordStats, practiceDays };
   }
 
-  async recordAnswer(word: Word, correct: boolean): Promise<void> {
+  async recordAnswer(word: Word, correct: boolean, answeredAt: Date): Promise<void> {
     const db = await getDb();
-    const tx = db.transaction(['wordStats', 'mistakes'], 'readwrite');
+    const tx = db.transaction(['wordStats', 'mistakes', 'practiceDays'], 'readwrite');
     const statsStore = tx.objectStore('wordStats');
     const mistakesStore = tx.objectStore('mistakes');
-    const [stats, mistake] = await Promise.all([statsStore.get(word.en), mistakesStore.get(word.en)]);
+    const daysStore = tx.objectStore('practiceDays');
+    const day = dayKey(answeredAt);
+    const [stats, mistake, practiceDay] = await Promise.all([
+      statsStore.get(word.en),
+      mistakesStore.get(word.en),
+      daysStore.get(day),
+    ]);
 
     await Promise.all([
       statsStore.put({
@@ -40,6 +48,7 @@ export class ProgressRepository {
       correct
         ? mistakesStore.delete(word.en)
         : mistakesStore.put({ ...(mistake ?? word), count: (mistake?.count ?? 0) + 1 }),
+      daysStore.put(addAnswer(practiceDay, day, correct)),
       tx.done,
     ]);
   }
@@ -69,6 +78,7 @@ export class ProgressRepository {
       ...replace('customFavorites', snapshot.customFavorites),
       ...replace('mistakes', snapshot.mistakes),
       ...replace('wordStats', snapshot.wordStats),
+      ...replace('practiceDays', snapshot.practiceDays),
       tx.done,
     ]);
   }

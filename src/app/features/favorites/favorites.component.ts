@@ -1,18 +1,26 @@
-import { Component, inject, signal, computed, effect, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, effect, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Search, Plus, Star, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-angular';
-import { LEVELS, parseLevel } from '@app/core/domain/level';
+import { AddWordFormComponent } from './add-word-form.component';
+import type { FavoriteStore } from '@app/core/data/progress-repository';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { TtsService } from '@app/core/services/tts.service';
 import { Word } from '@app/core/models';
 
+interface RemovedWord {
+  store: FavoriteStore;
+  word: Word;
+}
+
+const UNDO_MS = 10_000;
+
 @Component({
   selector: 'app-favorites',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, AddWordFormComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-4 md:px-8 md:pb-8 pt-0">
 
@@ -115,79 +123,8 @@ import { Word } from '@app/core/models';
             }
           </div>
           <div class="border-t border-slate-100 pt-4 dark:border-slate-700">
-            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-3">O crea una palabra nueva</p>
-            <div class="flex flex-col sm:flex-row gap-2 mb-1">
-              <div class="w-full sm:flex-1">
-                <input
-                  #newEn
-                  placeholder="Inglés"
-                  (input)="enError.set(false)"
-                  class="w-full bg-white border rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:text-slate-200 focus:ring-2"
-                  [class.border-blue-50]="!enError()"
-                  [class.border-rose-400]="enError()"
-                  [class.dark:border-slate-600]="!enError()"
-                  [class.dark:border-rose-500]="enError()"
-                  [class.focus:border-blue-200]="!enError()"
-                  [class.focus:ring-blue-100]="!enError()"
-                  [class.dark:focus:ring-blue-900/30]="!enError()"
-                  [class.dark:focus:border-blue-600]="!enError()"
-                  [class.focus:border-rose-300]="enError()"
-                  [class.focus:ring-rose-100]="enError()"
-                  [class.dark:focus:ring-rose-900/30]="enError()"
-                  [class.dark:focus:border-rose-500]="enError()"
-                />
-                @if (enError()) {
-                  <p class="text-[9px] font-bold text-rose-500 mt-1 ml-1">El campo Inglés es obligatorio</p>
-                }
-              </div>
-              <div class="w-full sm:flex-1">
-                <input
-                  #newEs
-                  placeholder="Español"
-                  (input)="esError.set(false)"
-                  class="w-full bg-white border rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:text-slate-200 focus:ring-2"
-                  [class.border-blue-50]="!esError()"
-                  [class.border-rose-400]="esError()"
-                  [class.dark:border-slate-600]="!esError()"
-                  [class.dark:border-rose-500]="esError()"
-                  [class.focus:border-blue-200]="!esError()"
-                  [class.focus:ring-blue-100]="!esError()"
-                  [class.dark:focus:ring-blue-900/30]="!esError()"
-                  [class.dark:focus:border-blue-600]="!esError()"
-                  [class.focus:border-rose-300]="esError()"
-                  [class.focus:ring-rose-100]="esError()"
-                  [class.dark:focus:ring-rose-900/30]="esError()"
-                  [class.dark:focus:border-rose-500]="esError()"
-                />
-                @if (esError()) {
-                  <p class="text-[9px] font-bold text-rose-500 mt-1 ml-1">El campo Español es obligatorio</p>
-                }
-              </div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input
-                #newType
-                placeholder="Tipo (ej: fruta, noun, verbo)"
-                class="w-full sm:flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
-              />
-              <select
-                #newLevel
-                aria-label="Nivel de la palabra"
-                class="w-full sm:w-auto bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              >
-                <option value="">No sé el nivel</option>
-                @for (level of levels; track level) {
-                  <option [value]="level">{{ level }}</option>
-                }
-              </select>
-              <button
-                aria-label="Agregar palabra"
-                (click)="addNewWord(newEn.value, newEs.value, newType.value, newLevel.value); newEn.value=''; newEs.value=''; newType.value=''; newLevel.value=''"
-                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shrink-0"
-              >
-                <lucide-icon [img]="Plus" class="w-3.5 h-3.5" />
-              </button>
-            </div>
+            <p class="text-sm font-bold text-slate-600 mb-3 dark:text-slate-300">O crea una palabra nueva</p>
+            <app-add-word-form />
           </div>
         </div>
       }
@@ -226,14 +163,12 @@ import { Word } from '@app/core/models';
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          @for (word of pagedFavorites(); track word.en) {
+          @for (word of pagedFavorites(); track word) {
             <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all relative overflow-hidden dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600">
               <button
-                (click)="toggleFav(word)"
-                class="absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
-                [class.text-yellow-400]="storageService.isFavorite(word)"
-                [class.text-slate-200]="!storageService.isFavorite(word)"
-                [class.dark:text-slate-500]="!storageService.isFavorite(word)"
+                (click)="remove(word)"
+                [attr.aria-label]="'Quitar ' + word.en"
+                class="absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full text-yellow-400 hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
               >
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -323,6 +258,14 @@ import { Word } from '@app/core/models';
           </div>
         }
       }
+      <div role="status">
+        @if (removed(); as last) {
+          <div class="fixed bottom-6 inset-x-4 z-50 mx-auto max-w-sm flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-2xl">
+            <span class="break-words min-w-0">Quitaste "{{ last.word.en }}"</span>
+            <button type="button" (click)="undoRemove(last)" class="min-h-11 px-3 underline shrink-0">Deshacer</button>
+          </div>
+        }
+      </div>
       @if (toastMessage(); as msg) {
         <div class="fixed top-20 right-4 z-50 px-4 py-3 rounded-lg shadow-2xl border text-sm font-bold flex items-center gap-3 animate-fade-in"
              [class.bg-emerald-600]="toastType() === 'success'"
@@ -343,7 +286,6 @@ import { Word } from '@app/core/models';
 export class FavoritesComponent {
   protected storageService = inject(StorageService);
   private ttsService = inject(TtsService);
-  private cdr = inject(ChangeDetectorRef);
   private vocabularyService = inject(VocabularyService);
   private router = inject(Router);
 
@@ -358,19 +300,14 @@ export class FavoritesComponent {
       this.searchTerm();
       this.favCurrentPage.set(1);
     });
-
-    effect(() => {
-      if (!this.showAddPanel()) {
-        this.enError.set(false);
-        this.esError.set(false);
-      }
-    });
   }
+
+  protected readonly removed = signal<RemovedWord | null>(null);
+  private undoTimer: ReturnType<typeof setTimeout> | null = null;
 
   toastMessage = signal<string | null>(null);
   toastType = signal<'success' | 'error'>('success');
 
-  protected readonly levels = LEVELS;
   readonly pageSizes = [10, 20, 30, 50, 100];
 
   allFavoriteWords = computed(() =>
@@ -450,36 +387,6 @@ export class FavoritesComponent {
     }, 200);
   }
 
-  enError = signal(false);
-  esError = signal(false);
-
-  async addNewWord(en: string, es: string, type: string, level: string): Promise<void> {
-    this.enError.set(!en.trim());
-    this.esError.set(!es.trim());
-
-    if (this.enError() || this.esError()) {
-      const parts: string[] = [];
-      if (this.enError()) parts.push('Inglés');
-      if (this.esError()) parts.push('Español');
-      this.showToast(`Los campos ${parts.join(' y ')} son obligatorios`, 'error');
-      return;
-    }
-
-    const added = await this.storageService.addCustomWord({
-      en: en.trim(),
-      es: es.trim(),
-      type: type.trim() || 'custom',
-      nivel: parseLevel(level),
-      createdAt: new Date().toISOString(),
-    });
-    if (this.storageService.saveError()) return;
-    if (added) {
-      this.showToast('Palabra agregada con éxito', 'success');
-    } else {
-      this.showToast(`Ya tienes "${en.trim()}" en tus palabras`, 'error');
-    }
-  }
-
   private showToast(msg: string, type: 'success' | 'error'): void {
     this.toastMessage.set(msg);
     this.toastType.set(type);
@@ -490,13 +397,17 @@ export class FavoritesComponent {
     if (text) this.ttsService.speak(text);
   }
 
-  toggleFav(word: Word): void {
-    if (this.storageService.isFavorite(word)) {
-      this.storageService.removeFromAny(word);
-    } else {
-      this.storageService.addToFavorites(word);
-    }
-    this.cdr.markForCheck();
+  remove(word: Word): void {
+    const store = this.storageService.customFavorites().includes(word) ? 'customFavorites' : 'favorites';
+    void this.storageService.removeFavoriteFrom(store, word.en);
+    if (this.undoTimer) clearTimeout(this.undoTimer);
+    this.removed.set({ store, word });
+    this.undoTimer = setTimeout(() => this.removed.set(null), UNDO_MS);
+  }
+
+  undoRemove({ store, word }: RemovedWord): void {
+    this.removed.set(null);
+    void this.storageService.restoreFavorite(store, word);
   }
 
   startPractice(): void {

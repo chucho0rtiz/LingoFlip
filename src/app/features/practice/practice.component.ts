@@ -86,8 +86,11 @@ import { Word } from '../../core/models';
               Terminar ronda
             </button>
           }
-          <app-round-length-select />
+          <app-round-length-select [confirmsRestart]="true" />
         </div>
+        @if (shortRoundNote(); as note) {
+          <p class="text-sm text-center text-slate-600 dark:text-slate-300">{{ note }}</p>
+        }
       </div>
     }
   `,
@@ -121,6 +124,13 @@ export class PracticeComponent {
     if (field === 'formPas') return 'Escribe el pasado...';
     if (field === 'FormPart') return 'Escribe el participio...';
     return 'Responde...';
+  });
+
+  protected readonly shortRoundNote = computed(() => {
+    const { total } = this.stats();
+    const length = this.flashcardsService.roundLength();
+    if (total === null || length === 'endless' || total === 0 || total >= length) return null;
+    return `Esta ronda es de ${total} porque aquí no hay más palabras.`;
   });
 
   private isFavoritesRoute = computed(() => this.url().includes('favorites/practice'));

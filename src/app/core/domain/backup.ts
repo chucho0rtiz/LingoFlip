@@ -1,4 +1,5 @@
 import type { GeneralMistake, Word } from '../models';
+import { isDayKey, type PracticeDay } from './practice-days';
 
 export interface WordStatsEntry {
   en: string;
@@ -11,6 +12,7 @@ export interface ProgressSnapshot {
   customFavorites: Word[];
   mistakes: GeneralMistake[];
   wordStats: WordStatsEntry[];
+  practiceDays: PracticeDay[];
 }
 
 export const BACKUP_VERSION = 1;
@@ -47,6 +49,8 @@ export function parseBackup(text: string): ProgressSnapshot {
     customFavorites: readList(data, 'customFavorites', readWord),
     mistakes: readList(data, 'mistakes', readMistake),
     wordStats: readList(data, 'wordStats', readStats),
+    // Las copias anteriores no contaban los días de práctica.
+    practiceDays: 'practiceDays' in data ? readList(data, 'practiceDays', readDay) : [],
   };
 }
 
@@ -97,4 +101,9 @@ function readMistake(entry: JsonObject): GeneralMistake | null {
 function readStats(entry: JsonObject): WordStatsEntry | null {
   const { en, correct, incorrect } = entry;
   return isText(en) && isCount(correct) && isCount(incorrect) ? { en, correct, incorrect } : null;
+}
+
+function readDay(entry: JsonObject): PracticeDay | null {
+  const { day, correct, incorrect } = entry;
+  return isDayKey(day) && isCount(correct) && isCount(incorrect) ? { day, correct, incorrect } : null;
 }

@@ -12,7 +12,7 @@ describe('FlashcardsService', () => {
   let storage: StorageService;
 
   beforeEach(async () => {
-    await new ProgressRepository().replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [] });
+    await new ProgressRepository().replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [], practiceDays: [] });
     localStorage.clear();
     TestBed.resetTestingModule();
     cards = TestBed.inject(FlashcardsService);

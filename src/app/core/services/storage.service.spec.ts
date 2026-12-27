@@ -25,6 +25,7 @@ async function seed(): Promise<void> {
     customFavorites: words,
     mistakes: words.map(w => ({ ...w, count: 2 })),
     wordStats: words.map(({ en }) => ({ en, correct: 1, incorrect: 2 })),
+    practiceDays: Array.from({ length: 20 }, (_, i) => ({ day: `2020-01-${String(i + 1).padStart(2, '0')}`, correct: 3, incorrect: 1 })),
   });
 }
 
@@ -44,9 +45,9 @@ describe('StorageService', () => {
     expect(storage.saveError()).toContain('No se pudo leer');
     await storage.recordAnswer(word('w0'), true);
     await storage.addToFavorites(word('nueva'));
-    await storage.removeFromAny(word('w1'));
+    await storage.removeFavoriteFrom('customFavorites', 'w1');
 
-    expect(await counts()).toEqual([20, 20, 20, 20]);
+    expect(await counts()).toEqual([20, 20, 20, 20, 20]);
     expect(await (await getDb()).get('wordStats', 'w0')).toEqual({ en: 'w0', correct: 1, incorrect: 2 });
   });
 
@@ -78,8 +79,8 @@ describe('StorageService', () => {
     const before = await repository.load();
     const copy = await storage.exportBackup();
 
-    await repository.replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [] });
-    expect(await counts()).toEqual([0, 0, 0, 0]);
+    await repository.replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [], practiceDays: [] });
+    expect(await counts()).toEqual([0, 0, 0, 0, 0]);
     await storage.importBackup(copy);
     expect(await repository.load()).toEqual(before);
   });
@@ -91,6 +92,7 @@ describe('StorageService', () => {
     ['de otra versión', (copy: string) => copy.replace('"version": 1', '"version": 99')],
     ['con un contador imposible', (copy: string) => copy.replace('"correct": 1', '"correct": -1')],
     ['con una palabra sin texto', (copy: string) => copy.replace('"en": "w3"', '"en": ""')],
+    ['con un día imposible', (copy: string) => copy.replace('2020-01-03', '2020-02-31')],
     ['sin una lista', (copy: string) => copy.replace('"mistakes"', '"otra"')],
   ])('rechaza un archivo %s sin tocar nada', async (_name, damage) => {
     const storage = await openTab();
@@ -104,6 +106,38 @@ describe('StorageService', () => {
     expect(await storage.addCustomWord({ en: 'w1', es: 'distinta' })).toBe(false);
     expect(await storage.addCustomWord(word('nueva'))).toBe(true);
     expect(await (await getDb()).get('customFavorites', 'w1')).toEqual(word('w1'));
+  });
+
+  it('reconoce una palabra propia repetida aunque cambien mayúsculas o espacios', async () => {
+    const storage = await openTab();
+    expect(await storage.addCustomWord(word('Ice cream'))).toBe(true);
+    expect(await storage.addCustomWord(word('ice  cream'))).toBe(false);
+  });
+
+  it('quitar una palabra propia no toca la oficial que se escribe igual, y se puede deshacer', async () => {
+    const storage = await openTab();
+    await storage.removeFavoriteFrom('customFavorites', 'w1');
+    expect(await counts()).toEqual([20, 19, 20, 20, 20]);
+    await storage.restoreFavorite('customFavorites', word('w1'));
+    expect(await (await getDb()).get('customFavorites', 'w1')).toEqual(word('w1'));
+  });
+
+  it('cuenta un solo día aunque haya varias respuestas, y sigue ahí al volver a abrir', async () => {
+    const storage = await openTab();
+    await storage.recordAnswer(word('w0'), true);
+    await storage.recordAnswer(word('w1'), false);
+    expect(storage.practiceDays()).toHaveLength(21);
+    const reopened = (await openTab()).practiceDays();
+    expect(reopened).toHaveLength(21);
+    expect(reopened.at(-1)).toMatchObject({ correct: 1, incorrect: 1 });
+  });
+
+  it('acepta una copia anterior, sin días de práctica', async () => {
+    const storage = await openTab();
+    const { data, ...header } = JSON.parse(await storage.exportBackup());
+    delete data.practiceDays;
+    await storage.importBackup(JSON.stringify({ ...header, data }));
+    expect(await counts()).toEqual([20, 20, 20, 20, 0]);
   });
 
   it('pasa los datos antiguos de localStorage', async () => {

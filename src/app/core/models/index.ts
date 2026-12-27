@@ -1,3 +1,5 @@
+import type { Level } from '../domain/level';
+
 export type PracticeMode = 'en-es' | 'es-en' | 'mixed';
 
 export type View = 
@@ -104,6 +106,9 @@ export interface Word {
   forms?: string;
   formPas?: string;
   FormPart?: string;
+  nivel?: Level;
+  /** Fecha ISO en que el usuario creó la palabra. */
+  createdAt?: string;
 }
 
 export interface GeneralMistake extends Word {
@@ -115,7 +120,8 @@ export interface Stats {
   correct: number;
   mistakes: number;
   streak: number;
-  total: number;
+  /** null en una ronda sin fin. */
+  total: number | null;
 }
 
 export interface WordResult {

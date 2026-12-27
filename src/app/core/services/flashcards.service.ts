@@ -1,7 +1,8 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { PracticeMode, Stats, Word } from '../models';
 import { answerVariants, checkAnswer } from '../domain/answer-checker';
-import { advance, answerCurrent, createSession, pickSessionItems } from '../domain/study-session';
+import { createCountedRound, createEndlessRound, parseRoundLength, type RoundLength } from '../domain/round';
+import { pickSessionItems } from '../domain/study-session';
 import { AudioService } from './audio.service';
 import { StorageService } from './storage.service';
 import { VocabularyService } from './vocabulary.service';
@@ -21,6 +22,7 @@ interface SessionRequest {
   answerField?: AnswerField;
 }
 
+const ROUND_LENGTH_KEY = 'lingoflip_round_length';
 const FLIP_MS = 400;
 const NO_ATTEMPT = 'No lo sé';
 
@@ -38,7 +40,9 @@ export class FlashcardsService {
   private readonly vocabularyService = inject(VocabularyService);
 
   private readonly request = signal<SessionRequest | null>(null);
-  private readonly session = signal(createSession(0));
+  private readonly round = signal(createCountedRound(0));
+  private readonly isEnded = signal(false);
+  private readonly _roundLength = signal(parseRoundLength(localStorage.getItem(ROUND_LENGTH_KEY)));
   private readonly backIndex = signal(0);
   private readonly fields = signal<CardFields>({ front: 'en', back: 'es' });
   private readonly _practiceMode = signal<PracticeMode>('en-es');
@@ -53,6 +57,7 @@ export class FlashcardsService {
   private readonly _isMuted = signal(false);
   private flipTimer: ReturnType<typeof setTimeout> | null = null;
 
+  readonly roundLength = this._roundLength.asReadonly();
   readonly practiceMode = this._practiceMode.asReadonly();
   readonly sessionWords = this._sessionWords.asReadonly();
   readonly input = this._input.asReadonly();
@@ -65,12 +70,12 @@ export class FlashcardsService {
   readonly isMuted = this._isMuted.asReadonly();
   readonly frontField = computed(() => this.fields().front);
   readonly backField = computed(() => this.fields().back);
-  readonly currentWord = computed<Word | undefined>(() => this._sessionWords()[this.session().current]);
+  readonly currentWord = computed<Word | undefined>(() => this._sessionWords()[this.round().current]);
   readonly wordOnBack = computed<Word | undefined>(() => this._sessionWords()[this.backIndex()]);
 
-  /** La sesión termina al pasar la última tarjeta, para que alcance a verse su resultado. */
+  /** La ronda termina al pasar la última tarjeta, para que alcance a verse su resultado. */
   readonly isFinished = computed(() =>
-    this._sessionWords().length > 0 && this.session().pending.size === 0 && !this._isFlipped());
+    this._sessionWords().length > 0 && !this._isFlipped() && (this.round().isComplete || this.isEnded()));
 
   private readonly spanishWords = computed(() =>
     new Set(this.vocabularyService.vocabulary().flatMap(word => answerVariants(word.es))));
@@ -79,6 +84,7 @@ export class FlashcardsService {
     effect(() => {
       this.request();
       this._practiceMode();
+      this._roundLength();
       if (this.storageService.isLoaded()) untracked(() => this.restart());
     });
   }
@@ -94,18 +100,37 @@ export class FlashcardsService {
     if (pool.length === 0) return;
 
     const stats = this.storageService.wordStats();
-    const words = pickSessionItems(pool, ({ en }) => (stats[en]?.correct ?? 0) + (stats[en]?.incorrect ?? 0));
+    const length = this._roundLength();
+    const isEndless = length === 'endless';
+    const words = pickSessionItems(
+      pool,
+      ({ en }) => (stats[en]?.correct ?? 0) + (stats[en]?.incorrect ?? 0),
+      isEndless ? pool.length : length);
 
     this.cancelFlip();
-    this.session.set(createSession(words.length));
+    this.round.set(isEndless
+      ? createEndlessRound(words.length, this.pendingMistakes(words))
+      : createCountedRound(words.length));
+    this.isEnded.set(false);
     this._sessionWords.set(words);
     this.backIndex.set(0);
     this._mistakesList.set([]);
     this._lastAttempt.set('');
     this._accentHint.set(null);
     this._result.set('idle');
-    this._stats.set({ correct: 0, mistakes: 0, streak: 0, total: words.length });
+    this._stats.set({ correct: 0, mistakes: 0, streak: 0, total: isEndless ? null : words.length });
     this.showFront();
+  }
+
+  /** Termina la ronda cuando el usuario lo decide. */
+  finish(): void {
+    this.isEnded.set(true);
+    this._isFlipped.set(false);
+  }
+
+  setRoundLength(length: RoundLength): void {
+    localStorage.setItem(ROUND_LENGTH_KEY, String(length));
+    this._roundLength.set(length);
   }
 
   setPracticeMode(mode: PracticeMode): void {
@@ -148,14 +173,19 @@ export class FlashcardsService {
     if (!this.isFinished()) this.goToNextCard();
   }
 
+  private pendingMistakes(words: Word[]): number[] {
+    const counts = new Map(this.storageService.mistakes().map(({ en, count }) => [en, count]));
+    return words.map(({ en }) => counts.get(en) ?? 0);
+  }
+
   private reveal(word: Word, correct: boolean, attempt: string, accentHint: string | null): void {
     this.cancelFlip();
     this._lastAttempt.set(attempt);
     this._accentHint.set(accentHint);
-    this.backIndex.set(this.session().current);
+    this.backIndex.set(this.round().current);
     this._result.set(correct ? 'correct' : 'incorrect');
     this._isFlipped.set(true);
-    this.session.update(session => answerCurrent(session, correct));
+    this.round.update(round => round.answer(correct));
     this._stats.update(stats => ({
       ...stats,
       correct: stats.correct + (correct ? 1 : 0),
@@ -171,7 +201,7 @@ export class FlashcardsService {
   }
 
   private goToNextCard(): void {
-    this.session.update(session => advance(session));
+    this.round.update(round => round.advance());
     this.showFront();
     // El reverso conserva su color hasta que termina de girar.
     this.cancelFlip();

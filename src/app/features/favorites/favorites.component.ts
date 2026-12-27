@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Search, Plus, Star, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-angular';
+import { LEVELS, parseLevel } from '@app/core/domain/level';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { TtsService } from '@app/core/services/tts.service';
@@ -169,8 +170,19 @@ import { Word } from '@app/core/models';
                 placeholder="Tipo (ej: fruta, noun, verbo)"
                 class="w-full sm:flex-1 bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200 focus:border-blue-200 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 dark:focus:border-blue-600"
               />
+              <select
+                #newLevel
+                aria-label="Nivel de la palabra"
+                class="w-full sm:w-auto bg-white border border-blue-50 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
+              >
+                <option value="">No sé el nivel</option>
+                @for (level of levels; track level) {
+                  <option [value]="level">{{ level }}</option>
+                }
+              </select>
               <button
-                (click)="addNewWord(newEn.value, newEs.value, newType.value); newEn.value=''; newEs.value=''; newType.value=''"
+                aria-label="Agregar palabra"
+                (click)="addNewWord(newEn.value, newEs.value, newType.value, newLevel.value); newEn.value=''; newEs.value=''; newType.value=''; newLevel.value=''"
                 class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shrink-0"
               >
                 <lucide-icon [img]="Plus" class="w-3.5 h-3.5" />
@@ -241,6 +253,7 @@ import { Word } from '@app/core/models';
                 <span class="text-[11px] font-black text-blue-400 dark:text-blue-300 break-words min-w-0">{{ word.es }}</span>
               </div>
               <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300 break-words max-w-full inline-block">{{ word.type }}</span>
+              <span class="px-2 py-0.5 bg-emerald-50 text-[10px] font-bold text-emerald-800 rounded-full dark:bg-emerald-900/30 dark:text-emerald-200">Nivel {{ word.nivel ?? 'sin clasificar' }}</span>
               @if (word.formPas || word.FormPart) {
                 <div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-700 space-y-1.5">
                   @if (word.formPas) {
@@ -357,6 +370,7 @@ export class FavoritesComponent {
   toastMessage = signal<string | null>(null);
   toastType = signal<'success' | 'error'>('success');
 
+  protected readonly levels = LEVELS;
   readonly pageSizes = [10, 20, 30, 50, 100];
 
   allFavoriteWords = computed(() =>
@@ -439,7 +453,7 @@ export class FavoritesComponent {
   enError = signal(false);
   esError = signal(false);
 
-  async addNewWord(en: string, es: string, type: string): Promise<void> {
+  async addNewWord(en: string, es: string, type: string, level: string): Promise<void> {
     this.enError.set(!en.trim());
     this.esError.set(!es.trim());
 
@@ -451,7 +465,13 @@ export class FavoritesComponent {
       return;
     }
 
-    const added = await this.storageService.addCustomWord({ en: en.trim(), es: es.trim(), type: type.trim() || 'custom' });
+    const added = await this.storageService.addCustomWord({
+      en: en.trim(),
+      es: es.trim(),
+      type: type.trim() || 'custom',
+      nivel: parseLevel(level),
+      createdAt: new Date().toISOString(),
+    });
     if (this.storageService.saveError()) return;
     if (added) {
       this.showToast('Palabra agregada con éxito', 'success');

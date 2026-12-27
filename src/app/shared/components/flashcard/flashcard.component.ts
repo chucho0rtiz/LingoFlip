@@ -16,7 +16,7 @@ import { TtsService } from '@app/core/services/tts.service';
              style="backface-visibility: hidden; z-index: {{ isFlipped() ? 0 : 1 }}">
           <div class="absolute top-6 left-8">
             <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-blue-50 text-[8px] md:text-[10px] font-bold text-blue-600 rounded-lg uppercase tracking-wider border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
-              {{ getTypeLabel(currentWord()) }}
+              {{ getTypeLabel(currentWord()) }}@if (currentWord().nivel; as level) { · Nivel {{ level }} }
             </span>
           </div>
           <button
@@ -51,7 +51,7 @@ import { TtsService } from '@app/core/services/tts.service';
              style="backface-visibility: hidden; transform: rotateY(180deg); z-index: {{ isFlipped() ? 1 : 0 }}">
           <div class="absolute top-6 left-8">
             <span class="px-2 py-0.5 md:px-2.5 md:py-1 bg-white/20 text-[8px] md:text-[10px] font-bold text-white rounded-lg uppercase tracking-wider border border-white/20">
-              {{ getTypeLabel(wordOnBack()) }}
+              {{ getTypeLabel(wordOnBack()) }}@if (wordOnBack().nivel; as level) { · Nivel {{ level }} }
             </span>
           </div>
           @if (backField() !== frontField()) {

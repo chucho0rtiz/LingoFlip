@@ -130,6 +130,7 @@ interface SubFilter {
                   </span>
                 }
               </div>
+              <span class="px-2 py-0.5 bg-emerald-50 text-[10px] font-bold text-emerald-800 rounded-full dark:bg-emerald-900/30 dark:text-emerald-200">Nivel {{ v.nivel ?? 'sin clasificar' }}</span>
               @if (v.formPas || v.FormPart) {
                 <div class="space-y-2 mt-2 pt-2 border-t border-slate-50 dark:border-slate-700">
                   @if (v.formPas) {

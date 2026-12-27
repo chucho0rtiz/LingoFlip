@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FlashcardComponent } from '../../shared/components/flashcard/flashcard.component';
 import { InputAreaComponent } from '../../shared/components/input-area/input-area.component';
 import { SessionCompleteComponent } from '../../shared/components/session-complete/session-complete.component';
+import { RoundLengthSelectComponent } from '../../shared/components/round-length-select/round-length-select.component';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
 import { STARTER_VERBS } from '../../core/data/starter-verbs';
@@ -15,7 +16,7 @@ import { Word } from '../../core/models';
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [CommonModule, FlashcardComponent, InputAreaComponent, SessionCompleteComponent],
+  imports: [CommonModule, RoundLengthSelectComponent, FlashcardComponent, InputAreaComponent, SessionCompleteComponent],
   template: `
     @if (isFinished()) {
       <app-session-complete
@@ -73,6 +74,19 @@ import { Word } from '../../core/models';
             (onNext)="flashcardsService.next()"
             [placeholder]="placeholder()"
           />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          @if (stats().total === null) {
+            <button
+              type="button"
+              (click)="flashcardsService.finish()"
+              class="min-h-11 px-5 rounded-xl border-2 border-blue-600 text-sm font-bold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:border-blue-400 dark:hover:bg-slate-800"
+            >
+              Terminar ronda
+            </button>
+          }
+          <app-round-length-select />
         </div>
       </div>
     }
@@ -189,7 +203,12 @@ export class PracticeComponent {
   });
 
   completionMessage = computed(() => {
-    const { total, mistakes } = this.flashcardsService.stats();
+    const { total, correct, mistakes } = this.flashcardsService.stats();
+    if (total === null) {
+      return correct + mistakes === 0
+        ? 'No respondiste ninguna tarjeta en esta ronda.'
+        : `Respondiste ${correct + mistakes} tarjetas: ${correct} bien y ${mistakes} para repasar.`;
+    }
     const words = total === 1 ? '1 palabra' : `${total} palabras`;
     const attempts = mistakes === 1 ? '1 fallo' : `${mistakes} fallos`;
     return mistakes === 0

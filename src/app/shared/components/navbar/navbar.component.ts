@@ -25,10 +25,12 @@ import { Stats } from '@app/core/models';
           <div class="flex flex-col items-end">
             <span class="text-[7px] md:text-[8px] font-black text-blue-600 uppercase tracking-widest leading-none mb-1 dark:text-blue-400">PROGRESO</span>
             <div class="flex items-center gap-2 md:gap-3">
+              @if (stats().total !== null) {
               <div class="w-16 md:w-40 h-1.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-700">
                 <div class="h-full bg-blue-500 rounded-full transition-all duration-500" [style.width.%]="progressPercent()"></div>
               </div>
-              <span class="text-[10px] md:text-xs font-bold text-blue-900 dark:text-blue-300">{{ stats().correct }}/{{ stats().total }}</span>
+              }
+              <span class="text-[10px] md:text-xs font-bold text-blue-900 dark:text-blue-300">{{ stats().correct }}{{ stats().total === null ? ' aciertos' : '/' + stats().total }}</span>
             </div>
           </div>
         }

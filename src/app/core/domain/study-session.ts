@@ -34,7 +34,8 @@ export function pickSessionItems<T>(
     .sort((a, b) => a.times - b.times)
     .slice(0, size)
     .map(({ item }) => item);
-  return shuffle(leastPracticed, random);
+  // Si entran todas, se conserva el orden: las menos practicadas salen primero.
+  return items.length <= size ? leastPracticed : shuffle(leastPracticed, random);
 }
 
 export function createSession(size: number): StudySession {

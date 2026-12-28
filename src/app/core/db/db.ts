@@ -74,6 +74,17 @@ function openDatabase(person: string, convert: (legacy: LegacyProgress, sourceId
   });
 }
 
+export async function readProgress(tx: IDBPTransaction<LingoflipSchema, ProgressStore[], 'readonly'> | WriteTransaction): Promise<Progress> {
+  const read = tx as IDBPTransaction<LingoflipSchema, ProgressStore[], 'readonly'>;
+  const [answers, days, reviews, savedWords] = await Promise.all([
+    read.objectStore('answers').getAll(),
+    read.objectStore('days').getAll(),
+    read.objectStore('reviews').getAll(),
+    read.objectStore('savedWords').getAll(),
+  ]);
+  return { answers, days, reviews, savedWords };
+}
+
 export async function writeProgress(tx: WriteTransaction, progress: Progress): Promise<void> {
   await Promise.all([
     ...progress.answers.map(row => tx.objectStore('answers').put!(row)),

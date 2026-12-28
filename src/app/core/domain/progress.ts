@@ -32,6 +32,8 @@ export interface Progress {
   savedWords: Mark[];
 }
 
+export const EMPTY_PROGRESS: Progress = { answers: [], days: [], reviews: [], savedWords: [] };
+
 /** Lo que ve la interfaz: totales de todos los equipos y sin las marcas de lo quitado. */
 export interface ProgressView {
   wordStats: Record<string, WordResult>;
@@ -116,7 +118,7 @@ export function mergeProgress(mine: Progress, theirs: Progress, choice?: OldProg
   };
 }
 
-function hasDifferentOldProgress(a: Progress, b: Progress): boolean {
+export function hasDifferentOldProgress(a: Progress, b: Progress): boolean {
   const sources = countOldProgressSources({ ...a, answers: [...a.answers, ...b.answers], days: [...a.days, ...b.days] });
   return sources > 1;
 }

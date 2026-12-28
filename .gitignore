@@ -50,3 +50,7 @@ Thumbs.db
 # Testsprite tests
 /testsprite_tests
 .vercel
+
+# Simuladores de Firebase
+*-debug.log
+.firebase/

@@ -80,6 +80,14 @@
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
             },
+            "emulator": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/cloud/cloud-config.ts",
+                  "with": "src/app/core/cloud/cloud-config.emulator.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

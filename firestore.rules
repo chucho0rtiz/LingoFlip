@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(person) {
+      return request.auth != null && request.auth.uid == person;
+    }
+
+    // La lista de invitados solo se cambia desde la consola de Firebase.
+    function isInvited() {
+      return request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/invited/$(request.auth.token.email));
+    }
+
+    function isDeleted(person) {
+      return exists(/databases/$(database)/documents/people/$(person));
+    }
+
+    // Marca de cuenta borrada: impide que otro equipo vuelva a subir el avance.
+    match /people/{person} {
+      allow create, update: if isOwner(person)
+        && request.resource.data.keys().hasOnly(['deletedAt'])
+        && request.resource.data.deletedAt == request.time;
+
+      match /progress/{shard} {
+        allow get: if isOwner(person) && isInvited();
+        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person)
+          && shard.matches('^[0-7]$')
+          && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 1000000
+          && request.resource.data.updatedAt == request.time;
+        // Quien deja de estar invitado también puede borrar lo suyo.
+        allow delete: if isOwner(person);
+      }
+    }
+  }
+}

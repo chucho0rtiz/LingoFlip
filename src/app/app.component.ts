@@ -11,6 +11,8 @@ import { MistakesColumnComponent } from './shared/components/mistakes-column/mis
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { FlashcardsService } from './core/services/flashcards.service';
 import { StorageService } from './core/services/storage.service';
+import { PersonService } from './core/services/person.service';
+import { SyncService } from './core/services/sync.service';
 import { InstallService } from './core/services/install.service';
 import { UpdateNoticeComponent } from './shared/components/update-notice/update-notice.component';
 import { View, PracticeMode } from './core/models';
@@ -204,6 +206,9 @@ export class AppComponent {
   constructor() {
     // Chrome ofrece instalar una sola vez, al cargar: hay que estar escuchando desde el principio.
     inject(InstallService);
+    // Si otra pestaña cambia de persona, esta también debe cambiar.
+    inject(PersonService);
+    inject(SyncService).start();
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),

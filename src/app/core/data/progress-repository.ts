@@ -3,15 +3,16 @@ import type { Word } from '../models';
 import { convertLegacyProgress } from '../domain/legacy-progress';
 import { addAnswer, dayKey } from '../domain/practice-days';
 import {
-  findOldProgressConflict, mergeProgress, nextChange, reviewAfterAnswer,
+  findOldProgressConflict, hasDifferentOldProgress, mergeProgress, nextChange, reviewAfterAnswer,
   type OldProgressChoice, type OldProgressConflict, type Progress,
 } from '../domain/progress';
 import { createWordIdResolver, type WordIdResolver } from '../domain/word-id';
 import { VocabularyService } from '../services/vocabulary.service';
-import { getDb, LOCAL_PERSON, PROGRESS_STORES, readDevice, startNewDevice, writeProgress, type LingoflipDB } from '../db/db';
+import { readPerson } from '../services/person.service';
+import { getDb, PROGRESS_STORES, readDevice, readProgress, startNewDevice, writeProgress, type LingoflipDB } from '../db/db';
 
-/** De quién es el avance. Hoy siempre es la persona sin cuenta de este equipo. */
-export const PERSON = new InjectionToken<string>('persona que estudia', { providedIn: 'root', factory: () => LOCAL_PERSON });
+/** De quién es el avance: la persona sin cuenta de este equipo o el identificador de una cuenta. */
+export const PERSON = new InjectionToken<string>('persona que estudia', { providedIn: 'root', factory: readPerson });
 
 /**
  * Dónde vive el progreso. Guarda solo el registro que cambió, leyéndolo de la base en la misma
@@ -29,15 +30,9 @@ export class ProgressRepository {
     return this.resolver(word);
   };
 
-  async load(): Promise<Progress> {
-    const db = await this.open();
-    const [answers, days, reviews, savedWords] = await Promise.all([
-      db.getAll('answers'),
-      db.getAll('days'),
-      db.getAll('reviews'),
-      db.getAll('savedWords'),
-    ]);
-    return { answers, days, reviews, savedWords };
+  /** `person` permite leer el avance de otra persona del equipo; por defecto, quien estudia. */
+  async load(person = this.person): Promise<Progress> {
+    return readProgress((await this.open(person)).transaction(PROGRESS_STORES));
   }
 
   async recordAnswer(word: Word, correct: boolean, answeredAt: Date): Promise<void> {
@@ -80,15 +75,9 @@ export class ProgressRepository {
    * Une una copia con lo que hay. Todo o nada: si algo falla, queda lo anterior.
    * Si hace falta elegir un avance antiguo, no cambia nada y devuelve el conflicto.
    */
-  async merge(theirs: Progress, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
-    const tx = (await this.open()).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
-    const [answers, days, reviews, savedWords] = await Promise.all([
-      tx.objectStore('answers').getAll(),
-      tx.objectStore('days').getAll(),
-      tx.objectStore('reviews').getAll(),
-      tx.objectStore('savedWords').getAll(),
-    ]);
-    const mine: Progress = { answers, days, reviews, savedWords };
+  async merge(theirs: Progress, choice?: OldProgressChoice, person = this.person): Promise<OldProgressConflict | null> {
+    const tx = (await this.open(person)).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
+    const mine = await readProgress(tx);
     const conflict = choice ? null : findOldProgressConflict(mine, theirs);
     if (!conflict) {
       const merged = mergeProgress(mine, theirs, choice);
@@ -102,13 +91,64 @@ export class ProgressRepository {
     return conflict;
   }
 
+  /**
+   * Recibe el resultado de sincronizar, que ya incluye lo de este equipo, y escribe solo lo que cambió.
+   * Conserva lo que se haya respondido mientras tanto. Devuelve si cambió algo.
+   */
+  async adopt(synced: Progress, choice?: OldProgressChoice): Promise<boolean> {
+    const tx = (await this.open()).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
+    const [mine, device] = await Promise.all([readProgress(tx), readDevice(tx)]);
+    const merged = mergeProgress(mine, synced, choice);
+    const changes = hasDifferentOldProgress(mine, synced) ? merged : findChanges(mine, merged);
+    if (changes === merged) await Promise.all(PROGRESS_STORES.map(store => tx.objectStore(store).clear()));
+    await writeProgress(tx, changes);
+    // Alguien más cuenta con este identificador (por ejemplo, un navegador clonado): se separan.
+    if ([...changes.answers, ...changes.days].some(row => row.device === device)) await startNewDevice(tx);
+    await tx.done;
+    return PROGRESS_STORES.some(store => changes[store].length > 0);
+  }
+
+  /** Pasa el avance a otra persona de este equipo y lo quita de aquí. Si devuelve un conflicto, no cambió nada. */
+  async moveTo(person: string, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
+    let moved: Progress;
+    do {
+      moved = await this.load();
+      const conflict = await this.merge(moved, choice, person);
+      if (conflict) return conflict;
+    } while (!await this.clearIfSame(moved));
+    return null;
+  }
+
+  /** Falso, sin borrar nada, si otra pestaña guardó algo después de leer `expected`. */
+  private async clearIfSame(expected: Progress): Promise<boolean> {
+    const tx = (await this.open()).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
+    const isSame = JSON.stringify(await readProgress(tx)) === JSON.stringify(expected);
+    if (isSame) await Promise.all([...PROGRESS_STORES.map(store => tx.objectStore(store).clear()), startNewDevice(tx)]);
+    await tx.done;
+    return isSame;
+  }
+
   private async markWord(id: string, word: Word | null): Promise<void> {
     const tx = (await this.open()).transaction('savedWords', 'readwrite');
     const changedAt = nextChange(await tx.store.get(id), Date.now());
     await Promise.all([tx.store.put({ id, word, changedAt }), tx.done]);
   }
 
-  private open(): Promise<LingoflipDB> {
-    return getDb(this.person, (legacy, sourceId) => convertLegacyProgress(legacy, this.resolveWordId, sourceId));
+  private open(person = this.person): Promise<LingoflipDB> {
+    return getDb(person, (legacy, sourceId) => convertLegacyProgress(legacy, this.resolveWordId, sourceId));
   }
+}
+
+function findChanges(before: Progress, after: Progress): Progress {
+  return {
+    answers: withoutKnown(before.answers, after.answers, ({ id, device, correct, incorrect }) => [id, device, correct, incorrect]),
+    days: withoutKnown(before.days, after.days, ({ day, device, correct, incorrect }) => [day, device, correct, incorrect]),
+    reviews: withoutKnown(before.reviews, after.reviews, ({ id, word, count, changedAt }) => [id, word?.es, count, changedAt]),
+    savedWords: withoutKnown(before.savedWords, after.savedWords, ({ id, word, changedAt }) => [id, word?.es, changedAt]),
+  };
+}
+
+function withoutKnown<T>(before: readonly T[], after: readonly T[], contentOf: (row: T) => unknown[]): T[] {
+  const known = new Set(before.map(row => JSON.stringify(contentOf(row))));
+  return after.filter(row => !known.has(JSON.stringify(contentOf(row))));
 }

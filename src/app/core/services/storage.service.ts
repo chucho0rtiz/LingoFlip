@@ -20,6 +20,7 @@ export class StorageService {
   private readonly repository = inject(ProgressRepository);
   private readonly loadState = signal<LoadState>('loading');
   private askedToPersist = false;
+  private readonly saving = new Set<Promise<void>>();
   private saveErrorTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly mistakes = signal<GeneralMistake[]>([]);
@@ -30,6 +31,8 @@ export class StorageService {
   readonly customFavorites = signal<Word[]>([]);
   readonly practiceDays = signal<PracticeDay[]>([]);
   readonly saveError = signal<string | null>(null);
+  /** Aumenta con cada cambio guardado en este equipo. */
+  readonly savedChanges = signal(0);
   readonly isLoaded = computed(() => this.loadState() !== 'loading');
 
   /** Se cumple cuando terminó la lectura inicial, haya salido bien o mal. */
@@ -64,11 +67,16 @@ export class StorageService {
     if (!this.isLoaded()) await this.whenLoaded;
     updateMemory();
     if (this.loadState() === 'failed') return;
+    const saved = save();
+    this.saving.add(saved);
     try {
-      await save();
+      await saved;
+      this.savedChanges.update(count => count + 1);
       this.protectProgress();
     } catch (error) {
       this.reportSaveError(error);
+    } finally {
+      this.saving.delete(saved);
     }
   }
 
@@ -183,10 +191,23 @@ export class StorageService {
   async importBackup(text: string, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
     const conflict = await this.repository.merge(parseBackup(text, this.repository.resolveWordId), choice);
     if (conflict) return conflict;
-    this.show(summarize(await this.repository.load()));
+    await this.refresh();
     this.loadState.set('ready');
     this.saveError.set(null);
+    this.savedChanges.update(count => count + 1);
     return null;
+  }
+
+  /** Muestra lo que hay en la base, sin perder de vista una respuesta que se esté guardando. */
+  async refresh(): Promise<void> {
+    let changes: number;
+    let progress: ProgressView;
+    do {
+      await Promise.allSettled(this.saving);
+      changes = this.savedChanges();
+      progress = summarize(await this.repository.load());
+    } while (changes !== this.savedChanges() || this.saving.size > 0);
+    this.show(progress);
   }
 }
 

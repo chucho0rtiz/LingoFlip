@@ -102,14 +102,14 @@ interface SubFilter {
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          @for (v of pagedItems(); track v.en; let idx = $index) {
+          @for (v of pagedItems(); track v; let idx = $index) {
             <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all group animate-fade-in relative overflow-hidden dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600 dark:shadow-slate-900/50" [style.animation-delay.ms]="idx * 5">
               <button
                 (click)="toggleFav(v)"
                 class="absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
-                [class.text-yellow-400]="favoriteEnSet().has(v.en)"
-                [class.text-slate-200]="!favoriteEnSet().has(v.en)"
-                [class.dark:text-slate-500]="!favoriteEnSet().has(v.en)"
+                [class.text-yellow-400]="favoriteIds().has(v.id)"
+                [class.text-slate-200]="!favoriteIds().has(v.id)"
+                [class.dark:text-slate-500]="!favoriteIds().has(v.id)"
               >
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -237,10 +237,10 @@ export class VocabularyListComponent {
     });
   }
 
-  favoriteEnSet = computed(() => {
+  favoriteIds = computed(() => {
     const favs = this.storageService.favorites();
     const custom = this.storageService.customFavorites();
-    return new Set([...favs, ...custom].map(w => w.en));
+    return new Set([...favs, ...custom].map(w => w.id));
   });
 
   protected readonly sectionTexts = computed(() =>

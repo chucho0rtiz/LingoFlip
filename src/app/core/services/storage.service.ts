@@ -1,9 +1,10 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal, type WritableSignal } from '@angular/core';
 import { GeneralMistake, Word, WordResult } from '../models';
-import { ProgressRepository, type FavoriteStore } from '../data/progress-repository';
-import { parseBackup, serializeBackup, type ProgressSnapshot } from '../domain/backup';
+import { ProgressRepository } from '../data/progress-repository';
+import { parseBackup, serializeBackup } from '../domain/backup';
 import { addAnswer, dayKey, type PracticeDay } from '../domain/practice-days';
-import { isSameWord } from '../domain/word-text';
+import { summarize, type OldProgressChoice, type OldProgressConflict, type ProgressView } from '../domain/progress';
+import { isOwnWordId, ownWordId, type LegacyWord } from '../domain/word-id';
 import { requestPersistentStorage } from './platform';
 
 type LoadState = 'loading' | 'ready' | 'failed';
@@ -23,6 +24,7 @@ export class StorageService {
 
   readonly mistakes = signal<GeneralMistake[]>([]);
   readonly isDarkMode = signal(false);
+  /** Por identificador de palabra, sumando todos los equipos. */
   readonly wordStats = signal<Record<string, WordResult>>({});
   readonly favorites = signal<Word[]>([]);
   readonly customFavorites = signal<Word[]>([]);
@@ -40,7 +42,7 @@ export class StorageService {
 
   private async load(): Promise<void> {
     try {
-      this.show(await this.repository.load());
+      this.show(summarize(await this.repository.load()));
       this.loadState.set('ready');
     } catch (error) {
       console.error('[StorageService] No se pudo leer el progreso', error);
@@ -49,13 +51,12 @@ export class StorageService {
     }
   }
 
-  private show(progress: ProgressSnapshot): void {
+  private show(progress: ProgressView): void {
     this.mistakes.set(progress.mistakes);
     this.favorites.set(progress.favorites);
     this.customFavorites.set(progress.customFavorites);
     this.practiceDays.set(progress.practiceDays);
-    this.wordStats.set(Object.fromEntries(
-      progress.wordStats.map(({ en, correct, incorrect }) => [en, { correct, incorrect }])));
+    this.wordStats.set(progress.wordStats);
   }
 
   /** Espera la lectura inicial para no pisarla, y no escribe nada si esa lectura falló. */
@@ -107,72 +108,65 @@ export class StorageService {
     const answeredAt = new Date();
     return this.change(() => {
       this.wordStats.update(stats => {
-        const previous = stats[word.en] ?? { correct: 0, incorrect: 0 };
+        const previous = stats[word.id] ?? { correct: 0, incorrect: 0 };
         return {
           ...stats,
-          [word.en]: {
+          [word.id]: {
             correct: previous.correct + (correct ? 1 : 0),
             incorrect: previous.incorrect + (correct ? 0 : 1),
           },
         };
       });
-      this.mistakes.update(list => correct ? withoutWord(list, word.en) : withMistake(list, word));
+      this.mistakes.update(list => correct ? withoutWord(list, word.id) : withMistake(list, word));
       this.practiceDays.update(days => withAnswer(days, dayKey(answeredAt), correct));
     }, () => this.repository.recordAnswer(word, correct, answeredAt));
   }
 
-  removeMistake(en: string): Promise<void> {
+  removeMistake(id: string): Promise<void> {
     return this.change(
-      () => this.mistakes.update(list => withoutWord(list, en)),
-      () => this.repository.removeMistake(en));
+      () => this.mistakes.update(list => withoutWord(list, id)),
+      () => this.repository.removeMistake(id));
   }
 
   toggleFavorite(word: Word): Promise<void> {
-    if (!this.favorites().some(w => w.en === word.en)) return this.addToFavorites(word);
-    return this.change(
-      () => this.favorites.update(list => withoutWord(list, word.en)),
-      () => this.repository.removeFavorite('favorites', word.en));
+    return this.isFavorite(word) ? this.removeSavedWord(word) : this.saveWord(word);
   }
 
-  addToFavorites(word: Word): Promise<void> {
+  /** Guarda una palabra oficial o propia; también devuelve a su sitio la que se acaba de quitar. */
+  saveWord(word: Word): Promise<void> {
     return this.change(
-      () => this.favorites.update(list => [...withoutWord(list, word.en), word]),
-      () => this.repository.saveFavorite('favorites', word));
+      () => this.listOf(word).update(list => [...withoutWord(list, word.id), word]),
+      () => this.repository.saveWord(word));
+  }
+
+  removeSavedWord(word: Word): Promise<void> {
+    return this.change(
+      () => this.listOf(word).update(list => withoutWord(list, word.id)),
+      () => this.repository.removeSavedWord(word.id));
   }
 
   /** Devuelve false, sin tocar nada, si ya hay una palabra propia con ese texto en inglés. */
-  async addCustomWord(word: Word): Promise<boolean> {
+  async addCustomWord(word: LegacyWord): Promise<boolean> {
     await this.whenLoaded;
-    if (this.customFavorites().some(w => isSameWord(w.en, word.en))) return false;
-    await this.change(
-      () => this.customFavorites.update(list => [...list, word]),
-      () => this.repository.saveFavorite('customFavorites', word));
+    const own = { ...word, id: ownWordId(word.en) };
+    if (this.isFavorite(own)) return false;
+    await this.saveWord(own);
     return true;
   }
 
-  /** Quita solo esa entrada: una palabra propia y una oficial pueden escribirse igual. */
-  removeFavoriteFrom(store: FavoriteStore, en: string): Promise<void> {
-    return this.change(
-      () => this[store].update(list => withoutWord(list, en)),
-      () => this.repository.removeFavorite(store, en));
-  }
-
-  /** Devuelve a su sitio una palabra recién quitada. */
-  restoreFavorite(store: FavoriteStore, word: Word): Promise<void> {
-    return this.change(
-      () => this[store].update(list => [...withoutWord(list, word.en), word]),
-      () => this.repository.saveFavorite(store, word));
-  }
-
   isFavorite(word: Word): boolean {
-    return this.favorites().some(w => w.en === word.en)
-        || this.customFavorites().some(w => w.en === word.en);
+    return this.listOf(word)().some(({ id }) => id === word.id);
   }
 
+  /** Una palabra que está en varias secciones con el mismo significado sale una sola vez. */
   getAllFavoriteWords(allVocab: Word[]): Word[] {
-    const favSet = new Set(this.favorites().map(w => w.en));
-    const fromMain = allVocab.filter(w => favSet.has(w.en));
-    return [...fromMain, ...this.customFavorites()];
+    const saved = new Set(this.favorites().map(({ id }) => id));
+    const official = new Map(allVocab.filter(({ id }) => saved.has(id)).map(word => [word.id, word]));
+    return [...official.values(), ...this.customFavorites()];
+  }
+
+  private listOf(word: Word): WritableSignal<Word[]> {
+    return isOwnWordId(word.id) ? this.customFavorites : this.favorites;
   }
 
   /** Lee de la base, no de la memoria, para incluir lo guardado desde otras pestañas. */
@@ -180,17 +174,24 @@ export class StorageService {
     return serializeBackup(await this.repository.load(), new Date());
   }
 
-  async importBackup(text: string): Promise<void> {
-    const progress = parseBackup(text);
-    await this.repository.replaceAll(progress);
-    this.show(progress);
+  /** Lo que contiene una copia, sin unirla todavía. */
+  previewBackup(text: string): ProgressView {
+    return summarize(parseBackup(text, this.repository.resolveWordId));
+  }
+
+  /** Une la copia con lo que hay. Si devuelve un conflicto, no cambió nada: hay que elegir y repetir. */
+  async importBackup(text: string, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
+    const conflict = await this.repository.merge(parseBackup(text, this.repository.resolveWordId), choice);
+    if (conflict) return conflict;
+    this.show(summarize(await this.repository.load()));
     this.loadState.set('ready');
     this.saveError.set(null);
+    return null;
   }
 }
 
-function withoutWord<T extends Word>(list: T[], en: string): T[] {
-  return list.filter(w => w.en !== en);
+function withoutWord<T extends Word>(list: T[], id: string): T[] {
+  return list.filter(word => word.id !== id);
 }
 
 function withAnswer(days: PracticeDay[], day: string, correct: boolean): PracticeDay[] {
@@ -199,7 +200,7 @@ function withAnswer(days: PracticeDay[], day: string, correct: boolean): Practic
 }
 
 function withMistake(list: GeneralMistake[], word: Word): GeneralMistake[] {
-  return list.some(m => m.en === word.en)
-    ? list.map(m => m.en === word.en ? { ...m, count: m.count + 1 } : m)
+  return list.some(m => m.id === word.id)
+    ? list.map(m => m.id === word.id ? { ...m, count: m.count + 1 } : m)
     : [...list, { ...word, count: 1 }];
 }

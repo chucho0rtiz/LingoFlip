@@ -7732,6 +7732,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "clean#2",
                             "en": "clean",
                             "es": "limpio",
                             "example": "La habitación está limpia. / The room is clean.",
@@ -7832,6 +7833,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "open#2",
                             "en": "open",
                             "es": "abierto",
                             "example": "Abro la puerta. / I open the door.",
@@ -8202,6 +8204,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "complete#2",
                             "en": "complete",
                             "es": "completo",
                             "example": "El trabajo está completo. / The work is complete.",
@@ -11424,6 +11427,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "like#2",
                             "en": "like",
                             "es": "como",
                             "example": "Ella canta como una profesional. / She sings like a professional.",
@@ -11434,6 +11438,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "save#2",
                             "en": "save",
                             "es": "excepto",
                             "example": "Todos vinieron excepto Juan. / Everyone came save John.",
@@ -11590,6 +11595,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "yet#2",
                             "en": "yet",
                             "es": "sin embargo",
                             "example": "Es joven, sin embargo es sabio. / He is young, yet he is wise.",
@@ -11600,6 +11606,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "for#2",
                             "en": "for",
                             "es": "porque",
                             "example": "Me quedé, porque llovía. / I stayed, for it was raining.",
@@ -11690,6 +11697,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "until#2",
                             "en": "until",
                             "es": "hasta que",
                             "example": "Trabajo hasta las cinco. / I work until five.",
@@ -11700,6 +11708,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "since#2",
                             "en": "since",
                             "es": "ya que",
                             "example": "Vivo aquí desde 2020. / I have lived here since 2020.",
@@ -11740,6 +11749,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "before#2",
                             "en": "before",
                             "es": "antes de que",
                             "example": "Como antes del trabajo. / I eat before work.",
@@ -11750,6 +11760,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "after#2",
                             "en": "after",
                             "es": "después de que",
                             "example": "Descanso después del almuerzo. / I rest after lunch.",
@@ -14940,6 +14951,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "peach#2",
                             "en": "peach",
                             "es": "durazno",
                             "example": "Me gusta el durazno. / I like the peach.",
@@ -15000,6 +15012,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "lime#2",
                             "en": "lime",
                             "es": "lima",
                             "example": "Me gusta la lima. / I like the lime.",
@@ -16598,6 +16611,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "pepper#2",
                             "en": "pepper",
                             "es": "pimienta",
                             "example": "Me gusta la pimienta. / I like the pepper.",
@@ -17258,6 +17272,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "wrap#2",
                             "en": "wrap",
                             "es": "envuelto",
                             "example": "Me gusta el envuelto. / I like the wrap.",
@@ -18550,6 +18565,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "fish#2",
                             "en": "fish",
                             "es": "pez",
                             "example": "Veo un pez. / I see a fish.",
@@ -18610,6 +18626,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "bear#2",
                             "en": "bear",
                             "es": "oso",
                             "example": "Veo un oso. / I see a bear.",
@@ -20830,6 +20847,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "second#2",
                             "en": "second",
                             "es": "segundo",
                             "example": "Un segundo es muy breve. / A second is very brief.",
@@ -21058,6 +21076,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "watch#2",
                             "en": "watch",
                             "es": "reloj de pulsera",
                             "example": "Mi reloj de pulsera es dorado. / My watch is gold.",
@@ -21286,6 +21305,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "spring#2",
                             "en": "spring",
                             "es": "primavera",
                             "example": "La primavera es mi estación favorita. / Spring is my favorite season.",
@@ -21326,6 +21346,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "fall#2",
                             "en": "fall",
                             "es": "otoño",
                             "example": "Me gusta el otoño. / I like fall.",
@@ -22733,6 +22754,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "dress#2",
                             "en": "dress",
                             "es": "vestido",
                             "example": "Uso un vestido. / I wear a dress.",
@@ -23129,6 +23151,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "ring#2",
                             "en": "ring",
                             "es": "anillo",
                             "example": "Uso un anillo. / I wear a ring.",
@@ -23153,6 +23176,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "watch#2",
                             "en": "watch",
                             "es": "reloj",
                             "example": "Mi reloj es de oro. / My watch is gold.",
@@ -23681,6 +23705,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cape#2",
                             "en": "cape",
                             "es": "capa",
                             "example": "Uso una capa. / I wear a cape.",
@@ -24506,6 +24531,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "lock#2",
                             "en": "lock",
                             "es": "cerradura",
                             "example": "Esta es mi cerradura. / This is my lock.",
@@ -27064,6 +27090,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "branch#2",
                             "en": "branch",
                             "es": "sucursal",
                             "example": "Tenemos una sucursal. / We have a branch.",
@@ -27256,6 +27283,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "deal#2",
                             "en": "deal",
                             "es": "trato",
                             "example": "Tenemos un trato. / We have a deal.",
@@ -27857,6 +27885,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cost#2",
                             "en": "cost",
                             "es": "costo",
                             "example": "El costo es alto. / The cost is high.",
@@ -28481,6 +28510,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "raise#2",
                             "en": "raise",
                             "es": "aumento de salario",
                             "example": "Tenemos un aumento de salario. / We have a raise.",
@@ -28865,6 +28895,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "demand#2",
                             "en": "demand",
                             "es": "demanda",
                             "example": "Hay demanda en la empresa. / There is demand in the company.",
@@ -29021,6 +29052,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "interest#2",
                             "en": "interest",
                             "es": "interés (finanzas)",
                             "example": "Hay interés (finanzas) en la empresa. / There is interest in the company.",
@@ -29819,6 +29851,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "judge#2",
                             "en": "judge",
                             "es": "juez",
                             "example": "Él es juez. / He is a judge.",
@@ -30773,6 +30806,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "application#2",
                             "en": "application",
                             "es": "aplicación",
                             "example": "Uso una aplicación. / I use an application.",
@@ -30987,6 +31021,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "save#3",
                             "en": "save",
                             "es": "guardar",
                             "example": "Guardo el documento. / I save the document.",
@@ -31527,6 +31562,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "stream#2",
                             "en": "stream",
                             "es": "transmitir",
                             "example": "Transmito el video en vivo. / I stream the video live.",
@@ -32679,6 +32715,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "test#2",
                             "en": "test",
                             "es": "prueba",
                             "example": "Tomo una prueba. / I take a test.",
@@ -33018,6 +33055,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "principal#2",
                             "en": "principal",
                             "es": "director",
                             "example": "Hablo con el director. / I talk to the principal.",
@@ -34409,6 +34447,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "coach#2",
                             "en": "coach",
                             "es": "autobús de lujo",
                             "example": "El autobús de lujo tiene wifi. / The coach has wifi.",
@@ -35405,6 +35444,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "patient#2",
                             "en": "patient",
                             "es": "paciente",
                             "example": "Necesitas ser paciente. / You need to be patient.",
@@ -35489,6 +35529,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cold#2",
                             "en": "cold",
                             "es": "resfriado",
                             "example": "Tengo un resfriado. / I have a cold.",
@@ -35669,6 +35710,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "exercise#2",
                             "en": "exercise",
                             "es": "ejercicio",
                             "example": "Hago ejercicio diario. / I exercise daily.",
@@ -35801,6 +35843,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "insurance#2",
                             "en": "insurance",
                             "es": "seguro médico",
                             "example": "Tengo seguro médico. / I have insurance.",
@@ -35945,6 +35988,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "burn#2",
                             "en": "burn",
                             "es": "quemadura",
                             "example": "Tengo una quemadura. / I have a burn.",
@@ -36097,6 +36141,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cure#2",
                             "en": "cure",
                             "es": "cura",
                             "example": "Tengo una cura. / I have a cure.",
@@ -36551,6 +36596,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cast#2",
                             "en": "cast",
                             "es": "yeso (ortopedia)",
                             "example": "Tengo un yeso (ortopedia). / I have a cast.",
@@ -36599,6 +36645,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "sling#2",
                             "en": "sling",
                             "es": "cabestrillo",
                             "example": "Tengo un cabestrillo. / I have a sling.",
@@ -37381,6 +37428,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "cricket#2",
                             "en": "cricket",
                             "es": "críquet",
                             "example": "Me gusta el críquet. / I like cricket.",
@@ -37927,6 +37975,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "squash#2",
                             "en": "squash",
                             "es": "squash",
                             "example": "Practico squash. / I practice squash.",
@@ -38392,6 +38441,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "ride#2",
                             "en": "ride",
                             "es": "viaje",
                             "example": "Fue un viaje largo. / It was a long ride.",
@@ -39196,6 +39246,7 @@
                             "audio_es": ""
                         },
                         {
+                            "id": "trunk#2",
                             "en": "trunk",
                             "es": "maletero",
                             "example": "Uso un maletero. / I use a trunk.",

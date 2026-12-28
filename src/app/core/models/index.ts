@@ -89,6 +89,8 @@ export type View =
   | 'favorites-practice';
 
 export interface Word {
+  /** Uno por significado: "fall" (caer) y "fall#2" (otoño) llevan avances distintos. */
+  id: string;
   en: string;
   es: string;
   type?: string;

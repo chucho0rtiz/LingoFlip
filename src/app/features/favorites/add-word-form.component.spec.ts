@@ -1,6 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import { ProgressRepository } from '@app/core/data/progress-repository';
+import { clearProgress } from '@app/core/db/testing';
 import { StorageService } from '@app/core/services/storage.service';
 import { AddWordFormComponent } from './add-word-form.component';
 
@@ -31,7 +31,7 @@ describe('AddWordFormComponent', () => {
 
   beforeEach(async () => {
     localStorage.clear();
-    await new ProgressRepository().replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [], practiceDays: [] });
+    await clearProgress();
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     storage = TestBed.inject(StorageService);
     await storage.whenLoaded;

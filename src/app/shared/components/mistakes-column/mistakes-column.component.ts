@@ -30,7 +30,7 @@ import { Word } from '@app/core/models';
               </p>
             </div>
           } @else {
-            @for (m of mistakesList(); track m.en; let idx = $index) {
+            @for (m of mistakesList(); track m.id; let idx = $index) {
               <div class="p-4 bg-white rounded-2xl border border-rose-100/50 shadow-sm flex flex-col gap-1 hover:border-rose-200 transition-all cursor-default dark:bg-slate-800 dark:border-rose-800/30 dark:hover:border-rose-700 overflow-hidden">
                 <div class="flex justify-between items-start gap-2">
                   <span class="text-xs font-black text-slate-800 dark:text-slate-200 break-words min-w-0">{{ m.en }}</span>

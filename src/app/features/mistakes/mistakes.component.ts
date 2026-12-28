@@ -55,7 +55,7 @@ import { TtsService } from '../../core/services/tts.service';
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-12">
-          @for (m of pagedMistakes(); track m.en; let idx = $index) {
+          @for (m of pagedMistakes(); track m.id; let idx = $index) {
             <div class="p-5 bg-white rounded-3xl border border-rose-100/50 shadow-sm flex flex-col gap-1 hover:border-rose-200 transition-all cursor-default animate-fade-in-up dark:bg-slate-800 dark:border-rose-800/30 dark:hover:border-rose-700 overflow-hidden" [style.animation-delay.ms]="idx * 50">
               <div class="flex justify-between items-start">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -71,7 +71,7 @@ import { TtsService } from '../../core/services/tts.service';
                 <div class="flex flex-col items-end gap-1">
                   <div class="flex items-center gap-1">
                     <span class="bg-rose-500 text-white w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-black shadow-sm shadow-rose-200 dark:shadow-rose-900/30">{{ m.count }}</span>
-                    <button (click)="removeMistake(m.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Quitar de mis fallos">
+                    <button (click)="removeMistake(m.id)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Quitar de mis fallos">
                       <lucide-icon [img]="Trash2" class="w-3 h-3" />
                     </button>
                   </div>
@@ -175,8 +175,8 @@ export class MistakesComponent {
   ChevronRight = ChevronRight;
   Trash2 = Trash2;
 
-  removeMistake(en: string): void {
-    this.storageService.removeMistake(en);
+  removeMistake(id: string): void {
+    this.storageService.removeMistake(id);
   }
 
   startMistakesPractice(): void {

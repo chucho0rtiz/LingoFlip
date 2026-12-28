@@ -130,7 +130,7 @@ export class AddWordFormComponent {
   }
 
   protected async keepExisting(word: Word): Promise<void> {
-    await this.storageService.addToFavorites(word);
+    await this.storageService.saveWord(word);
     if (!this.storageService.saveError()) this.finish(`"${word.en}" quedó en tus favoritos.`);
   }
 

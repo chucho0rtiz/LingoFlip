@@ -22,9 +22,9 @@ import { TtsService } from '@app/core/services/tts.service';
           <button
             (click)="toggleFav($event)"
             class="absolute top-6 right-8 w-8 h-8 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
-            [class.text-yellow-400]="favoriteEnSet().has(currentWord().en)"
-            [class.text-slate-200]="!favoriteEnSet().has(currentWord().en)"
-            [class.dark:text-slate-500]="!favoriteEnSet().has(currentWord().en)"
+            [class.text-yellow-400]="favoriteIds().has(currentWord().id)"
+            [class.text-slate-200]="!favoriteIds().has(currentWord().id)"
+            [class.dark:text-slate-500]="!favoriteIds().has(currentWord().id)"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -158,10 +158,10 @@ export class FlashcardComponent {
   private ttsService = inject(TtsService);
   private cdr = inject(ChangeDetectorRef);
 
-  favoriteEnSet = computed(() => {
+  favoriteIds = computed(() => {
     const favs = this.storageService.favorites();
     const custom = this.storageService.customFavorites();
-    return new Set([...favs, ...custom].map(w => w.en));
+    return new Set([...favs, ...custom].map(w => w.id));
   });
 
   private currentEnglishWordForTTS = computed(() => {

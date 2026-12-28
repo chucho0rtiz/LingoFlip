@@ -1,11 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import type { Word } from '../models';
-import type { ProgressSnapshot } from '../domain/backup';
+import { convertLegacyProgress } from '../domain/legacy-progress';
 import { addAnswer, dayKey } from '../domain/practice-days';
-import { getDb, PROGRESS_STORES, type LingoflipSchema, type ProgressStore } from '../db/db';
-import { migrateFromLocalStorage } from './legacy-migration';
+import {
+  findOldProgressConflict, mergeProgress, nextChange, reviewAfterAnswer,
+  type OldProgressChoice, type OldProgressConflict, type Progress,
+} from '../domain/progress';
+import { createWordIdResolver, type WordIdResolver } from '../domain/word-id';
+import { VocabularyService } from '../services/vocabulary.service';
+import { getDb, LOCAL_PERSON, PROGRESS_STORES, readDevice, startNewDevice, writeProgress, type LingoflipDB } from '../db/db';
 
-export type FavoriteStore = 'favorites' | 'customFavorites';
+/** De quién es el avance. Hoy siempre es la persona sin cuenta de este equipo. */
+export const PERSON = new InjectionToken<string>('persona que estudia', { providedIn: 'root', factory: () => LOCAL_PERSON });
 
 /**
  * Dónde vive el progreso. Guarda solo el registro que cambió, leyéndolo de la base en la misma
@@ -13,73 +19,96 @@ export type FavoriteStore = 'favorites' | 'customFavorites';
  */
 @Injectable({ providedIn: 'root' })
 export class ProgressRepository {
-  async load(): Promise<ProgressSnapshot> {
-    const db = await getDb();
-    await migrateFromLocalStorage(db);
-    const [favorites, customFavorites, mistakes, wordStats, practiceDays] = await Promise.all([
-      db.getAll('favorites'),
-      db.getAll('customFavorites'),
-      db.getAll('mistakes'),
-      db.getAll('wordStats'),
-      db.getAll('practiceDays'),
+  private readonly person = inject(PERSON);
+  private readonly vocabularyService = inject(VocabularyService);
+  private resolver: WordIdResolver | null = null;
+
+  /** Solo hace falta para el avance antiguo, así que se prepara la primera vez que se usa. */
+  readonly resolveWordId: WordIdResolver = word => {
+    this.resolver ??= createWordIdResolver(this.vocabularyService.vocabulary());
+    return this.resolver(word);
+  };
+
+  async load(): Promise<Progress> {
+    const db = await this.open();
+    const [answers, days, reviews, savedWords] = await Promise.all([
+      db.getAll('answers'),
+      db.getAll('days'),
+      db.getAll('reviews'),
+      db.getAll('savedWords'),
     ]);
-    return { favorites, customFavorites, mistakes, wordStats, practiceDays };
+    return { answers, days, reviews, savedWords };
   }
 
   async recordAnswer(word: Word, correct: boolean, answeredAt: Date): Promise<void> {
-    const db = await getDb();
-    const tx = db.transaction(['wordStats', 'mistakes', 'practiceDays'], 'readwrite');
-    const statsStore = tx.objectStore('wordStats');
-    const mistakesStore = tx.objectStore('mistakes');
-    const daysStore = tx.objectStore('practiceDays');
+    const tx = (await this.open()).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
+    const device = await readDevice(tx);
     const day = dayKey(answeredAt);
-    const [stats, mistake, practiceDay] = await Promise.all([
-      statsStore.get(word.en),
-      mistakesStore.get(word.en),
-      daysStore.get(day),
+    const [answers, dayCount, review] = await Promise.all([
+      tx.objectStore('answers').get([word.id, device]),
+      tx.objectStore('days').get([day, device]),
+      tx.objectStore('reviews').get(word.id),
     ]);
-
     await Promise.all([
-      statsStore.put({
-        en: word.en,
-        correct: (stats?.correct ?? 0) + (correct ? 1 : 0),
-        incorrect: (stats?.incorrect ?? 0) + (correct ? 0 : 1),
+      tx.objectStore('answers').put({
+        id: word.id,
+        device,
+        correct: (answers?.correct ?? 0) + (correct ? 1 : 0),
+        incorrect: (answers?.incorrect ?? 0) + (correct ? 0 : 1),
       }),
-      correct
-        ? mistakesStore.delete(word.en)
-        : mistakesStore.put({ ...(mistake ?? word), count: (mistake?.count ?? 0) + 1 }),
-      daysStore.put(addAnswer(practiceDay, day, correct)),
+      tx.objectStore('days').put({ ...addAnswer(dayCount, day, correct), device }),
+      tx.objectStore('reviews').put(reviewAfterAnswer(review, word, correct, answeredAt.getTime())),
       tx.done,
     ]);
   }
 
-  async removeMistake(en: string): Promise<void> {
-    await (await getDb()).delete('mistakes', en);
+  async removeMistake(id: string): Promise<void> {
+    const tx = (await this.open()).transaction('reviews', 'readwrite');
+    const changedAt = nextChange(await tx.store.get(id), Date.now());
+    await Promise.all([tx.store.put({ id, word: null, count: 0, changedAt }), tx.done]);
   }
 
-  async saveFavorite(store: FavoriteStore, word: Word): Promise<void> {
-    await (await getDb()).put(store, word);
+  saveWord(word: Word): Promise<void> {
+    return this.markWord(word.id, word);
   }
 
-  async removeFavorite(store: FavoriteStore, en: string): Promise<void> {
-    await (await getDb()).delete(store, en);
+  removeSavedWord(id: string): Promise<void> {
+    return this.markWord(id, null);
   }
 
-  /** Todo o nada: si algo falla, la transacción se deshace y queda lo anterior. */
-  async replaceAll(snapshot: ProgressSnapshot): Promise<void> {
-    const db = await getDb();
-    const tx = db.transaction(PROGRESS_STORES, 'readwrite');
-    const replace = <S extends ProgressStore>(name: S, entries: LingoflipSchema[S]['value'][]) => {
-      const store = tx.objectStore(name);
-      return [store.clear(), ...entries.map(entry => store.put(entry))];
-    };
-    await Promise.all([
-      ...replace('favorites', snapshot.favorites),
-      ...replace('customFavorites', snapshot.customFavorites),
-      ...replace('mistakes', snapshot.mistakes),
-      ...replace('wordStats', snapshot.wordStats),
-      ...replace('practiceDays', snapshot.practiceDays),
-      tx.done,
+  /**
+   * Une una copia con lo que hay. Todo o nada: si algo falla, queda lo anterior.
+   * Si hace falta elegir un avance antiguo, no cambia nada y devuelve el conflicto.
+   */
+  async merge(theirs: Progress, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
+    const tx = (await this.open()).transaction([...PROGRESS_STORES, 'settings'], 'readwrite');
+    const [answers, days, reviews, savedWords] = await Promise.all([
+      tx.objectStore('answers').getAll(),
+      tx.objectStore('days').getAll(),
+      tx.objectStore('reviews').getAll(),
+      tx.objectStore('savedWords').getAll(),
     ]);
+    const mine: Progress = { answers, days, reviews, savedWords };
+    const conflict = choice ? null : findOldProgressConflict(mine, theirs);
+    if (!conflict) {
+      const merged = mergeProgress(mine, theirs, choice);
+      await Promise.all([
+        ...PROGRESS_STORES.map(store => tx.objectStore(store).clear()),
+        writeProgress(tx, merged),
+        startNewDevice(tx),
+      ]);
+    }
+    await tx.done;
+    return conflict;
+  }
+
+  private async markWord(id: string, word: Word | null): Promise<void> {
+    const tx = (await this.open()).transaction('savedWords', 'readwrite');
+    const changedAt = nextChange(await tx.store.get(id), Date.now());
+    await Promise.all([tx.store.put({ id, word, changedAt }), tx.done]);
+  }
+
+  private open(): Promise<LingoflipDB> {
+    return getDb(this.person, (legacy, sourceId) => convertLegacyProgress(legacy, this.resolveWordId, sourceId));
   }
 }

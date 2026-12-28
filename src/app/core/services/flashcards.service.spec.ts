@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ProgressRepository } from '../data/progress-repository';
+import { clearProgress } from '../db/testing';
 import { answerVariants, checkAnswer } from '../domain/answer-checker';
 import { LEVELS } from '../domain/level';
 import { STARTER_VERBS } from '../data/starter-verbs';
@@ -12,7 +12,7 @@ describe('FlashcardsService', () => {
   let storage: StorageService;
 
   beforeEach(async () => {
-    await new ProgressRepository().replaceAll({ favorites: [], customFavorites: [], mistakes: [], wordStats: [], practiceDays: [] });
+    await clearProgress();
     localStorage.clear();
     TestBed.resetTestingModule();
     cards = TestBed.inject(FlashcardsService);
@@ -73,7 +73,7 @@ describe('FlashcardsService', () => {
     expect(vocabulary().filter(w => !w.nivel || !LEVELS.includes(w.nivel))).toEqual([]));
 
   it('corregir un fallo no reinicia la ronda ni borra lo escrito', async () => {
-    for (const en of ['a', 'b', 'c']) await storage.recordAnswer({ en, es: en }, false);
+    for (const en of ['a', 'b', 'c']) await storage.recordAnswer({ id: en, en, es: en }, false);
     start({ words: () => storage.mistakes() });
     answerRight();
     cards.next();
@@ -85,13 +85,13 @@ describe('FlashcardsService', () => {
   });
 
   it('"No lo sé" enseña la respuesta y cuenta como fallo una sola vez', () => {
-    start({ words: () => [{ en: 'go', es: 'ir' }, { en: 'see', es: 'ver' }] });
+    start({ words: () => [{ id: 'go', en: 'go', es: 'ir' }, { id: 'see', en: 'see', es: 'ver' }] });
     const word = cards.currentWord()!;
     cards.giveUp();
     cards.giveUp();
     expect(cards.isFlipped()).toBe(true);
     expect(cards.result()).toBe('incorrect');
-    expect(storage.wordStats()[word.en]).toEqual({ correct: 0, incorrect: 1 });
+    expect(storage.wordStats()[word.id]).toEqual({ correct: 0, incorrect: 1 });
     expect(storage.mistakes().map(m => m.en)).toEqual([word.en]);
   });
 

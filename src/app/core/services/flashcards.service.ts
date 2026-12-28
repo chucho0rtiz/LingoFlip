@@ -104,7 +104,7 @@ export class FlashcardsService {
     const isEndless = length === 'endless';
     const words = pickSessionItems(
       pool,
-      ({ en }) => (stats[en]?.correct ?? 0) + (stats[en]?.incorrect ?? 0),
+      ({ id }) => (stats[id]?.correct ?? 0) + (stats[id]?.incorrect ?? 0),
       isEndless ? pool.length : length);
 
     this.cancelFlip();
@@ -174,8 +174,8 @@ export class FlashcardsService {
   }
 
   private pendingMistakes(words: Word[]): number[] {
-    const counts = new Map(this.storageService.mistakes().map(({ en, count }) => [en, count]));
-    return words.map(({ en }) => counts.get(en) ?? 0);
+    const counts = new Map(this.storageService.mistakes().map(({ id, count }) => [id, count]));
+    return words.map(({ id }) => counts.get(id) ?? 0);
   }
 
   private reveal(word: Word, correct: boolean, attempt: string, accentHint: string | null): void {

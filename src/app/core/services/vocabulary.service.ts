@@ -1,5 +1,6 @@
 import { Injectable, computed } from '@angular/core';
 import { Word, WordResult, SectionStats, CategoryStats } from '../models';
+import { officialWordId, type LegacyWord } from '../domain/word-id';
 import vocabularyData from '@/assets/vocabularyV7.json';
 
 interface SeccionRaw {
@@ -10,7 +11,7 @@ interface SeccionRaw {
 interface CategoriaRaw {
   nombre: string;
   titulo: string;
-  items: Word[];
+  items: (LegacyWord & { id?: string })[];
 }
 
 interface VocabularyRaw {
@@ -61,7 +62,7 @@ export class VocabularyService {
 
   readonly vocabulary = computed<Word[]>(() => {
     const data = vocabularyData as unknown as VocabularyRaw;
-    const map = new Map<string, Word[]>();
+    const map = new Map<string, CategoriaRaw['items']>();
     for (const sec of data.secciones) {
       for (const cat of sec.categorias) {
         map.set(cat.nombre, cat.items);
@@ -73,7 +74,7 @@ export class VocabularyService {
         console.warn(`VocabularyService: missing category "${nombre}" in vocabularyV7.json`);
         return [];
       }
-      return items.map(w => ({ ...w, category }));
+      return items.map(w => ({ ...w, id: officialWordId(w), category }));
     });
   });
 
@@ -120,7 +121,7 @@ export class VocabularyService {
         let catStudied = 0;
 
         for (const w of catWords) {
-          const stats = wordStats[w.en];
+          const stats = wordStats[w.id];
           if (stats) {
             catCorrect += stats.correct;
             catIncorrect += stats.incorrect;

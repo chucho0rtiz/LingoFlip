@@ -4,16 +4,10 @@ import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Search, Plus, Star, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-angular';
 import { AddWordFormComponent } from './add-word-form.component';
-import type { FavoriteStore } from '@app/core/data/progress-repository';
 import { StorageService } from '@app/core/services/storage.service';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { TtsService } from '@app/core/services/tts.service';
 import { Word } from '@app/core/models';
-
-interface RemovedWord {
-  store: FavoriteStore;
-  word: Word;
-}
 
 const UNDO_MS = 10_000;
 
@@ -104,7 +98,7 @@ const UNDO_MS = 10_000;
             }
             @if (searchExisting().trim() && searchResults().length > 0) {
               <div class="absolute z-20 left-0 right-0 mt-1 bg-white border border-blue-50 rounded-xl shadow-lg overflow-hidden dark:bg-slate-800 dark:border-slate-700">
-                @for (word of searchResults(); track word.en) {
+                @for (word of searchResults(); track word) {
                   <button
                     (mousedown)="selectFromVocab(word)"
                     class="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-blue-50 transition-colors dark:hover:bg-slate-700"
@@ -259,10 +253,10 @@ const UNDO_MS = 10_000;
         }
       }
       <div role="status">
-        @if (removed(); as last) {
+        @if (removed(); as word) {
           <div class="fixed bottom-6 inset-x-4 z-50 mx-auto max-w-sm flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-2xl">
-            <span class="break-words min-w-0">Quitaste "{{ last.word.en }}"</span>
-            <button type="button" (click)="undoRemove(last)" class="min-h-11 px-3 underline shrink-0">Deshacer</button>
+            <span class="break-words min-w-0">Quitaste "{{ word.en }}"</span>
+            <button type="button" (click)="undoRemove(word)" class="min-h-11 px-3 underline shrink-0">Deshacer</button>
           </div>
         }
       </div>
@@ -302,7 +296,7 @@ export class FavoritesComponent {
     });
   }
 
-  protected readonly removed = signal<RemovedWord | null>(null);
+  protected readonly removed = signal<Word | null>(null);
   private undoTimer: ReturnType<typeof setTimeout> | null = null;
 
   toastMessage = signal<string | null>(null);
@@ -398,16 +392,15 @@ export class FavoritesComponent {
   }
 
   remove(word: Word): void {
-    const store = this.storageService.customFavorites().includes(word) ? 'customFavorites' : 'favorites';
-    void this.storageService.removeFavoriteFrom(store, word.en);
+    void this.storageService.removeSavedWord(word);
     if (this.undoTimer) clearTimeout(this.undoTimer);
-    this.removed.set({ store, word });
+    this.removed.set(word);
     this.undoTimer = setTimeout(() => this.removed.set(null), UNDO_MS);
   }
 
-  undoRemove({ store, word }: RemovedWord): void {
+  undoRemove(word: Word): void {
     this.removed.set(null);
-    void this.storageService.restoreFavorite(store, word);
+    void this.storageService.saveWord(word);
   }
 
   startPractice(): void {

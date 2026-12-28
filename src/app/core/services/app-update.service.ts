@@ -18,7 +18,7 @@ export class AppUpdateService {
     this.updates.unrecoverable.subscribe(() => this._isReady.set(true));
     // Una aplicación instalada puede pasar días abierta en segundo plano.
     this.document.addEventListener('visibilitychange', () => {
-      if (this.document.visibilityState === 'visible') this.check();
+      if (this.document.visibilityState === 'visible') void this.check();
     });
   }
 
@@ -30,8 +30,12 @@ export class AppUpdateService {
     this._isReady.set(false);
   }
 
-  private check(): void {
-    // Sin internet la consulta falla y no hay nada que avisar.
-    this.updates.checkForUpdate().catch(() => undefined);
+  private async check(): Promise<void> {
+    try {
+      // `versionUpdates` no avisa en la primera visita, cuando la página se abrió antes que el service worker.
+      if (await this.updates.checkForUpdate()) this._isReady.set(true);
+    } catch {
+      // Sin internet la consulta falla y no hay nada que avisar.
+    }
   }
 }

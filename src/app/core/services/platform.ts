@@ -10,6 +10,10 @@ export function isInstalledApp(): boolean {
   return isIosStandalone || window.matchMedia?.('(display-mode: standalone)').matches === true;
 }
 
+export function isAndroid(): boolean {
+  return /Android/.test(navigator.userAgent);
+}
+
 export function isIos(): boolean {
   // El iPad se presenta como Mac, pero con pantalla táctil.
   return /iPhone|iPad|iPod/.test(navigator.userAgent)

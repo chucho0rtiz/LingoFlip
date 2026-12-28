@@ -9,6 +9,7 @@ import { AudioLibraryService } from '@app/core/services/audio-library.service';
 import { countRecentDays } from '@app/core/domain/practice-days';
 import { AudioPanelComponent } from '@app/shared/components/audio-panel/audio-panel.component';
 import { InstallPanelComponent } from '@app/shared/components/install-panel/install-panel.component';
+import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
 import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
 import { LevelProgressComponent } from '@app/shared/components/level-progress/level-progress.component';
 import { RoundLengthSelectComponent } from '@app/shared/components/round-length-select/round-length-select.component';
@@ -50,7 +51,7 @@ const SECTION_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, AudioPanelComponent, InstallPanelComponent, BackupPanelComponent, LevelProgressComponent, RoundLengthSelectComponent],
+  imports: [CommonModule, LucideAngularModule, AudioPanelComponent, InstallPanelComponent, OfflineStatusComponent, BackupPanelComponent, LevelProgressComponent, RoundLengthSelectComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
@@ -233,6 +234,7 @@ const SECTION_COLORS: Record<string, string> = {
         }
       </div>
 
+      <app-offline-status />
       <app-install-panel />
 
       <section aria-labelledby="audio-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">

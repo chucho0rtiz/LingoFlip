@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { isInstalledApp, isIos, isNativeApp } from './platform';
+import { isAndroid, isInstalledApp, isIos, isNativeApp } from './platform';
 
 /** Evento de Chrome y Edge que aún no está en los tipos de TypeScript. */
 interface BeforeInstallPromptEvent extends Event {
@@ -7,14 +7,18 @@ interface BeforeInstallPromptEvent extends Event {
   readonly userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-type InstallOption = 'button' | 'ios-steps' | 'none';
+type InstallOption = 'button' | 'ios-steps' | 'android-wait' | 'none';
 
 @Injectable({ providedIn: 'root' })
 export class InstallService {
   private readonly prompt = signal<BeforeInstallPromptEvent | null>(null);
   private readonly isInstalled = signal(isNativeApp() || isInstalledApp());
 
+  /** Android crea la aplicación por su cuenta después de aceptar, y puede no terminar sin avisar a la página. */
+  private readonly isAndroidInstalling = signal(false);
+
   readonly option = computed<InstallOption>(() => {
+    if (this.isAndroidInstalling()) return 'android-wait';
     if (this.isInstalled()) return 'none';
     if (this.prompt()) return 'button';
     return isIos() ? 'ios-steps' : 'none';
@@ -34,5 +38,7 @@ export class InstallService {
     // El navegador solo deja usar cada aviso una vez.
     this.prompt.set(null);
     await prompt.prompt();
+    const { outcome } = await prompt.userChoice;
+    if (outcome === 'accepted' && isAndroid()) this.isAndroidInstalling.set(true);
   }
 }

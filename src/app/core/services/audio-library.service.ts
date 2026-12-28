@@ -136,7 +136,8 @@ function cacheUrl(key: string): string {
 }
 
 async function fetchAudio(key: string): Promise<Blob> {
-  const response = await fetch(`audio/${TTS_AUDIO_INDEX[key]}.mp3`);
+  // Con ngsw-bypass la descarga no retrasa el guardado de la aplicación, que espera a que no haya peticiones.
+  const response = await fetch(`audio/${TTS_AUDIO_INDEX[key]}.mp3?ngsw-bypass`);
   const type = response.headers.get('content-type') ?? '';
   // El servidor contesta con la página de inicio cuando un archivo no existe.
   if (!response.ok || type.includes('text/html')) throw new Error(`Audio no disponible: ${key}`);

@@ -4,6 +4,7 @@ export type PracticeMode = 'en-es' | 'es-en' | 'mixed';
 
 export type View = 
   | 'dashboard'
+  | 'profile'
   | 'starter-practice'
   | 'practice-all'
   | 'grammar-rules'

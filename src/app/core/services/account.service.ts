@@ -30,6 +30,8 @@ export class AccountService {
 
   readonly isAvailable = this.openCloud !== null;
   readonly state = this._state.asReadonly();
+  /** Cómo se llama la página de la cuenta en los menús. */
+  readonly profileLabel = this.isAvailable && this.person === LOCAL_PERSON ? 'Iniciar sesión' : 'Mi perfil';
 
   /** Se llama antes de mostrar el botón de entrar: abrir la ventana de Google exige no esperar tras el toque. */
   async load(): Promise<void> {

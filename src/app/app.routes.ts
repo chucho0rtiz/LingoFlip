@@ -5,7 +5,11 @@ export const routes: Routes = [
     path: '', 
     loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) 
   },
-  
+  {
+    path: 'profile',
+    loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfileComponent)
+  },
+
   // Practice routes (specialized modes)
   { 
     path: 'practice/verbs/irregular/past', 

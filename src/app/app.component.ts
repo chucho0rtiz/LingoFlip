@@ -11,6 +11,7 @@ import { MistakesColumnComponent } from './shared/components/mistakes-column/mis
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { FlashcardsService } from './core/services/flashcards.service';
 import { StorageService } from './core/services/storage.service';
+import { AccountService } from './core/services/account.service';
 import { PersonService } from './core/services/person.service';
 import { SyncService } from './core/services/sync.service';
 import { InstallService } from './core/services/install.service';
@@ -28,6 +29,9 @@ import { View, PracticeMode } from './core/models';
         [isSidebarOpen]="isSidebarOpen()" 
         (toggleSidebar)="toggleSidebar()" 
         [currentView]="currentView()"
+        [needsAttention]="syncService.needsAttention()"
+        [profileLabel]="profileLabel"
+        (openProfile)="onViewChange('profile')"
         [isDarkMode]="storageService.isDarkMode()"
         (toggleTheme)="storageService.toggleTheme()" />
       
@@ -38,6 +42,8 @@ import { View, PracticeMode } from './core/models';
           [mistakesList]="flashcardsService.mistakesList()" 
           [generalMistakes]="storageService.mistakes()" 
           [isOpen]="isSidebarOpen()" 
+          [profileLabel]="profileLabel"
+          [needsAttention]="syncService.needsAttention()"
           [currentView]="currentView()" 
           [practiceMode]="flashcardsService.practiceMode()" 
           (onViewChange)="onViewChange($event)" 
@@ -51,7 +57,7 @@ import { View, PracticeMode } from './core/models';
         
         @if (isSidebarOpen()) {
           <div 
-            class="fixed inset-0 bg-blue-900/10 backdrop-blur-[2px] z-30 dark:bg-black/40" 
+            class="desk:hidden fixed inset-0 bg-blue-900/10 backdrop-blur-[2px] z-30 dark:bg-black/40" 
             (click)="closeSidebar()">
           </div>
         }
@@ -94,6 +100,7 @@ import { View, PracticeMode } from './core/models';
 export class AppComponent {
   private static readonly ROUTE_CONFIG: Record<View, { path: string; label: string }> = {
     'dashboard': { path: '', label: 'DASHBOARD' },
+    'profile': { path: 'profile', label: 'CUENTA Y OPCIONES' },
     'starter-practice': { path: 'practice/starter', label: 'PRACTICAR AHORA' },
     'practice-all': { path: 'practice/all', label: 'PRACTICA GENERAL' },
     'verbs-regular-practice': { path: 'practice/verbs/regular', label: 'VERBOS REGULARES / PRACTICA' },
@@ -180,6 +187,8 @@ export class AppComponent {
 
   flashcardsService = inject(FlashcardsService);
   storageService = inject(StorageService);
+  protected readonly syncService = inject(SyncService);
+  protected readonly profileLabel = inject(AccountService).profileLabel;
   router = inject(Router);
   X = X;
 
@@ -191,6 +200,7 @@ export class AppComponent {
   showMistakesColumn = computed(() => {
     const view = this.currentView();
     return view !== 'dashboard' &&
+           view !== 'profile' &&
            !view.includes('mistakes') && 
            view !== 'grammar-rules' &&
            view !== 'favorites' &&
@@ -208,7 +218,7 @@ export class AppComponent {
     inject(InstallService);
     // Si otra pestaña cambia de persona, esta también debe cambiar.
     inject(PersonService);
-    inject(SyncService).start();
+    this.syncService.start();
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),

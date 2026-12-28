@@ -18,7 +18,7 @@ const CHECK_HINT = 'Para comprobarla, ábrela con "Recuperar una copia": verás 
   selector: 'app-backup-panel',
   standalone: true,
   template: `
-    <section aria-labelledby="backup-title" class="mb-12 p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
+    <section aria-labelledby="backup-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
       <h2 id="backup-title" class="text-sm font-black text-slate-800 dark:text-slate-200">Copia de tu progreso</h2>
       <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
         Guarda una copia fuera de aquí para no perderlo o para unirlo con el de otro equipo.

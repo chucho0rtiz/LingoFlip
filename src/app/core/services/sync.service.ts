@@ -1,4 +1,4 @@
-import { DestroyRef, Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { DestroyRef, Injectable, effect, computed, inject, signal, untracked } from '@angular/core';
 import { CLOUD, CloudError, type CloudFailure } from '../cloud/cloud';
 import { PERSON, ProgressRepository } from '../data/progress-repository';
 import { LOCAL_PERSON } from '../db/db';
@@ -28,6 +28,11 @@ export class SyncService {
   private isStarted = false;
 
   readonly state = this._state.asReadonly();
+  /** La sincronización está parada hasta que la persona haga algo en su perfil. */
+  readonly needsAttention = computed(() => {
+    const state = this._state();
+    return state.kind === 'conflict' || (state.kind === 'failed' && ['signed-out', 'denied'].includes(state.reason));
+  });
   readonly hasAccount = this.openCloud !== null && this.person !== LOCAL_PERSON;
 
   constructor() {

@@ -47,6 +47,11 @@ describe('cuenta y sincronización', () => {
     }
   });
 
+  it('el menú dice «Iniciar sesión» hasta que se entra', async () => {
+    expect((await open(LOCAL_PERSON)).account.profileLabel).toBe('Iniciar sesión');
+    expect((await open('ana')).account.profileLabel).toBe('Mi perfil');
+  });
+
   it('sin cuenta no se envía nada', async () => {
     const { storage, sync } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);

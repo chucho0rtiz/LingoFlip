@@ -5,13 +5,8 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { StorageService } from '@app/core/services/storage.service';
-import { AudioLibraryService } from '@app/core/services/audio-library.service';
 import { countRecentDays } from '@app/core/domain/practice-days';
-import { AudioPanelComponent } from '@app/shared/components/audio-panel/audio-panel.component';
-import { InstallPanelComponent } from '@app/shared/components/install-panel/install-panel.component';
 import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
-import { AccountPanelComponent } from '@app/shared/components/account-panel/account-panel.component';
-import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
 import { LevelProgressComponent } from '@app/shared/components/level-progress/level-progress.component';
 import { RoundLengthSelectComponent } from '@app/shared/components/round-length-select/round-length-select.component';
 import { SectionStats, CategoryStats } from '@app/core/models';
@@ -52,7 +47,7 @@ const SECTION_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, AudioPanelComponent, InstallPanelComponent, OfflineStatusComponent, AccountPanelComponent, BackupPanelComponent, LevelProgressComponent, RoundLengthSelectComponent],
+  imports: [CommonModule, LucideAngularModule, OfflineStatusComponent, LevelProgressComponent, RoundLengthSelectComponent],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
@@ -151,6 +146,8 @@ const SECTION_COLORS: Record<string, string> = {
         </div>
       </div>
 
+      <app-offline-status [onlyWhilePreparing]="true" />
+
       <app-level-progress />
 
       <div class="flex flex-col gap-2 pb-12">
@@ -235,19 +232,6 @@ const SECTION_COLORS: Record<string, string> = {
         }
       </div>
 
-      <app-offline-status />
-      <app-install-panel />
-
-      <section aria-labelledby="audio-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
-        <h2 id="audio-title" class="text-sm font-black text-slate-800 dark:text-slate-200">Pronunciación sin internet</h2>
-        <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-300">
-          Lo que escuchas se guarda solo. También puedes guardarlo todo de una vez, mejor con wifi.
-        </p>
-        <app-audio-panel label="Guardar todo el audio" [texts]="allAudioTexts" [canDelete]="true" />
-      </section>
-
-      <app-account-panel />
-      <app-backup-panel />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -257,7 +241,6 @@ export class DashboardComponent {
   private storageService = inject(StorageService);
   private router = inject(Router);
 
-  protected readonly allAudioTexts = inject(AudioLibraryService).allTexts;
   protected readonly practicedDays = computed(() => this.storageService.practiceDays().length);
   protected readonly recentDays = computed(() =>
     countRecentDays(this.storageService.practiceDays(), new Date(), 7));

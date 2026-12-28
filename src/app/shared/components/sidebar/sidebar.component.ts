@@ -7,7 +7,7 @@ import {
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
   Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star,
-  X
+  UserRound, X
 } from 'lucide-angular';
 import { NavItemComponent } from './nav-item.component';
 
@@ -33,15 +33,15 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
   standalone: true,
   imports: [CommonModule, LucideAngularModule, NavItemComponent],
   template: `
-    <aside class="fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-200 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
+    <aside class="desk:static desk:translate-x-0 desk:w-64 fixed inset-y-0 left-0 w-[290px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-40 h-full overflow-hidden transition-transform duration-200 safe-area-top safe-area-bottom dark:bg-slate-900 dark:border-slate-700"
          [class.translate-x-0]="isOpen()"
          [class.-translate-x-full]="!isOpen()">
-      <div class="flex items-center justify-between p-3 pb-0 shrink-0">
+      <div class="flex items-center justify-between p-3 pb-0 desk:pb-2 shrink-0">
         <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] dark:text-slate-500">Modo de Práctica</span>
         <button
           (click)="closeSidebar()"
           aria-label="Cerrar menú"
-          class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600 transition-colors dark:hover:bg-slate-700 dark:hover:text-slate-300"
+          class="desk:hidden p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600 transition-colors dark:hover:bg-slate-700 dark:hover:text-slate-300"
         >
           <lucide-icon [img]="XIcon" class="w-4 h-4" />
         </button>
@@ -159,6 +159,17 @@ function isNavGroup(item: NavItemConfig | NavGroupConfig): item is NavGroupConfi
             </div>
           }
         }
+        <div class="desk:hidden relative mt-1">
+          <app-nav-item
+            view="profile"
+            [icon]="UserRound"
+            [label]="profileLabel()"
+            [active]="currentView() === 'profile'"
+            (viewChange)="onViewChange.emit($event)" />
+          @if (needsAttention()) {
+            <span class="absolute top-1/2 right-4 -translate-y-1/2 px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold pointer-events-none">Revisar</span>
+          }
+        </div>
       </div>
 
     </aside>
@@ -169,6 +180,8 @@ export class SidebarComponent {
   mistakesList = input.required<Word[]>();
   generalMistakes = input.required<GeneralMistake[]>();
   isOpen = input.required<boolean>();
+  needsAttention = input(false);
+  profileLabel = input.required<string>();
   currentView = input.required<View>();
   practiceMode = input.required<PracticeMode>();
 
@@ -184,6 +197,7 @@ export class SidebarComponent {
   protected readonly ChevronRight = ChevronRight;
 
   protected readonly XIcon = X;
+  protected readonly UserRound = UserRound;
 
   protected readonly topItems = computed(() =>
     this.navItems.filter(item => !isNavGroup(item) || !this.isMistakesGroup(item))

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import type { CloudFailure, CloudUser } from '@app/core/cloud/cloud';
 import { serializeBackup } from '@app/core/domain/backup';
@@ -24,7 +24,7 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   standalone: true,
   imports: [DatePipe],
   template: `
-    @if (isVisible()) {
+    @if (account.isAvailable) {
       <section aria-labelledby="account-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
         <h2 id="account-title" class="text-sm font-black text-slate-800 dark:text-slate-200">Tu cuenta</h2>
         @let current = state();
@@ -134,9 +134,6 @@ export class AccountPanelComponent {
   protected readonly isBusy = signal(false);
   protected readonly isConfirmingDelete = signal(false);
   protected readonly message = signal('');
-  /** Se ofrece cuando ya hay algo que valga la pena guardar, no al llegar. */
-  protected readonly isVisible = computed(() => this.account.isAvailable
-    && (this.sync.hasAccount || this.state().kind === 'found-progress' || this.storage.practiceDays().length > 0));
 
   constructor() {
     void this.account.load();

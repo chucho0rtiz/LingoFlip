@@ -8,7 +8,7 @@ import { Word } from '@app/core/models';
   standalone: true,
   imports: [LucideAngularModule],
   template: `
-    <div class="hidden min-[650px]:flex w-64 xl:w-72 bg-white border-r border-slate-200 flex-col shrink-0 h-full overflow-hidden dark:bg-slate-900 dark:border-slate-700">
+    <div class="hidden min-[650px]:flex desk:max-lg:!hidden w-64 xl:w-72 bg-white border-r border-slate-200 flex-col shrink-0 h-full overflow-hidden dark:bg-slate-900 dark:border-slate-700">
       <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-10 dark:bg-slate-900/80 dark:border-slate-700">
         <span class="text-[10px] font-black text-rose-600 uppercase tracking-[0.2em] flex items-center gap-2 dark:text-rose-400">
           <lucide-icon [img]="AlertCircle" class="w-3 h-3" />

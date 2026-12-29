@@ -230,7 +230,7 @@ export class AccountPanelComponent {
     const range = ageRangeOf(age);
     if (range) return this.run(() => action(range));
     void this.account.countUnderage();
-    this.message.set('Por ahora no podemos crear tu cuenta, pero puedes practicar todo sin ella. Tu progreso se guarda en este equipo.');
+    this.message.set('¡Ya puedes practicar! Las cuentas son desde los 18 años, pero no necesitas una: tienes todas las palabras y tu progreso se guarda en este equipo.');
   }
 
   private async run(action: () => Promise<CloudFailure | null>): Promise<void> {

@@ -31,7 +31,8 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       <p>Solo guardamos información de personas de 18 años en adelante. Los menores pueden practicar sin cuenta, y su progreso se queda en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
 
       <h2>Para qué se usa</h2>
-      <p>Para que entres y tengas el mismo progreso en todos tus equipos. El rango de edad sirve para saber a qué público le interesa LingoFlip. No se vende, no se usa para publicidad ni para entrenar inteligencia artificial.</p>
+      <p>Para que entres y tengas el mismo progreso en todos tus equipos. El rango de edad sirve para saber a qué público le interesa LingoFlip. Tus datos no se venden ni se usan para entrenar inteligencia artificial.</p>
+      <p>Hoy LingoFlip no tiene publicidad. Si más adelante la tiene, este aviso lo explicará y te pediremos aceptarlo de nuevo.</p>
 
       <h2>Dónde está y quién puede verlo</h2>
       <ul>

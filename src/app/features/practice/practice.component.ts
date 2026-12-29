@@ -7,9 +7,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FlashcardComponent } from '../../shared/components/flashcard/flashcard.component';
 import { InputAreaComponent } from '../../shared/components/input-area/input-area.component';
 import { SessionCompleteComponent } from '../../shared/components/session-complete/session-complete.component';
+import { WordExampleComponent } from '../../shared/components/word-example/word-example.component';
 import { RoundLengthSelectComponent } from '../../shared/components/round-length-select/round-length-select.component';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
+import { WordExamplesService } from '../../core/services/word-examples.service';
 import { findLevelTopic } from '../../core/data/level-sections';
 import { STARTER_VERBS } from '../../core/data/starter-verbs';
 import { Word } from '../../core/models';
@@ -17,7 +19,7 @@ import { Word } from '../../core/models';
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [CommonModule, RoundLengthSelectComponent, FlashcardComponent, InputAreaComponent, SessionCompleteComponent],
+  imports: [CommonModule, RoundLengthSelectComponent, FlashcardComponent, InputAreaComponent, SessionCompleteComponent, WordExampleComponent],
   template: `
     @if (isFinished()) {
       <app-session-complete
@@ -30,7 +32,7 @@ import { Word } from '../../core/models';
         (restart)="flashcardsService.restart()"
       />
     } @else if (currentWord(); as word) {
-      <div class="flex flex-col items-center justify-center gap-5 w-full pt-2">
+      <div class="flex flex-col items-center justify-center gap-3 md:gap-5 w-full pt-2">
         <div class="text-center">
           <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">{{ pageTitle() }}</h2>
           <p class="text-[10px] font-bold text-blue-400 mt-1 dark:text-blue-500">{{ pageDescription() }}</p>
@@ -62,6 +64,10 @@ import { Word } from '../../core/models';
             [accentHint]="accentHint()"
           />
         </div>
+
+        @if (isFlipped() && example(); as phrase) {
+          <app-word-example class="w-full max-w-[420px]" [example]="phrase" />
+        }
         
         <div class="w-full max-w-[420px]">
           <app-input-area
@@ -104,10 +110,12 @@ export class PracticeComponent {
   flashcardsService = inject(FlashcardsService);
   vocabularyService = inject(VocabularyService);
   router = inject(Router);
+  private readonly examples = inject(WordExamplesService);
   route = inject(ActivatedRoute);
 
   currentWord = this.flashcardsService.currentWord;
   wordOnBack = this.flashcardsService.wordOnBack;
+  readonly example = computed(() => this.examples.of(this.wordOnBack()));
   frontField = this.flashcardsService.frontField;
   backField = this.flashcardsService.backField;
   isFlipped = this.flashcardsService.isFlipped;

@@ -7,7 +7,7 @@ import { TtsService } from '@app/core/services/tts.service';
   selector: 'app-flashcard',
   standalone: true,
   template: `
-    <div class="relative h-64 md:h-80 w-full max-w-[420px] [perspective:2000px] shrink-0">
+    <div class="relative h-56 md:h-72 w-full max-w-[420px] [perspective:2000px] shrink-0">
       <div class="relative w-full h-full [transform-style:preserve-3d] cursor-default will-change-transform"
            [style.transform]="isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)'"
            [style.transition]="'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)'">
@@ -118,7 +118,7 @@ import { TtsService } from '@app/core/services/tts.service';
               </div>
             </div>
           }
-          <div class="mt-4 md:mt-8 bg-white/10 px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-white/20 text-[10px] md:text-xs font-bold uppercase tracking-widest"
+          <div class="mt-2 md:mt-6 bg-white/10 px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-white/20 text-[10px] md:text-xs font-bold uppercase tracking-widest"
                [style.opacity]="isFlipped() ? 1 : 0"
                [style.transform]="isFlipped() ? 'translateY(0)' : 'translateY(10px)'"
                style="transition: opacity 0.3s, transform 0.3s">

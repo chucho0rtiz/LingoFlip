@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { TTS_AUDIO_INDEX } from './tts-audio-index';
+import { TTS_AUDIO_INDEX, TTS_AUDIO_VERSION } from './tts-audio-index';
 
 export interface AudioDownload {
   done: number;
@@ -8,6 +8,8 @@ export interface AudioDownload {
 
 export type AudioDownloadResult = 'complete' | 'incomplete' | 'stopped' | 'no-space';
 
+/** Sitio aparte solo para los audios; se publica desde `audio-site/`. */
+const AUDIO_SITE = 'https://lingoflip-audio.jesusstivenortiz.workers.dev';
 const CACHE_NAME = 'lingoflip-audio-v1';
 const PARALLEL_DOWNLOADS = 6;
 /** Tras tantos fallos seguidos no hay conexión: insistir con miles de archivos no sirve. */
@@ -137,9 +139,9 @@ function cacheUrl(key: string): string {
 
 async function fetchAudio(key: string): Promise<Blob> {
   // Con ngsw-bypass la descarga no retrasa el guardado de la aplicación, que espera a que no haya peticiones.
-  const response = await fetch(`audio/${TTS_AUDIO_INDEX[key]}.mp3?ngsw-bypass`);
+  const response = await fetch(`${AUDIO_SITE}/${TTS_AUDIO_VERSION}/${TTS_AUDIO_INDEX[key]}.mp3?ngsw-bypass`);
   const type = response.headers.get('content-type') ?? '';
-  // El servidor contesta con la página de inicio cuando un archivo no existe.
+  // Una red con pantalla de acceso contesta con una página en vez del audio.
   if (!response.ok || type.includes('text/html')) throw new Error(`Audio no disponible: ${key}`);
   return new Blob([await response.arrayBuffer()], { type: 'audio/mpeg' });
 }

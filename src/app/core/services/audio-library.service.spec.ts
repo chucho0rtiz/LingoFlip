@@ -49,6 +49,11 @@ describe('AudioLibraryService', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('pide el audio al sitio de audios, en la carpeta de su versión', async () => {
+    await open().get('water');
+    expect(fetchMock.mock.calls[0][0]).toMatch(/^https:\/\/lingoflip-audio\.[^/]+\/v\d+\/\d+\.mp3\?ngsw-bypass$/);
+  });
+
   it('sin internet y sin guardar no devuelve nada', async () => {
     fetchMock.mockRejectedValue(new TypeError('sin internet'));
     expect(await open().get('water')).toBeNull();

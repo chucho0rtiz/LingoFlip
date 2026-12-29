@@ -5,9 +5,10 @@ import {
   type Auth, type User,
 } from 'firebase/auth';
 import {
-  connectFirestoreEmulator, doc, getDoc, getFirestore, runTransaction, serverTimestamp,
+  connectFirestoreEmulator, doc, getDoc, getFirestore, runTransaction, serverTimestamp, setDoc,
   type DocumentReference, type Firestore,
 } from 'firebase/firestore/lite';
+import { PRIVACY_NOTICE_VERSION } from '../domain/privacy-notice';
 import type { Progress } from '../domain/progress';
 import { parseShards, serializeShards, SHARD_COUNT } from '../domain/progress-shards';
 import { CloudError, type Cloud, type CloudFailure, type CloudUser } from './cloud';
@@ -66,6 +67,14 @@ class FirebaseCloud implements Cloud {
     });
   }
 
+  acceptNotice(): Promise<void> {
+    return translateErrors(async () => {
+      const user = this.auth.currentUser;
+      if (!user) throw new CloudError('signed-out');
+      await setDoc(this.consent(user.uid), { version: PRIVACY_NOTICE_VERSION, isAdult: true, acceptedAt: serverTimestamp() });
+    });
+  }
+
   signOut(): Promise<void> {
     return translateErrors(() => signOut(this.auth));
   }
@@ -78,6 +87,8 @@ class FirebaseCloud implements Cloud {
       await runTransaction(this.db, async transaction => {
         const saved = (await Promise.all(shards.map(shard => transaction.get(shard))))
           .map(snapshot => snapshot.exists() ? String(snapshot.get('data')) : null);
+        const accepted = (await transaction.get(this.consent(userId))).get('version') ?? 0;
+        if (accepted < PRIVACY_NOTICE_VERSION) throw new CloudError('consent');
         const merged = merge(parseShards(saved.filter(text => text !== null)));
         if (!merged) return;
         serializeShards(merged).forEach((data, index) => {
@@ -94,11 +105,16 @@ class FirebaseCloud implements Cloud {
       await reauthenticateWithPopup(user, createGoogleProvider(), browserPopupRedirectResolver);
       await runTransaction(this.db, async transaction => {
         for (const shard of this.shards(user.uid)) transaction.delete(shard);
+        transaction.delete(this.consent(user.uid));
         // Sin esta marca, otro equipo que siga dentro volvería a subir lo borrado.
         transaction.set(doc(this.db, 'people', user.uid), { deletedAt: serverTimestamp() });
       });
       await deleteUser(user);
     });
+  }
+
+  private consent(userId: string): DocumentReference {
+    return doc(this.db, 'people', userId, 'consent', 'privacy');
   }
 
   private shards(userId: string): DocumentReference[] {

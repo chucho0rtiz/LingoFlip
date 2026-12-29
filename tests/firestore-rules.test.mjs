@@ -8,6 +8,8 @@ let env;
 const as = (uid, email = `${uid}@example.com`, verified = true) =>
   env.authenticatedContext(uid, { email, email_verified: verified }).firestore();
 const shard = (db, person, id = '0') => doc(db, 'people', person, 'progress', id);
+const consent = (db, person) => doc(db, 'people', person, 'consent', 'privacy');
+const acceptance = (extra = {}) => ({ version: 1, isAdult: true, acceptedAt: serverTimestamp(), ...extra });
 const content = (extra = {}) => ({ data: '{}', updatedAt: serverTimestamp(), ...extra });
 
 before(async () => {
@@ -19,7 +21,8 @@ before(async () => {
 beforeEach(async () => {
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async context => {
-    for (const name of ['ana', 'luis']) await setDoc(doc(context.firestore(), 'invited', `${name}@example.com`), {});
+    for (const name of ['ana', 'luis', 'sara']) await setDoc(doc(context.firestore(), 'invited', `${name}@example.com`), {});
+    for (const name of ['ana', 'luis', 'eva']) await setDoc(consent(context.firestore(), name), { version: 1 });
   });
 });
 after(() => env.cleanup());
@@ -30,6 +33,22 @@ test('una persona invitada lee y guarda lo suyo, las ocho partes a la vez', asyn
   const batch = writeBatch(db);
   for (let i = 0; i < 8; i++) batch.set(shard(db, 'ana', String(i)), content());
   await assertSucceeds(batch.commit());
+});
+
+test('sin aceptar el aviso no se guarda avance', async () => {
+  const db = as('sara');
+  await assertFails(setDoc(shard(db, 'sara'), content()));
+  for (const wrong of [{ isAdult: false }, { version: 0 }, { version: 'x' }, { acceptedAt: new Date(0) }, { otro: 1 }]) {
+    await assertFails(setDoc(consent(db, 'sara'), acceptance(wrong)));
+  }
+  await assertSucceeds(setDoc(consent(db, 'sara'), acceptance()));
+  await assertSucceeds(setDoc(shard(db, 'sara'), content()));
+});
+
+test('nadie acepta por otra persona, ni sin invitación', async () => {
+  await assertFails(setDoc(consent(as('luis'), 'sara'), acceptance()));
+  await assertFails(getDoc(consent(as('luis'), 'ana')));
+  await assertFails(setDoc(consent(as('eva'), 'eva'), acceptance()));
 });
 
 test('nadie ve, cambia ni borra lo ajeno', async () => {
@@ -75,6 +94,7 @@ test('tras borrar la cuenta, otro equipo no puede volver a subir el avance', asy
   await assertSucceeds(batch.commit());
   await assertFails(setDoc(shard(db, 'ana'), content()));
   await assertFails(deleteDoc(doc(db, 'people', 'ana')));
+  await assertFails(setDoc(consent(db, 'ana'), acceptance()));
 });
 
 test('solo se guarda lo previsto, y con un tamaño máximo', async () => {

@@ -47,14 +47,26 @@ export class AccountService {
     }
   }
 
-  /** Devuelve por qué no se pudo, o null si salió bien. */
-  signIn(): Promise<CloudFailure | null> {
+  /**
+   * Devuelve por qué no se pudo, o null si salió bien.
+   * `acceptsNotice` es lo que la persona marcó antes de entrar; sin eso, se le pide antes de sincronizar.
+   */
+  signIn(acceptsNotice: boolean): Promise<CloudFailure | null> {
     return this.attempt(async () => {
-      const user = await (await this.openCloud!()).signIn();
+      const cloud = await this.openCloud!();
+      const user = await cloud.signIn();
+      if (acceptsNotice) await cloud.acceptNotice();
       const progress = await this.repository.load(LOCAL_PERSON);
       const hasLocalProgress = PROGRESS_STORES.some(store => progress[store].length > 0);
       if (this.person === LOCAL_PERSON && hasLocalProgress) this._state.set({ kind: 'found-progress', user });
       else this.persons.switchTo(user.id);
+    });
+  }
+
+  acceptNotice(): Promise<CloudFailure | null> {
+    return this.attempt(async () => {
+      await (await this.openCloud!()).acceptNotice();
+      await this.sync.sync();
     });
   }
 

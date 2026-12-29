@@ -8,6 +8,7 @@ import { AccountService } from '@app/core/services/account.service';
 import { FileExportService } from '@app/core/services/file-export.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { SyncService } from '@app/core/services/sync.service';
+import { ConsentCheckComponent } from '../consent-check/consent-check.component';
 
 const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   offline: 'Sin conexión con la nube. Tu progreso se guarda en este equipo y se enviará después.',
@@ -16,13 +17,14 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   denied: 'Esta cuenta no está invitada, así que no se guardó nada en la nube.',
   quota: 'La nube llegó a su límite gratuito. Tu progreso se guarda en este equipo y se enviará cuando se renueve.',
   'signed-out': 'Vuelve a entrar para sincronizar. Tu progreso sigue en este equipo.',
+  consent: 'Antes de sincronizar hace falta que aceptes el aviso de privacidad. Tu progreso sigue en este equipo.',
   unknown: 'Algo falló con la nube. Tu progreso sigue en este equipo.',
 };
 
 @Component({
   selector: 'app-account-panel',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, ConsentCheckComponent],
   template: `
     @if (account.isAvailable) {
       <section aria-labelledby="account-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
@@ -34,9 +36,10 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
           }
           @case ('signed-out') {
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Es opcional. Si entras, tu progreso será el mismo en el celular y en el computador. Se guardan en Firebase, de Google, tu correo y tu progreso.
+              Es opcional. Si entras, tu progreso será el mismo en el celular y en el computador.
             </p>
-            <button type="button" [disabled]="isBusy()" (click)="signIn()" [class]="primaryButton">Entrar con Google</button>
+            <app-consent-check [(accepted)]="hasAccepted" />
+            <button type="button" [disabled]="isBusy()" (click)="signInAccepting()" [class]="primaryButton">Entrar con Google</button>
           }
           @case ('expired') {
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Vuelve a entrar para sincronizar. Mientras tanto, tu progreso se guarda en este equipo.</p>
@@ -99,6 +102,13 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
                   <button type="button" [disabled]="isBusy()" (click)="deleteAccount()" class="mt-3 min-h-11 px-5 rounded-xl bg-rose-700 text-white text-sm font-bold hover:bg-rose-800 disabled:opacity-60">Borrar de la nube</button>
                   <button type="button" [disabled]="isBusy()" (click)="isConfirmingDelete.set(false)" [class]="plainButton">Cancelar</button>
                 </div>
+              } @else if (status.kind === 'failed' && status.reason === 'consent') {
+                <app-consent-check [(accepted)]="hasAccepted" />
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" [disabled]="isBusy()" (click)="acceptNotice()" [class]="primaryButton">Aceptar y sincronizar</button>
+                  <button type="button" [disabled]="isBusy()" (click)="leaveAccount()" [class]="plainButton">Seguir sin cuenta</button>
+                  <button type="button" [disabled]="isBusy()" (click)="isConfirmingDelete.set(true)" [class]="plainButton">Borrar mi cuenta</button>
+                </div>
               } @else {
                 <div class="flex flex-wrap gap-2">
                   <button type="button" [disabled]="isBusy() || status.kind === 'syncing'" (click)="sync.sync()" [class]="primaryButton">Sincronizar ahora</button>
@@ -134,13 +144,22 @@ export class AccountPanelComponent {
   protected readonly isBusy = signal(false);
   protected readonly isConfirmingDelete = signal(false);
   protected readonly message = signal('');
+  protected readonly hasAccepted = signal(false);
 
   constructor() {
     void this.account.load();
   }
 
   protected signIn(): Promise<void> {
-    return this.run(() => this.account.signIn());
+    return this.run(() => this.account.signIn(false));
+  }
+
+  protected signInAccepting(): Promise<void> {
+    return this.runIfAccepted(() => this.account.signIn(true));
+  }
+
+  protected acceptNotice(): Promise<void> {
+    return this.runIfAccepted(() => this.account.acceptNotice());
   }
 
   protected signOut(): Promise<void> {
@@ -193,6 +212,11 @@ export class AccountPanelComponent {
     }
     this.fileExport.download(name, text);
     return true;
+  }
+
+  private async runIfAccepted(action: () => Promise<CloudFailure | null>): Promise<void> {
+    if (this.hasAccepted()) return this.run(action);
+    this.message.set('Para continuar, marca la casilla.');
   }
 
   private async run(action: () => Promise<CloudFailure | null>): Promise<void> {

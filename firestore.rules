@@ -16,15 +16,29 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/people/$(person));
     }
 
+    function hasConsent(person) {
+      return exists(/databases/$(database)/documents/people/$(person)/consent/privacy);
+    }
+
     // Marca de cuenta borrada: impide que otro equipo vuelva a subir el avance.
     match /people/{person} {
       allow create, update: if isOwner(person)
         && request.resource.data.keys().hasOnly(['deletedAt'])
         && request.resource.data.deletedAt == request.time;
 
+      // Mayoría de edad y aceptación del aviso de privacidad. Sin esto no se guarda avance.
+      match /consent/privacy {
+        allow get, delete: if isOwner(person);
+        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person)
+          && request.resource.data.keys().hasOnly(['version', 'isAdult', 'acceptedAt'])
+          && request.resource.data.version is int && request.resource.data.version > 0
+          && request.resource.data.isAdult == true
+          && request.resource.data.acceptedAt == request.time;
+      }
+
       match /progress/{shard} {
         allow get: if isOwner(person) && isInvited();
-        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person)
+        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person) && hasConsent(person)
           && shard.matches('^[0-7]$')
           && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
           && request.resource.data.data is string

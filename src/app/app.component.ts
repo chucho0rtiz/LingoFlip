@@ -101,6 +101,7 @@ export class AppComponent {
   private static readonly ROUTE_CONFIG: Record<View, { path: string; label: string }> = {
     'dashboard': { path: '', label: 'DASHBOARD' },
     'profile': { path: 'profile', label: 'CUENTA Y OPCIONES' },
+    'privacy': { path: 'privacy', label: 'AVISO DE PRIVACIDAD' },
     'starter-practice': { path: 'practice/starter', label: 'PRACTICAR AHORA' },
     'practice-all': { path: 'practice/all', label: 'PRACTICA GENERAL' },
     'verbs-regular-practice': { path: 'practice/verbs/regular', label: 'VERBOS REGULARES / PRACTICA' },
@@ -201,6 +202,7 @@ export class AppComponent {
     const view = this.currentView();
     return view !== 'dashboard' &&
            view !== 'profile' &&
+           view !== 'privacy' &&
            !view.includes('mistakes') && 
            view !== 'grammar-rules' &&
            view !== 'favorites' &&

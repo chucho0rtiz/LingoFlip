@@ -8,7 +8,7 @@ export interface CloudUser {
   email: string;
 }
 
-export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'unknown';
+export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'unknown';
 
 export class CloudError extends Error {
   constructor(readonly reason: CloudFailure, cause?: unknown) {
@@ -21,10 +21,13 @@ export interface Cloud {
   currentUser(): Promise<CloudUser | null>;
   /** Rechaza con `denied`, y no deja una cuenta creada, a quien no está invitado. */
   signIn(): Promise<CloudUser>;
+  /** Guarda que la persona es mayor de edad y aceptó la versión actual del aviso de privacidad. */
+  acceptNotice(): Promise<void>;
   signOut(): Promise<void>;
   /**
    * Entrega lo guardado y guarda lo que devuelva `merge`, sin que otro equipo pueda escribir en medio.
    * `merge` puede llamarse varias veces; si devuelve null no se guarda nada.
+   * Rechaza con `consent` a quien no ha aceptado la versión actual del aviso.
    */
   exchange(userId: string, merge: (saved: Progress) => Progress | null): Promise<void>;
   /** Borra el avance guardado y la cuenta. Vuelve a pedir la identidad antes. */

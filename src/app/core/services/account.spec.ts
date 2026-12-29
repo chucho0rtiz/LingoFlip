@@ -126,7 +126,7 @@ describe('cuenta y sincronización', () => {
   it('al entrar pregunta de quién es el avance del equipo, y lo lleva solo si se acepta', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
-    expect(await account.signIn()).toBeNull();
+    expect(await account.signIn(true)).toBeNull();
     expect(account.state().kind).toBe('found-progress');
     expect(switchTo).not.toHaveBeenCalled();
 
@@ -136,11 +136,29 @@ describe('cuenta y sincronización', () => {
     expect((await open('ana')).storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
   });
 
+  it('sin aceptar el aviso no se envía nada, y al aceptarlo se envía', async () => {
+    cloud.hasAccepted = false;
+    const { storage, sync, account } = await open('ana');
+    await storage.recordAnswer(go, true);
+    await sync.sync();
+    expect(sync.state()).toEqual({ kind: 'failed', reason: 'consent' });
+    expect(sync.needsAttention()).toBe(true);
+    expect(cloud.read().answers).toEqual([]);
+    expect(await account.acceptNotice()).toBeNull();
+    expect(cloudTotal()).toEqual({ correct: 1, incorrect: 0 });
+  });
+
+  it.each([true, false])('al entrar guarda la aceptación solo si se marcó: %s', async accepts => {
+    cloud.hasAccepted = false;
+    await (await open(LOCAL_PERSON)).account.signIn(accepts);
+    expect(cloud.hasAccepted).toBe(accepts);
+  });
+
   it('a quien no está invitado no se le cambia nada', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
     cloud.failure = 'denied';
-    expect(await account.signIn()).toBe('denied');
+    expect(await account.signIn(true)).toBe('denied');
     expect(switchTo).not.toHaveBeenCalled();
     expect(storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
   });

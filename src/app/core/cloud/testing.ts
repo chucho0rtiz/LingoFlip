@@ -7,6 +7,7 @@ export class FakeCloud implements Cloud {
   user: CloudUser | null = null;
   failure: CloudFailure | null = null;
   exchanges = 0;
+  hasAccepted = true;
   /** Se ejecuta entre la lectura y la escritura, como si otro equipo o pestaña actuara en medio. */
   meanwhile: () => Promise<void> = async () => undefined;
   private readonly saved = new Map<string, string[]>();
@@ -29,6 +30,11 @@ export class FakeCloud implements Cloud {
     return this.user = { id: 'ana', email: 'ana@example.com' };
   }
 
+  async acceptNotice(): Promise<void> {
+    this.failIfNeeded();
+    this.hasAccepted = true;
+  }
+
   async signOut(): Promise<void> {
     this.user = null;
   }
@@ -36,6 +42,7 @@ export class FakeCloud implements Cloud {
   async exchange(userId: string, merge: (saved: Progress) => Progress | null): Promise<void> {
     this.exchanges++;
     this.failIfNeeded();
+    if (!this.hasAccepted) throw new CloudError('consent');
     const merged = merge(this.read(userId));
     await this.meanwhile();
     if (merged) this.saved.set(userId, serializeShards(merged));

@@ -13,6 +13,10 @@ export const routes: Routes = [
     path: 'privacy',
     loadComponent: () => import('./features/privacy/privacy.component').then(m => m.PrivacyComponent)
   },
+  {
+    path: 'credits',
+    loadComponent: () => import('./features/credits/credits.component').then(m => m.CreditsComponent)
+  },
 
   // Practice routes (specialized modes)
   { 

@@ -7,7 +7,7 @@ import {
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
   Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star,
-  UserRound, X
+  UserRound, X, MessageCircle, CircleHelp, MapPin, Package, Lightbulb
 } from 'lucide-angular';
 import { NavItemComponent } from './nav-item.component';
 
@@ -18,6 +18,7 @@ const ICONS: Record<string, any> = {
   ChevronDown, ChevronRight, AlertCircle, Dog, Utensils,
   Carrot, Beef, Wheat, Grape, PawPrint,
   Mountain, Sun, Briefcase, Plane, ChefHat, Users, Star,
+  MessageCircle, CircleHelp, MapPin, Package, Lightbulb,
 };
 
 function icon(name: string): any {

@@ -6,6 +6,7 @@ export type View =
   | 'dashboard'
   | 'profile'
   | 'privacy'
+  | 'credits'
   | 'starter-practice'
   | 'practice-all'
   | 'grammar-rules'
@@ -76,7 +77,20 @@ export type View =
   | 'sports-hobbies-list'
   | 'transportation-practice'
   | 'transportation-list'
+  | 'expressions-practice'
+  | 'expressions-list'
+  | 'determiners-practice'
+  | 'determiners-list'
+  | 'people-practice'
+  | 'people-list'
+  | 'places-practice'
+  | 'places-list'
+  | 'objects-practice'
+  | 'objects-list'
+  | 'ideas-practice'
+  | 'ideas-list'
   // Section-level list views
+  | 'basic-words-list'
   | 'verbs-list'
   | 'grammar-list'
   | 'numbers-colors-list'
@@ -106,6 +120,7 @@ export interface Word {
     | 'daily-routine' | 'clothing' | 'house-furniture' | 'family' | 'body-parts'
     | 'business' | 'professions' | 'technology' | 'school-education'
     | 'travel' | 'health' | 'sports-hobbies' | 'transportation'
+    | 'expressions' | 'determiners' | 'people' | 'places' | 'objects' | 'ideas'
     | 'general';
   forms?: string;
   formPas?: string;

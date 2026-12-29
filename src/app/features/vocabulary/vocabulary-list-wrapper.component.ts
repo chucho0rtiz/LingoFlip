@@ -56,8 +56,29 @@ const CATEGORY_ROUTES: RouteEntry[] = [
   { pattern: 'health', category: 'health' },
   { pattern: 'sports-hobbies', category: 'sports-hobbies' },
   { pattern: 'transportation', category: 'transportation' },
+  { pattern: 'expressions', category: 'expressions' },
+  { pattern: 'determiners', category: 'determiners' },
+  { pattern: 'people', category: 'people' },
+  { pattern: 'places', category: 'places' },
+  { pattern: 'objects', category: 'objects' },
+  { pattern: 'ideas', category: 'ideas' },
   { pattern: 'animals', category: 'animals' },
   // Section-level
+  {
+    pattern: 'vocabulary/basic-words',
+    category: 'expressions',
+    isGroup: true,
+    sectionLabel: 'PALABRAS BÁSICAS',
+    subCategories: [
+      { id: 'all', label: 'Todos', category: 'expressions' },
+      { id: 'expressions', label: 'Saludos y Expresiones', category: 'expressions' },
+      { id: 'determiners', label: 'Preguntas y Determinantes', category: 'determiners' },
+      { id: 'people', label: 'Personas', category: 'people' },
+      { id: 'places', label: 'Lugares', category: 'places' },
+      { id: 'objects', label: 'Objetos', category: 'objects' },
+      { id: 'ideas', label: 'Ideas y Sociedad', category: 'ideas' },
+    ],
+  },
   {
     pattern: 'vocabulary/verbs',
     category: 'verbs-regular',
@@ -237,6 +258,12 @@ export class VocabularyListWrapperComponent {
       'health': 'SALUD',
       'sports-hobbies': 'DEPORTES Y HOBBIES',
       'transportation': 'TRANSPORTE',
+      'expressions': 'SALUDOS Y EXPRESIONES',
+      'determiners': 'PREGUNTAS Y DETERMINANTES',
+      'people': 'PERSONAS',
+      'places': 'LUGARES',
+      'objects': 'OBJETOS',
+      'ideas': 'IDEAS Y SOCIEDAD',
       'animals': 'ANIMALES',
     };
     const cat = config.category;

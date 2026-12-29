@@ -1,11 +1,12 @@
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Keyboard, Shuffle, Volume2, VolumeX } from 'lucide-angular';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, RouterLink],
   template: `
     <footer class="min-h-12 bg-blue-950 text-white/50 flex items-center justify-between px-4 md:px-8 text-[8px] md:text-[9px] font-bold uppercase tracking-wider shrink-0 safe-area-bottom dark:bg-slate-950">
       <div class="flex items-center gap-4 md:gap-12">
@@ -29,7 +30,7 @@ import { Keyboard, Shuffle, Volume2, VolumeX } from 'lucide-angular';
         </button>
       </div>
       <div class="flex items-center gap-4 md:gap-12">
-        <span class="text-white/30">LingoFlip</span>
+        <a routerLink="/credits" class="inline-flex items-center min-h-11 text-white/80 hover:text-white transition-colors">Créditos</a>
       </div>
     </footer>
   `,

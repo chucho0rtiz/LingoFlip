@@ -25,6 +25,12 @@ describe('identificador por significado', () => {
     expect(words.filter(({ id }) => isOwnWordId(id))).toEqual([]);
   });
 
+  it('una palabra corregida conserva el avance que tenía con su texto anterior', () => {
+    expect(idOf('car jack', 'transportation')).toBe('carjack');
+    expect(resolve({ en: 'carjack', es: 'gato hidráulico' })).toBe('carjack');
+    expect(resolve({ en: 'car jack' })).toBe('carjack');
+  });
+
   it('reconoce el avance antiguo por su sección, por su traducción o solo por el texto', () => {
     expect(resolve({ en: 'cricket', es: 'críquet', category: 'sports-hobbies' })).toBe('cricket#2');
     expect(resolve({ en: 'cricket', es: 'críquet' })).toBe('cricket#2');

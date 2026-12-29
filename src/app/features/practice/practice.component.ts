@@ -179,6 +179,12 @@ export class PracticeComponent {
     if (path.includes('health')) return 'Salud';
     if (path.includes('sports-hobbies')) return 'Deportes y Hobbies';
     if (path.includes('transportation')) return 'Transporte';
+    if (path.includes('practice/expressions')) return 'Saludos y Expresiones';
+    if (path.includes('practice/determiners')) return 'Preguntas y Determinantes';
+    if (path.includes('practice/people')) return 'Personas';
+    if (path.includes('practice/places')) return 'Lugares';
+    if (path.includes('practice/objects')) return 'Objetos';
+    if (path.includes('practice/ideas')) return 'Ideas y Sociedad';
     if (path.includes('practice/all')) return 'Práctica General';
     return 'Práctica';
   });
@@ -289,6 +295,12 @@ export class PracticeComponent {
     if (path.includes('health')) return allVocab.filter(w => w.category === 'health');
     if (path.includes('sports-hobbies')) return allVocab.filter(w => w.category === 'sports-hobbies');
     if (path.includes('transportation')) return allVocab.filter(w => w.category === 'transportation');
+    if (path.includes('practice/expressions')) return allVocab.filter(w => w.category === 'expressions');
+    if (path.includes('practice/determiners')) return allVocab.filter(w => w.category === 'determiners');
+    if (path.includes('practice/people')) return allVocab.filter(w => w.category === 'people');
+    if (path.includes('practice/places')) return allVocab.filter(w => w.category === 'places');
+    if (path.includes('practice/objects')) return allVocab.filter(w => w.category === 'objects');
+    if (path.includes('practice/ideas')) return allVocab.filter(w => w.category === 'ideas');
     return null;
   }
 

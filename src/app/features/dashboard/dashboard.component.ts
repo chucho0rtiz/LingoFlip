@@ -2,7 +2,7 @@ import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/c
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X } from 'lucide-angular';
+import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X, MessageCircle } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { countRecentDays } from '@app/core/domain/practice-days';
@@ -12,6 +12,7 @@ import { RoundLengthSelectComponent } from '@app/shared/components/round-length-
 import { SectionStats, CategoryStats } from '@app/core/models';
 
 const SECTION_ICONS: Record<string, any> = {
+  'Palabras Básicas': MessageCircle,
   'Verbos': Languages,
   'Gramática': BookText,
   'Números y Colores': Hash,
@@ -23,6 +24,7 @@ const SECTION_ICONS: Record<string, any> = {
 };
 
 const SECTION_ROUTES: Record<string, string> = {
+  'Palabras Básicas': 'basic-words',
   'Verbos': 'verbs',
   'Gramática': 'grammar',
   'Números y Colores': 'numbers-colors',
@@ -34,6 +36,7 @@ const SECTION_ROUTES: Record<string, string> = {
 };
 
 const SECTION_COLORS: Record<string, string> = {
+  'Palabras Básicas': '#0284C7',
   'Verbos': '#2563EB',
   'Gramática': '#6366F1',
   'Números y Colores': '#D97706',

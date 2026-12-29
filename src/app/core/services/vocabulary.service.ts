@@ -58,6 +58,12 @@ export class VocabularyService {
     { nombre: 'health', category: 'health' },
     { nombre: 'sports_hobbies', category: 'sports-hobbies' },
     { nombre: 'transportation', category: 'transportation' },
+    { nombre: 'expressions', category: 'expressions' },
+    { nombre: 'determiners', category: 'determiners' },
+    { nombre: 'people', category: 'people' },
+    { nombre: 'places', category: 'places' },
+    { nombre: 'objects', category: 'objects' },
+    { nombre: 'ideas', category: 'ideas' },
   ];
 
   readonly vocabulary = computed<Word[]>(() => {

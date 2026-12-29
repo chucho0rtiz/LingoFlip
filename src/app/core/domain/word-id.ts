@@ -27,8 +27,10 @@ export function isOwnWordId(id: string): boolean {
 export function createWordIdResolver(official: readonly Word[]): (word: WordClue) => string {
   const byText = new Map<string, Word[]>();
   for (const word of official) {
-    const key = wordKey(word.en);
-    byText.set(key, [...(byText.get(key) ?? []), word]);
+    // El identificador conserva el texto anterior de una palabra corregida ("carjack", ahora "car jack").
+    for (const key of new Set([wordKey(word.en), word.id])) {
+      byText.set(key, [...(byText.get(key) ?? []), word]);
+    }
   }
   return ({ en, es, category }) => {
     const meanings = byText.get(wordKey(en)) ?? [];

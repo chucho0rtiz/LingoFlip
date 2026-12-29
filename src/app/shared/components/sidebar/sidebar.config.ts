@@ -27,6 +27,19 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
     ]
   },
   {
+    label: 'Palabras Básicas',
+    icon: 'MessageCircle',
+    items: [
+      { view: 'basic-words-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      { view: 'expressions-practice', label: 'Saludos y Expresiones', icon: 'Dumbbell', indent: 1 },
+      { view: 'determiners-practice', label: 'Preguntas y Determinantes', icon: 'Dumbbell', indent: 1 },
+      { view: 'people-practice', label: 'Personas', icon: 'Dumbbell', indent: 1 },
+      { view: 'places-practice', label: 'Lugares', icon: 'Dumbbell', indent: 1 },
+      { view: 'objects-practice', label: 'Objetos', icon: 'Dumbbell', indent: 1 },
+      { view: 'ideas-practice', label: 'Ideas y Sociedad', icon: 'Dumbbell', indent: 1 },
+    ]
+  },
+  {
     label: 'Verbos',
     icon: 'BookText',
     items: [

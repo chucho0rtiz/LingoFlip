@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { CLOUD, CloudError, type CloudFailure, type CloudUser } from '../cloud/cloud';
 import { PERSON, ProgressRepository } from '../data/progress-repository';
 import { LOCAL_PERSON, PROGRESS_STORES } from '../db/db';
+import type { AgeRange } from '../domain/age-range';
 import { serializeBackup } from '../domain/backup';
 import type { OldProgressChoice, OldProgressConflict } from '../domain/progress';
 import { dayKey } from '../domain/practice-days';
@@ -16,6 +17,8 @@ export type AccountState =
   | { kind: 'signed-in'; user: CloudUser }
   /** Estudia con su cuenta, pero hay que volver a entrar para sincronizar. */
   | { kind: 'expired' };
+
+const UNDERAGE_COUNTED_KEY = 'lingoflip_counted';
 
 /** Entrar, salir y borrar la cuenta. */
 @Injectable({ providedIn: 'root' })
@@ -49,11 +52,11 @@ export class AccountService {
 
   /**
    * Devuelve por qué no se pudo, o null si salió bien.
-   * `acceptsNotice` es lo que la persona marcó antes de entrar; sin eso, se le pide antes de sincronizar.
+   * Con rango de edad crea la cuenta; sin él solo entra quien ya la tiene.
    */
-  signIn(acceptsNotice: boolean): Promise<CloudFailure | null> {
+  signIn(ageRange: AgeRange | null): Promise<CloudFailure | null> {
     return this.attempt(async () => {
-      const user = await (await this.openCloud!()).signIn(acceptsNotice);
+      const user = await (await this.openCloud!()).signIn(ageRange);
       const progress = await this.repository.load(LOCAL_PERSON);
       const hasLocalProgress = PROGRESS_STORES.some(store => progress[store].length > 0);
       if (this.person === LOCAL_PERSON && hasLocalProgress) this._state.set({ kind: 'found-progress', user });
@@ -61,11 +64,18 @@ export class AccountService {
     });
   }
 
-  acceptNotice(): Promise<CloudFailure | null> {
+  acceptNotice(ageRange: AgeRange): Promise<CloudFailure | null> {
     return this.attempt(async () => {
-      await (await this.openCloud!()).acceptNotice();
+      await (await this.openCloud!()).acceptNotice(ageRange);
       await this.sync.sync();
     });
+  }
+
+  /** Una sola vez por equipo. Si falla no importa: es solo una estadística. */
+  async countUnderage(): Promise<void> {
+    if (localStorage.getItem(UNDERAGE_COUNTED_KEY)) return;
+    const failure = await this.attempt(async () => (await this.openCloud!()).countUnderage());
+    if (!failure) localStorage.setItem(UNDERAGE_COUNTED_KEY, '1');
   }
 
   /** Empieza a usar la cuenta dejando aparte el avance hecho sin ella. */

@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core';
+import type { AgeRange } from '../domain/age-range';
 import type { Progress } from '../domain/progress';
 import { isNativeApp } from '../services/platform';
 import { CLOUD_CONFIG } from './cloud-config';
@@ -8,7 +9,7 @@ export interface CloudUser {
   email: string;
 }
 
-export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'unknown';
+export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'not-registered' | 'unknown';
 
 export class CloudError extends Error {
   constructor(readonly reason: CloudFailure, cause?: unknown) {
@@ -20,12 +21,14 @@ export class CloudError extends Error {
 export interface Cloud {
   currentUser(): Promise<CloudUser | null>;
   /**
-   * La primera vez registra a la persona, si marcó que acepta el aviso (`acceptsNotice`).
-   * Con el registro cerrado rechaza con `denied` y no deja una cuenta creada.
+   * Con rango de edad registra a la persona, que acepta el aviso; sin él solo entra quien ya tiene cuenta.
+   * Si rechaza con `denied` (registro cerrado) o `not-registered`, no deja una cuenta creada.
    */
-  signIn(acceptsNotice: boolean): Promise<CloudUser>;
-  /** Guarda que la persona es mayor de edad y aceptó la versión actual del aviso de privacidad. */
-  acceptNotice(): Promise<void>;
+  signIn(ageRange: AgeRange | null): Promise<CloudUser>;
+  /** Guarda que la persona aceptó la versión actual del aviso de privacidad. */
+  acceptNotice(ageRange: AgeRange): Promise<void>;
+  /** Suma uno al número de menores que usan la aplicación. No envía ningún dato de la persona. */
+  countUnderage(): Promise<void>;
   signOut(): Promise<void>;
   /**
    * Entrega lo guardado y guarda lo que devuelva `merge`, sin que otro equipo pueda escribir en medio.

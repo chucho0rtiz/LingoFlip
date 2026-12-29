@@ -20,14 +20,18 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       <h2>Qué se guarda si entras</h2>
       <ul>
         <li>Tu correo, tu nombre y tu foto de la cuenta de Google. No recibimos tu contraseña.</li>
+        <li>Tu rango de edad, por ejemplo 25 a 34 años. No guardamos la edad exacta.</li>
         <li>Tu progreso: aciertos y fallos por palabra, días de práctica, palabras por corregir, favoritas y las que agregues.</li>
         <li>Un código por equipo, para sumar tu progreso sin repetirlo.</li>
         <li>La fecha en que aceptaste este aviso y su versión.</li>
         <li>Datos técnicos de conexión, como la dirección IP y el navegador, que Google registra por seguridad.</li>
       </ul>
 
+      <h2>Menores de 18 años</h2>
+      <p>Solo guardamos información de personas de 18 años en adelante. Los menores pueden practicar sin cuenta, y su progreso se queda en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
+
       <h2>Para qué se usa</h2>
-      <p>Para que entres y tengas el mismo progreso en todos tus equipos. No se vende, no se usa para publicidad ni para entrenar inteligencia artificial.</p>
+      <p>Para que entres y tengas el mismo progreso en todos tus equipos. El rango de edad sirve para saber a qué público le interesa LingoFlip. No se vende, no se usa para publicidad ni para entrenar inteligencia artificial.</p>
 
       <h2>Dónde está y quién puede verlo</h2>
       <ul>
@@ -47,9 +51,6 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
         <li>Pedir por el contacto de arriba que te digan qué datos hay, que los corrijan o los borren, o retirar tu autorización.</li>
         <li>Presentar una queja ante la Superintendencia de Industria y Comercio, si estás en Colombia.</li>
       </ul>
-
-      <h2>Edad</h2>
-      <p>Practicar sin cuenta no tiene edad mínima. Por ahora, la cuenta es solo para mayores de edad.</p>
 
       <p class="text-sm text-slate-500 dark:text-slate-400">Versión {{ version }}. Si el aviso cambia, te pediremos aceptarlo de nuevo antes de sincronizar.</p>
       <a routerLink="/profile" class="mt-4 inline-flex items-center min-h-11 px-5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700">Volver a mi cuenta</a>

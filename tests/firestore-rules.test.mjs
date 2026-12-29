@@ -2,7 +2,7 @@
 import { after, before, beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, collection, getDocs, writeBatch } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc, increment, collection, getDocs, writeBatch } from 'firebase/firestore';
 
 let env;
 const as = (uid, email = `${uid}@example.com`, verified = true) =>
@@ -11,7 +11,7 @@ const shard = (db, person, id = '0') => doc(db, 'people', person, 'progress', id
 const consent = (db, person) => doc(db, 'people', person, 'consent', 'privacy');
 const registration = db => doc(db, 'settings', 'registration');
 const closeRegistration = () => env.withSecurityRulesDisabled(context => setDoc(registration(context.firestore()), { open: false }));
-const acceptance = (extra = {}) => ({ version: 1, isAdult: true, acceptedAt: serverTimestamp(), ...extra });
+const acceptance = (extra = {}) => ({ version: 1, ageRange: '25-34', acceptedAt: serverTimestamp(), ...extra });
 const content = (extra = {}) => ({ data: '{}', updatedAt: serverTimestamp(), ...extra });
 
 before(async () => {
@@ -40,7 +40,7 @@ test('una persona registrada lee y guarda lo suyo, las ocho partes a la vez', as
 test('sin aceptar el aviso no se guarda avance', async () => {
   const db = as('sara');
   await assertFails(setDoc(shard(db, 'sara'), content()));
-  for (const wrong of [{ isAdult: false }, { version: 0 }, { version: 'x' }, { acceptedAt: new Date(0) }, { otro: 1 }]) {
+  for (const wrong of [{ ageRange: '0-17' }, { ageRange: 30 }, { version: 0 }, { version: 'x' }, { acceptedAt: new Date(0) }, { otro: 1 }]) {
     await assertFails(setDoc(consent(db, 'sara'), acceptance(wrong)));
   }
   await assertSucceeds(setDoc(consent(db, 'sara'), acceptance()));
@@ -76,6 +76,18 @@ test('nadie ve, cambia ni borra lo ajeno', async () => {
     await assertFails(setDoc(doc(db, 'people', 'ana'), { deletedAt: serverTimestamp() }));
     await assertFails(getDocs(collection(db, 'people', 'ana', 'progress')));
   }
+});
+
+test('el contador de menores solo sube de uno en uno, y nadie lo lee', async () => {
+  const counter = doc(env.unauthenticatedContext().firestore(), 'stats', 'audience');
+  await assertFails(updateDoc(counter, { under18: increment(1) }));
+  await env.withSecurityRulesDisabled(context => setDoc(doc(context.firestore(), 'stats', 'audience'), { under18: 0 }));
+  await assertSucceeds(updateDoc(counter, { under18: increment(1) }));
+  for (const wrong of [{ under18: increment(2) }, { under18: 0 }, { under18: increment(1), nombre: 'x' }]) {
+    await assertFails(updateDoc(counter, wrong));
+  }
+  await assertFails(getDoc(counter));
+  await assertFails(deleteDoc(counter));
 });
 
 test('nadie abre ni cierra el registro desde la aplicación', async () => {

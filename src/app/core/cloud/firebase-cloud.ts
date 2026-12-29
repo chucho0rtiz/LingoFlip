@@ -5,9 +5,10 @@ import {
   type Auth, type User,
 } from 'firebase/auth';
 import {
-  connectFirestoreEmulator, doc, getFirestore, runTransaction, serverTimestamp, setDoc,
+  connectFirestoreEmulator, doc, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc, increment,
   type DocumentReference, type Firestore,
 } from 'firebase/firestore/lite';
+import type { AgeRange } from '../domain/age-range';
 import { PRIVACY_NOTICE_VERSION } from '../domain/privacy-notice';
 import type { Progress } from '../domain/progress';
 import { parseShards, serializeShards, SHARD_COUNT } from '../domain/progress-shards';
@@ -52,14 +53,16 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  signIn(acceptsNotice: boolean): Promise<CloudUser> {
+  signIn(ageRange: AgeRange | null): Promise<CloudUser> {
     return translateErrors(async () => {
       const credential = await signInWithPopup(this.auth, createGoogleProvider(), browserPopupRedirectResolver);
+      const isNew = getAdditionalUserInfo(credential)?.isNewUser === true;
       try {
-        if (acceptsNotice) await this.saveAcceptance(credential.user);
+        if (ageRange) await this.saveAcceptance(credential.user, ageRange);
+        else if (isNew) throw new CloudError('not-registered');
       } catch (error) {
-        // Google ya registró a quien entró: con el registro cerrado, eso no debe quedarse.
-        if (isDenied(error) && getAdditionalUserInfo(credential)?.isNewUser) await deleteUser(credential.user);
+        // Google ya registró a quien entró: si no se completó el registro, eso no debe quedarse.
+        if (isNew) await deleteUser(credential.user);
         else await signOut(this.auth);
         throw error;
       }
@@ -67,12 +70,16 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  acceptNotice(): Promise<void> {
+  acceptNotice(ageRange: AgeRange): Promise<void> {
     return translateErrors(async () => {
       const user = this.auth.currentUser;
       if (!user) throw new CloudError('signed-out');
-      await this.saveAcceptance(user);
+      await this.saveAcceptance(user, ageRange);
     });
+  }
+
+  countUnderage(): Promise<void> {
+    return translateErrors(() => updateDoc(doc(this.db, 'stats', 'audience'), { under18: increment(1) }));
   }
 
   signOut(): Promise<void> {
@@ -113,8 +120,8 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  private saveAcceptance({ uid }: User): Promise<void> {
-    return setDoc(this.consent(uid), { version: PRIVACY_NOTICE_VERSION, isAdult: true, acceptedAt: serverTimestamp() });
+  private saveAcceptance({ uid }: User, ageRange: AgeRange): Promise<void> {
+    return setDoc(this.consent(uid), { version: PRIVACY_NOTICE_VERSION, ageRange, acceptedAt: serverTimestamp() });
   }
 
   private consent(userId: string): DocumentReference {
@@ -137,10 +144,6 @@ function createGoogleProvider(): GoogleAuthProvider {
 
 function toCloudUser({ uid, email }: User): CloudUser {
   return { id: uid, email: email ?? '' };
-}
-
-function isDenied(error: unknown): boolean {
-  return error instanceof FirebaseError && error.code === 'permission-denied';
 }
 
 async function translateErrors<T>(action: () => Promise<T>): Promise<T> {

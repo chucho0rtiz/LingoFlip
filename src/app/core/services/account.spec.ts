@@ -126,7 +126,7 @@ describe('cuenta y sincronización', () => {
   it('al entrar pregunta de quién es el avance del equipo, y lo lleva solo si se acepta', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
-    expect(await account.signIn(true)).toBeNull();
+    expect(await account.signIn('25-34')).toBeNull();
     expect(account.state().kind).toBe('found-progress');
     expect(switchTo).not.toHaveBeenCalled();
 
@@ -144,21 +144,33 @@ describe('cuenta y sincronización', () => {
     expect(sync.state()).toEqual({ kind: 'failed', reason: 'consent' });
     expect(sync.needsAttention()).toBe(true);
     expect(cloud.read().answers).toEqual([]);
-    expect(await account.acceptNotice()).toBeNull();
+    expect(await account.acceptNotice('25-34')).toBeNull();
     expect(cloudTotal()).toEqual({ correct: 1, incorrect: 0 });
   });
 
-  it.each([true, false])('al entrar guarda la aceptación solo si se marcó: %s', async accepts => {
+  it.each([['18-24', true], [null, false]] as const)('al entrar con rango de edad %s se guarda la aceptación: %s', async (range, accepts) => {
     cloud.hasAccepted = false;
-    await (await open(LOCAL_PERSON)).account.signIn(accepts);
+    await (await open(LOCAL_PERSON)).account.signIn(range);
     expect(cloud.hasAccepted).toBe(accepts);
+  });
+
+  it('cuenta a un menor una sola vez por equipo, y reintenta si falló', async () => {
+    const { account } = await open(LOCAL_PERSON);
+    cloud.failure = 'offline';
+    await account.countUnderage();
+    expect(cloud.underage).toBe(0);
+    cloud.failure = null;
+    await account.countUnderage();
+    await account.countUnderage();
+    expect(cloud.underage).toBe(1);
+    expect(switchTo).not.toHaveBeenCalled();
   });
 
   it('con el registro cerrado no cambia nada', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
     cloud.failure = 'denied';
-    expect(await account.signIn(true)).toBe('denied');
+    expect(await account.signIn('25-34')).toBe('denied');
     expect(switchTo).not.toHaveBeenCalled();
     expect(storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
   });

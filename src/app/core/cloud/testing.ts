@@ -1,3 +1,4 @@
+import type { AgeRange } from '../domain/age-range';
 import { EMPTY_PROGRESS, mergeProgress, type Progress } from '../domain/progress';
 import { parseShards, serializeShards } from '../domain/progress-shards';
 import { CloudError, type Cloud, type CloudFailure, type CloudUser } from './cloud';
@@ -8,6 +9,7 @@ export class FakeCloud implements Cloud {
   failure: CloudFailure | null = null;
   exchanges = 0;
   hasAccepted = true;
+  underage = 0;
   /** Se ejecuta entre la lectura y la escritura, como si otro equipo o pestaña actuara en medio. */
   meanwhile: () => Promise<void> = async () => undefined;
   private readonly saved = new Map<string, string[]>();
@@ -25,15 +27,20 @@ export class FakeCloud implements Cloud {
     return this.user;
   }
 
-  async signIn(acceptsNotice: boolean): Promise<CloudUser> {
+  async signIn(ageRange: AgeRange | null): Promise<CloudUser> {
     this.failIfNeeded();
-    if (acceptsNotice) this.hasAccepted = true;
+    if (ageRange) this.hasAccepted = true;
     return this.user = { id: 'ana', email: 'ana@example.com' };
   }
 
   async acceptNotice(): Promise<void> {
     this.failIfNeeded();
     this.hasAccepted = true;
+  }
+
+  async countUnderage(): Promise<void> {
+    this.failIfNeeded();
+    this.underage++;
   }
 
   async signOut(): Promise<void> {

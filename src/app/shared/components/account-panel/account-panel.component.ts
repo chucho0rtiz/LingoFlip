@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import type { CloudFailure, CloudUser } from '@app/core/cloud/cloud';
+import { ageRangeOf, isValidAge, type AgeRange } from '@app/core/domain/age-range';
 import { serializeBackup } from '@app/core/domain/backup';
 import { dayKey } from '@app/core/domain/practice-days';
 import type { OldProgressConflict } from '@app/core/domain/progress';
@@ -8,7 +9,7 @@ import { AccountService } from '@app/core/services/account.service';
 import { FileExportService } from '@app/core/services/file-export.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { SyncService } from '@app/core/services/sync.service';
-import { ConsentCheckComponent } from '../consent-check/consent-check.component';
+import { AgeFieldComponent } from '../age-field/age-field.component';
 
 const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   offline: 'Sin conexión con la nube. Tu progreso se guarda en este equipo y se enviará después.',
@@ -18,13 +19,14 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   quota: 'La nube llegó a su límite gratuito. Tu progreso se guarda en este equipo y se enviará cuando se renueve.',
   'signed-out': 'Vuelve a entrar para sincronizar. Tu progreso sigue en este equipo.',
   consent: 'Antes de sincronizar hace falta que aceptes el aviso de privacidad. Tu progreso sigue en este equipo.',
+  'not-registered': 'Esa cuenta de Google todavía no está registrada. Escribe tu edad y toca «Crear cuenta con Google».',
   unknown: 'Algo falló con la nube. Tu progreso sigue en este equipo.',
 };
 
 @Component({
   selector: 'app-account-panel',
   standalone: true,
-  imports: [DatePipe, ConsentCheckComponent],
+  imports: [DatePipe, AgeFieldComponent],
   template: `
     @if (account.isAvailable) {
       <section aria-labelledby="account-title" class="p-5 bg-white rounded-3xl border border-blue-50 dark:bg-slate-800 dark:border-slate-700">
@@ -36,10 +38,13 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
           }
           @case ('signed-out') {
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Es opcional: puedes practicar sin cuenta a cualquier edad. Con ella, tu progreso será el mismo en el celular y en el computador. La primera vez que entras se crea tu cuenta.
+              Es opcional: puedes practicar sin cuenta. Con ella, tu progreso será el mismo en el celular y en el computador.
             </p>
-            <app-consent-check [(accepted)]="hasAccepted" />
-            <button type="button" [disabled]="isBusy()" (click)="signInAccepting()" [class]="primaryButton">Entrar con Google</button>
+            <app-age-field [(age)]="age" [action]="createAction" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" [disabled]="isBusy()" (click)="register()" [class]="primaryButton">{{ createAction }}</button>
+              <button type="button" [disabled]="isBusy()" (click)="signIn()" [class]="plainButton">Ya tengo cuenta</button>
+            </div>
           }
           @case ('expired') {
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Vuelve a entrar para sincronizar. Mientras tanto, tu progreso se guarda en este equipo.</p>
@@ -103,9 +108,9 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
                   <button type="button" [disabled]="isBusy()" (click)="isConfirmingDelete.set(false)" [class]="plainButton">Cancelar</button>
                 </div>
               } @else if (status.kind === 'failed' && status.reason === 'consent') {
-                <app-consent-check [(accepted)]="hasAccepted" />
+                <app-age-field [(age)]="age" [action]="acceptAction" />
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" [disabled]="isBusy()" (click)="acceptNotice()" [class]="primaryButton">Aceptar y sincronizar</button>
+                  <button type="button" [disabled]="isBusy()" (click)="acceptNotice()" [class]="primaryButton">{{ acceptAction }}</button>
                   <button type="button" [disabled]="isBusy()" (click)="leaveAccount()" [class]="plainButton">Seguir sin cuenta</button>
                   <button type="button" [disabled]="isBusy()" (click)="isConfirmingDelete.set(true)" [class]="plainButton">Borrar mi cuenta</button>
                 </div>
@@ -144,22 +149,24 @@ export class AccountPanelComponent {
   protected readonly isBusy = signal(false);
   protected readonly isConfirmingDelete = signal(false);
   protected readonly message = signal('');
-  protected readonly hasAccepted = signal(false);
+  protected readonly age = signal<number | null>(null);
+  protected readonly createAction = 'Crear cuenta con Google';
+  protected readonly acceptAction = 'Aceptar y sincronizar';
 
   constructor() {
     void this.account.load();
   }
 
   protected signIn(): Promise<void> {
-    return this.run(() => this.account.signIn(false));
+    return this.run(() => this.account.signIn(null));
   }
 
-  protected signInAccepting(): Promise<void> {
-    return this.runIfAccepted(() => this.account.signIn(true));
+  protected register(): Promise<void> {
+    return this.runWithAge(range => this.account.signIn(range));
   }
 
   protected acceptNotice(): Promise<void> {
-    return this.runIfAccepted(() => this.account.acceptNotice());
+    return this.runWithAge(range => this.account.acceptNotice(range));
   }
 
   protected signOut(): Promise<void> {
@@ -214,9 +221,16 @@ export class AccountPanelComponent {
     return true;
   }
 
-  private async runIfAccepted(action: () => Promise<CloudFailure | null>): Promise<void> {
-    if (this.hasAccepted()) return this.run(action);
-    this.message.set('Para continuar, marca la casilla.');
+  private async runWithAge(action: (range: AgeRange) => Promise<CloudFailure | null>): Promise<void> {
+    const age = this.age();
+    if (!isValidAge(age)) {
+      this.message.set('Escribe tu edad en números.');
+      return;
+    }
+    const range = ageRangeOf(age);
+    if (range) return this.run(() => action(range));
+    void this.account.countUnderage();
+    this.message.set('Por ahora no podemos crear tu cuenta, pero puedes practicar todo sin ella. Tu progreso se guarda en este equipo.');
   }
 
   private async run(action: () => Promise<CloudFailure | null>): Promise<void> {

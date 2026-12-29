@@ -19,21 +19,27 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/people/$(person)/consent/privacy);
     }
 
+    // Cuántos menores usan la aplicación. Es solo un número, sin datos de nadie, y sube de uno en uno.
+    match /stats/audience {
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['under18'])
+        && request.resource.data.under18 == resource.data.under18 + 1;
+    }
+
     // Marca de cuenta borrada: impide que otro equipo vuelva a subir el avance.
     match /people/{person} {
       allow create, update: if isOwner(person)
         && request.resource.data.keys().hasOnly(['deletedAt'])
         && request.resource.data.deletedAt == request.time;
 
-      // Registro: mayoría de edad y aceptación del aviso de privacidad. Sin esto no se guarda avance.
+      // Registro: aceptación del aviso de privacidad y rango de edad. Sin esto no se guarda avance.
       match /consent/privacy {
         allow get, delete: if isOwner(person);
         allow create, update: if isOwner(person) && !isDeleted(person)
           && request.auth.token.email_verified == true
           && (resource != null || isRegistrationOpen())
-          && request.resource.data.keys().hasOnly(['version', 'isAdult', 'acceptedAt'])
+          && request.resource.data.keys().hasOnly(['version', 'ageRange', 'acceptedAt'])
           && request.resource.data.version is int && request.resource.data.version > 0
-          && request.resource.data.isAdult == true
+          && request.resource.data.ageRange in ['18-24', '25-34', '35-44', '45-54', '55+']
           && request.resource.data.acceptedAt == request.time;
       }
 

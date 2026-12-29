@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { PracticeMode, Stats, Word } from '../models';
-import { answerVariants, checkAnswer } from '../domain/answer-checker';
+import { answerVariants, checkAnswer, mainMeaning } from '../domain/answer-checker';
 import { createCountedRound, createEndlessRound, parseRoundLength, type RoundLength } from '../domain/round';
 import { pickSessionItems } from '../domain/study-session';
 import { AudioService } from './audio.service';
@@ -80,6 +80,16 @@ export class FlashcardsService {
   private readonly spanishWords = computed(() =>
     new Set(this.vocabularyService.vocabulary().flatMap(word => answerVariants(word.es))));
 
+  /** Palabras inglesas que comparten la traducción principal: "alguien" es someone y también somebody. */
+  private readonly englishBySpanish = computed(() => {
+    const groups = new Map<string, string[]>();
+    for (const { es, en } of this.vocabularyService.vocabulary()) {
+      const key = mainMeaning(es);
+      groups.set(key, [...(groups.get(key) ?? []), en]);
+    }
+    return groups;
+  });
+
   constructor() {
     effect(() => {
       this.request();
@@ -152,7 +162,7 @@ export class FlashcardsService {
 
     const field = this.backField();
     const { correct, accentHint } = checkAnswer(given, {
-      accepted: [word[field] ?? ''],
+      accepted: this.acceptedAnswers(word),
       language: field === 'es' ? 'es' : 'en',
       knownWords: this.spanishWords(),
     });
@@ -171,6 +181,13 @@ export class FlashcardsService {
 
   skip(): void {
     if (!this.isFinished()) this.goToNextCard();
+  }
+
+  /** Si la tarjeta muestra el español, vale cualquier palabra con esa misma traducción principal. */
+  private acceptedAnswers(word: Word): string[] {
+    const { front, back } = this.fields();
+    const synonyms = front === 'es' ? this.englishBySpanish().get(mainMeaning(word.es)) ?? [] : [];
+    return [word[back] ?? '', ...synonyms];
   }
 
   private pendingMistakes(words: Word[]): number[] {

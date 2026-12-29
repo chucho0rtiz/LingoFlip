@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AccountService } from '@app/core/services/account.service';
 import { AudioLibraryService } from '@app/core/services/audio-library.service';
 import { AccountPanelComponent } from '@app/shared/components/account-panel/account-panel.component';
@@ -11,7 +12,7 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [AccountPanelComponent, AudioPanelComponent, BackupPanelComponent, InstallPanelComponent, OfflineStatusComponent],
+  imports: [AccountPanelComponent, AudioPanelComponent, BackupPanelComponent, InstallPanelComponent, OfflineStatusComponent, RouterLink],
   template: `
     <div class="flex flex-col w-full max-w-2xl mx-auto px-1 md:px-4 gap-5">
       <header class="pt-4">
@@ -32,6 +33,7 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
 
       <app-backup-panel />
       <app-offline-status />
+      <a routerLink="/credits" class="self-start inline-flex items-center min-h-11 text-sm font-bold text-blue-700 underline dark:text-blue-300">Créditos del vocabulario</a>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush

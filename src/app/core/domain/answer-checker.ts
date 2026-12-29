@@ -38,6 +38,11 @@ export function answerVariants(answer: string): string[] {
   return [...new Set([...options, ...withoutNotes].map(normalizeAnswer))].filter(Boolean);
 }
 
+/** Primera opción sin aclaraciones: el significado principal de "alguien/alguna persona" es "alguien". */
+export function mainMeaning(answer: string): string {
+  return answerVariants(answer.split('/')[0]).at(-1) ?? '';
+}
+
 function isMissingAccents(given: string, expected: string): boolean {
   const givenLetters = [...given];
   const expectedLetters = [...expected];

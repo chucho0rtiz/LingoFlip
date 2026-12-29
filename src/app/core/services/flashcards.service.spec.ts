@@ -44,6 +44,17 @@ describe('FlashcardsService', () => {
     expect(cards.stats()).toMatchObject({ correct: 10, total: 10 });
   });
 
+  it('del español al inglés acepta otra palabra con la misma traducción, pero no cualquiera', () => {
+    cards.setPracticeMode('es-en');
+    const alguien = () => vocabulary().filter(word => word.en === 'someone');
+    for (const [answer, result] of [['somebody', 'correct'], ['nobody', 'incorrect']]) {
+      start({ words: alguien });
+      cards.setInput(answer);
+      cards.submit();
+      expect(cards.result()).toBe(result);
+    }
+  });
+
   it.each([20, 50, 100] as const)('una ronda de %i termina con %i aciertos', size => {
     cards.setRoundLength(size);
     start({ words: vocabulary });

@@ -1,8 +1,11 @@
-import { checkAnswer, answerVariants } from './answer-checker';
+import { checkAnswer, answerVariants, mainMeaning } from './answer-checker';
 
 const spanish = (given: string, accepted: string, known: string[] = []) =>
   checkAnswer(given, { accepted: [accepted], language: 'es', knownWords: new Set(known.flatMap(answerVariants)) });
 const english = (given: string, accepted: string) => checkAnswer(given, { accepted: [accepted], language: 'en' });
+
+it.each([['alguien/alguna persona', 'alguien'], ['Seguro (convencido)', 'seguro'], ['', '']])('el significado principal de "%s" es "%s"', (text, main) =>
+  expect(mainMeaning(text)).toBe(main));
 
 describe('checkAnswer', () => {
   it.each(['was', 'were', 'was/were', ' Was / Were '])('acepta "%s" para was/were', given =>

@@ -1,6 +1,6 @@
 import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X, MessageCircle } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
@@ -50,7 +50,7 @@ const SECTION_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, OfflineStatusComponent, LevelProgressComponent, RoundLengthSelectComponent],
+  imports: [CommonModule, LucideAngularModule, OfflineStatusComponent, LevelProgressComponent, RoundLengthSelectComponent, RouterLink],
   template: `
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
@@ -234,7 +234,7 @@ const SECTION_COLORS: Record<string, string> = {
           </div>
         }
       </div>
-
+      <a routerLink="/credits" class="self-center inline-flex items-center min-h-11 text-sm font-bold text-blue-700 underline dark:text-blue-300">Créditos</a>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush

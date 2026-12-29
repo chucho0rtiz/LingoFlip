@@ -1,5 +1,7 @@
 export interface PronounRow {
   person: string;
+  /** Persona en español: permite saber qué fila es sin dar la respuesta. */
+  personEs: string;
   label: string;
   subject: string;
   object: string;
@@ -9,14 +11,14 @@ export interface PronounRow {
 }
 
 export const PRONOUN_TABLE: PronounRow[] = [
-  { person: '1st sg',    label: 'I',       subject: 'I',     object: 'me',   possessiveAdj: 'my',    possessivePron: 'mine',    reflexive: 'myself' },
-  { person: '2nd sg',    label: 'you',     subject: 'you',   object: 'you',  possessiveAdj: 'your',  possessivePron: 'yours',   reflexive: 'yourself' },
-  { person: '3rd sg m',  label: 'he',      subject: 'he',    object: 'him',  possessiveAdj: 'his',   possessivePron: 'his',     reflexive: 'himself' },
-  { person: '3rd sg f',  label: 'she',     subject: 'she',   object: 'her',  possessiveAdj: 'her',   possessivePron: 'hers',    reflexive: 'herself' },
-  { person: '3rd sg n',  label: 'it',      subject: 'it',    object: 'it',   possessiveAdj: 'its',   possessivePron: 'its',     reflexive: 'itself' },
-  { person: '1st pl',    label: 'we',      subject: 'we',    object: 'us',   possessiveAdj: 'our',   possessivePron: 'ours',    reflexive: 'ourselves' },
-  { person: '2nd pl',    label: 'you (pl)', subject: 'you',  object: 'you',  possessiveAdj: 'your',  possessivePron: 'yours',   reflexive: 'yourselves' },
-  { person: '3rd pl',    label: 'they',    subject: 'they',  object: 'them', possessiveAdj: 'their', possessivePron: 'theirs',  reflexive: 'themselves' },
+  { person: '1st sg', personEs: 'yo',    label: 'I',       subject: 'I',     object: 'me',   possessiveAdj: 'my',    possessivePron: 'mine',    reflexive: 'myself' },
+  { person: '2nd sg', personEs: 'tú',    label: 'you',     subject: 'you',   object: 'you',  possessiveAdj: 'your',  possessivePron: 'yours',   reflexive: 'yourself' },
+  { person: '3rd sg m', personEs: 'él',  label: 'he',      subject: 'he',    object: 'him',  possessiveAdj: 'his',   possessivePron: 'his',     reflexive: 'himself' },
+  { person: '3rd sg f', personEs: 'ella',  label: 'she',     subject: 'she',   object: 'her',  possessiveAdj: 'her',   possessivePron: 'hers',    reflexive: 'herself' },
+  { person: '3rd sg n', personEs: 'cosa o animal',  label: 'it',      subject: 'it',    object: 'it',   possessiveAdj: 'its',   possessivePron: '—',       reflexive: 'itself' },
+  { person: '1st pl', personEs: 'nosotros',    label: 'we',      subject: 'we',    object: 'us',   possessiveAdj: 'our',   possessivePron: 'ours',    reflexive: 'ourselves' },
+  { person: '2nd pl', personEs: 'ustedes',    label: 'you (pl)', subject: 'you',  object: 'you',  possessiveAdj: 'your',  possessivePron: 'yours',   reflexive: 'yourselves' },
+  { person: '3rd pl', personEs: 'ellos y ellas',    label: 'they',    subject: 'they',  object: 'them', possessiveAdj: 'their', possessivePron: 'theirs',  reflexive: 'themselves' },
 ];
 
 export const COLUMNS: { key: keyof PronounRow; label: string }[] = [
@@ -40,7 +42,7 @@ export const PRONOUN_RULES: PronounRule[] = [
     type: 'Subject Pronouns',
     icon: 'User',
     description: 'Funcionan como el sujeto de la oración — quien realiza la acción.',
-    usage: 'Siempre antes del verbo principal (o después de verbos auxiliares).',
+    usage: 'En afirmaciones van antes del verbo (I can swim). En preguntas van después del auxiliar o del verbo «to be» (Can you swim?).',
     examples: [
       { en: 'I eat breakfast every day.', es: '(Yo) desayuno todos los días.' },
       { en: 'She speaks English fluently.', es: 'Ella habla inglés con fluidez.' },
@@ -73,7 +75,7 @@ export const PRONOUN_RULES: PronounRule[] = [
     type: 'Possessive Pronouns',
     icon: 'Package',
     description: 'Indican posesión pero reemplazan al sustantivo — nunca van seguidos de un nombre.',
-    usage: 'Se usan solos: mine, yours, his, hers, its, ours, theirs.',
+    usage: 'Se usan solos: mine, yours, his, hers, ours, theirs. («its» casi nunca se usa solo.)',
     examples: [
       { en: 'That book is mine.', es: 'Ese libro es mío.' },
       { en: 'The red car is hers.', es: 'El coche rojo es de ella.' },
@@ -87,7 +89,7 @@ export const PRONOUN_RULES: PronounRule[] = [
     usage: 'Siempre se refieren al sujeto de la oración. Terminan en -self (singular) o -selves (plural).',
     examples: [
       { en: 'I hurt myself while cooking.', es: 'Me lastimé mientras cocinaba.' },
-      { en: 'She taught herself English.', es: 'Ella misma se enseñó inglés.' },
+      { en: 'She taught herself English.', es: 'Ella aprendió inglés por su cuenta.' },
       { en: 'They enjoyed themselves at the party.', es: 'Ellos se divirtieron en la fiesta.' },
     ],
   },

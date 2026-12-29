@@ -34,10 +34,10 @@ import { CheckCircle2 } from 'lucide-angular';
       </div>
       <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 dark:border-slate-700 text-center">
         <p class="text-sm font-black text-blue-600 dark:text-blue-400">stop &rarr; stopped</p>
-        <p class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase">consonante-vocal-consonante: duplicar</p>
+        <p class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase">consonante-vocal-consonante en sílaba fuerte: duplicar (no con w, x, y)</p>
       </div>
     </div>
-    <p class="text-[10px] text-slate-400 dark:text-slate-500 italic font-medium">Nota: "play" termina en "y" pero precedida de vocal, así que no se duplica: play &rarr; played.</p>
+    <p class="text-[10px] text-slate-400 dark:text-slate-500 italic font-medium">Nota: "play" termina en "y" pero precedida de vocal, así que no cambia a "i": play &rarr; played.</p>
   </div>
 
   <div class="bg-white dark:bg-slate-800 p-6 rounded-[32px] border border-blue-50 dark:border-slate-700 shadow-sm">

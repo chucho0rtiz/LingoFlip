@@ -62,7 +62,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
           <h5 class="text-[10px] font-black text-blue-200 uppercase tracking-widest mb-3">Reglas de 3&ordf; Persona (He, She, It)</h5>
           <div class="space-y-3">
             <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl"><span class="text-xs font-medium text-blue-100">General (+S)</span><span class="text-xs font-black">walk &rarr; walks</span></div>
-            <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl"><span class="text-xs font-medium text-blue-100">-o, -ch, -sh, -ss (+ES)</span><span class="text-xs font-black">watch &rarr; watches</span></div>
+            <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl"><span class="text-xs font-medium text-blue-100">-o, -ch, -sh, -s, -x, -z (+ES)</span><span class="text-xs font-black">watch &rarr; watches</span></div>
             <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl"><span class="text-xs font-medium text-blue-100">Consonante + Y (-Y +IES)</span><span class="text-xs font-black">fly &rarr; flies</span></div>
             <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl"><span class="text-xs font-medium text-blue-100">Vocal + Y (+S)</span><span class="text-xs font-black">buy &rarr; buys</span></div>
           </div>
@@ -85,7 +85,7 @@ import { Globe, Clock, Zap } from 'lucide-angular';
       </div>
       <h4 class="text-xl font-black text-blue-900 dark:text-blue-300 uppercase tracking-tight">#3. Presente Progresivo (Ahora)</h4>
     </div>
-    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-6">Se usa para acciones que ocurren <span class="text-emerald-600 font-bold">en este preciso momento</span>.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-6">Se usa para acciones que ocurren <span class="text-emerald-600 font-bold">ahora o en estos días</span>, y para planes ya fijados.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="p-6 bg-emerald-50 dark:bg-emerald-950/30 rounded-3xl border border-emerald-100">
         <h5 class="text-[10px] font-black text-emerald-600 uppercase mb-3">Estructura</h5>
@@ -100,8 +100,8 @@ import { Globe, Clock, Zap } from 'lucide-angular';
         <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase mb-3">Reglas del -ING</h5>
         <div class="space-y-2">
           <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">General:</span><span class="text-blue-600">+ing (playing)</span></div>
-          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">Termina en -e:</span><span class="text-blue-600">-e + ing (making)</span></div>
-          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">C-V-C:</span><span class="text-blue-600">Double + ing (running)</span></div>
+          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">Termina en -e muda:</span><span class="text-blue-600">-e + ing (making)</span></div>
+          <div class="flex justify-between text-xs font-bold"><span class="text-slate-500 dark:text-slate-400">C-V-C:</span><span class="text-blue-600">Double + ing si la sílaba final es fuerte (running, pero opening)</span></div>
         </div>
       </div>
     </div>

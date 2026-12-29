@@ -3,6 +3,9 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LucideAngularModule, Check, X, RefreshCw } from 'lucide-angular';
 import { PRONOUN_TABLE, COLUMNS, PronounRow } from './pronouns.data';
 
+/** Celda sin forma en inglés: se muestra, pero no se pregunta. */
+const NO_FORM = '—';
+
 interface CellState {
   row: number;
   col: string;
@@ -56,6 +59,7 @@ interface CellState {
         <table class="w-full text-xs md:text-sm border-collapse">
           <thead>
             <tr class="bg-blue-50 dark:bg-slate-800/50">
+              <th class="px-2 md:px-3 py-3 text-center text-[9px] md:text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider border-r border-slate-200 dark:border-slate-700">Persona</th>
               @for (col of columns; track col.key) {
                 <th class="px-2 md:px-3 py-3 text-center text-[9px] md:text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider border-r border-slate-200 dark:border-slate-700 last:border-r-0 min-w-[90px] md:min-w-[120px]">
                   {{ col.label }}
@@ -66,6 +70,7 @@ interface CellState {
           <tbody>
             @for (row of rows; track row.person; let ri = $index) {
               <tr class="border-t border-slate-100 dark:border-slate-700/50 even:bg-slate-50/50 dark:even:bg-slate-800/20">
+                <th scope="row" class="px-2 md:px-3 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 border-r border-slate-100 dark:border-slate-700/50">{{ row.personEs }}</th>
                 @for (col of columns; track col.key) {
                   <td class="px-2 md:px-3 py-2.5 border-r border-slate-100 dark:border-slate-700/50 last:border-r-0 text-center">
                     @let cell = getCell(ri, col.key);
@@ -200,9 +205,8 @@ export class PronounsPracticeComponent {
         });
       }
     }
-    const totalCells = all.length;
     const blankCount = 13 + Math.floor(Math.random() * 19);
-    const shuffled = [...Array(totalCells).keys()];
+    const shuffled = [...all.keys()].filter(i => all[i].value !== NO_FORM);
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];

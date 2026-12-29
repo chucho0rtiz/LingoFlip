@@ -63,7 +63,7 @@ import { Globe, BookOpen, Zap } from 'lucide-angular';
     <div class="p-6 bg-amber-50 dark:bg-amber-950/30 rounded-3xl border border-amber-100 flex flex-col md:flex-row items-center gap-6">
       <div class="flex-1">
         <p class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-          &iexcl;A diferencia del espa&ntilde;ol, el adjetivo <span class="text-amber-600 font-black">SIEMPRE</span> va antes del sustantivo!
+          &iexcl;A diferencia del espa&ntilde;ol, el adjetivo va <span class="text-amber-600 font-black">ANTES</span> del sustantivo (a blue car)! Con «to be» va después: The car is blue.
         </p>
       </div>
       <div class="flex flex-col gap-2 shrink-0">
@@ -82,5 +82,5 @@ import { Globe, BookOpen, Zap } from 'lucide-angular';
 })
 export class BasicsContentComponent {
   Globe = Globe; BookOpen = BookOpen; Zap = Zap;
-  pronouns = [{en:'I',es:'Yo'},{en:'You',es:'T\u00fa/Usted'},{en:'He',es:'\u00c9l'},{en:'She',es:'Ella'},{en:'It',es:'Eso'},{en:'We',es:'Nosotros'},{en:'You',es:'Ustedes'},{en:'They',es:'Ellos'}];
+  pronouns = [{en:'I',es:'Yo'},{en:'You',es:'T\u00fa/Usted'},{en:'He',es:'\u00c9l'},{en:'She',es:'Ella'},{en:'It',es:'Él/Ella (cosa o animal)'},{en:'We',es:'Nosotros'},{en:'You',es:'Ustedes'},{en:'They',es:'Ellos/Ellas'}];
 }

@@ -1931,7 +1931,7 @@
                             "gender": "femenino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/pɛtroʊl steɪʃʌn/",
+                            "ipa_en": "/pɛtrʌl steɪʃʌn/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -2847,7 +2847,7 @@
                             "example": "Recoge tus cosas. / Pick up your stuff.",
                             "type": "noun",
                             "gender": "femenino",
-                            "plural": false,
+                            "plural": true,
                             "nivel": "A2",
                             "ipa_en": "/stʌf/",
                             "audio_en": "",
@@ -4170,7 +4170,7 @@
                         {
                             "en": "curse",
                             "es": "maldición",
-                            "example": "La bruja lanzó una maldición. / The witch put a curse on him.",
+                            "example": "La bruja le lanzó una maldición. / The witch put a curse on him.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -5901,7 +5901,7 @@
                         },
                         {
                             "en": "leave",
-                            "es": "dejar",
+                            "es": "dejar/irse/salir",
                             "formPas": "left",
                             "FormPart": "left",
                             "example": "Me voy ahora. / I leave now.",
@@ -5925,7 +5925,7 @@
                         },
                         {
                             "en": "keep",
-                            "es": "mantener",
+                            "es": "mantener/guardar/quedarse con",
                             "formPas": "kept",
                             "FormPart": "kept",
                             "example": "Me quedo con el cambio. / I keep the change.",
@@ -6028,7 +6028,7 @@
                         },
                         {
                             "en": "stand",
-                            "es": "estar de pie",
+                            "es": "estar de pie/pararse/levantarse",
                             "formPas": "stood",
                             "FormPart": "stood",
                             "example": "Me levanto. / I stand up.",
@@ -6079,7 +6079,7 @@
                         },
                         {
                             "en": "set",
-                            "es": "establecer",
+                            "es": "establecer/poner",
                             "formPas": "set",
                             "FormPart": "set",
                             "example": "Pongo la mesa. / I set the table.",
@@ -6112,7 +6112,7 @@
                             "example": "Dirijo el equipo. / I lead the team.",
                             "type": "verb",
                             "nivel": "A2",
-                            "ipa_en": "/lɛd/",
+                            "ipa_en": "/lid/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -6148,7 +6148,7 @@
                             "example": "Leo libros. / I read books.",
                             "type": "verb",
                             "nivel": "A2",
-                            "ipa_en": "/rɛd/",
+                            "ipa_en": "/rid/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -6445,7 +6445,7 @@
                         },
                         {
                             "en": "rise",
-                            "es": "subir/elevarse",
+                            "es": "subir/elevarse/salir (el sol)",
                             "formPas": "rose",
                             "FormPart": "risen",
                             "example": "El sol sale temprano. / The sun rises early.",
@@ -6460,7 +6460,7 @@
                             "es": "sacudir",
                             "formPas": "shook",
                             "FormPart": "shaken",
-                            "example": "Doy la mano. / I shake hands.",
+                            "example": "Sacudo la botella. / I shake the bottle.",
                             "type": "verb",
                             "nivel": "A2",
                             "ipa_en": "/ʃeɪk/",
@@ -6493,7 +6493,7 @@
                         },
                         {
                             "en": "wear",
-                            "es": "usar ropa",
+                            "es": "usar (ropa)/llevar puesto",
                             "formPas": "wore",
                             "FormPart": "worn",
                             "example": "Uso una camisa. / I wear a shirt.",
@@ -6532,7 +6532,7 @@
                             "es": "dibujar",
                             "formPas": "drew",
                             "FormPart": "drawn",
-                            "example": "Dibujo un dibujo. / I draw a picture.",
+                            "example": "Dibujo una casa. / I draw a house.",
                             "type": "verb",
                             "es_alt": [
                                 "empate (a tie/draw in a game)"
@@ -6619,7 +6619,7 @@
                             "es": "significar",
                             "formPas": "meant",
                             "FormPart": "meant",
-                            "example": "Lo digo en serio. / I mean it.",
+                            "example": "¿Qué significa esta palabra? / What does this word mean?",
                             "type": "verb",
                             "es_alt": [
                                 "cruel/malo (unkind, adjective sense)"
@@ -6670,7 +6670,7 @@
                             "es": "golpear",
                             "formPas": "struck",
                             "FormPart": "struck",
-                            "example": "Enciendo el fósforo. / I strike the match.",
+                            "example": "Golpeo la pelota con el bate. / I strike the ball with the bat.",
                             "type": "verb",
                             "nivel": "A2",
                             "ipa_en": "/straɪk/",
@@ -6787,7 +6787,7 @@
                         },
                         {
                             "en": "spread",
-                            "es": "extender",
+                            "es": "extender/untar",
                             "formPas": "spread",
                             "FormPart": "spread",
                             "example": "Unto mantequilla. / I spread butter.",
@@ -7018,7 +7018,7 @@
                             "es": "morar",
                             "formPas": "dwelt",
                             "FormPart": "dwelt",
-                            "example": "No quiero quedarme en el pasado. / I do not want to dwell on the past.",
+                            "example": "Muchos animales moran en el bosque. / Many animals dwell in the forest.",
                             "type": "verb",
                             "nivel": "B2",
                             "ipa_en": "/dwɛl/",
@@ -7305,7 +7305,7 @@
                             "en": "sneak",
                             "es": "escabullirse",
                             "formPas": "sneaked/snuck",
-                            "FormPart": "snuck",
+                            "FormPart": "sneaked/snuck",
                             "example": "Me escabullo por la puerta trasera. / I sneak out the back door.",
                             "type": "verb",
                             "nivel": "B1",
@@ -7321,7 +7321,7 @@
                             "example": "Siembro las semillas. / I sow the seeds.",
                             "type": "verb",
                             "nivel": "B1",
-                            "ipa_en": "/saʊ/",
+                            "ipa_en": "/soʊ/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -7719,7 +7719,7 @@
                             "example": "Cierro la puerta. / I close the door.",
                             "type": "verb",
                             "nivel": "A1",
-                            "ipa_en": "/kloʊs/",
+                            "ipa_en": "/kloʊz/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -7730,7 +7730,7 @@
                             "example": "Combino los ingredientes. / I combine the ingredients.",
                             "type": "verb",
                             "nivel": "A2",
-                            "ipa_en": "/kɑmbaɪn/",
+                            "ipa_en": "/kʌmbaɪn/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -7912,7 +7912,7 @@
                         },
                         {
                             "en": "earn",
-                            "es": "ganar dinero",
+                            "es": "ganar (dinero)",
                             "formPas": "earned",
                             "example": "Gano dinero. / I earn money.",
                             "type": "verb",
@@ -8090,7 +8090,7 @@
                             "en": "hunt",
                             "es": "cazar",
                             "formPas": "hunted",
-                            "example": "Cazo por comida. / I hunt for food.",
+                            "example": "Cazo para comer. / I hunt for food.",
                             "type": "verb",
                             "nivel": "A2",
                             "ipa_en": "/hʌnt/",
@@ -8420,7 +8420,7 @@
                                 "presente (adjective: current)"
                             ],
                             "nivel": "A2",
-                            "ipa_en": "/prɛzʌnt/",
+                            "ipa_en": "/prɪzɛnt/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -8459,9 +8459,9 @@
                         },
                         {
                             "en": "pull",
-                            "es": "tirar",
+                            "es": "halar/jalar/tirar de",
                             "formPas": "pulled",
-                            "example": "Tiro de la cuerda. / I pull the rope.",
+                            "example": "Halo la cuerda. / I pull the rope.",
                             "type": "verb",
                             "nivel": "A1",
                             "ipa_en": "/pʊl/",
@@ -8670,7 +8670,7 @@
                             "en": "shout",
                             "es": "gritar",
                             "formPas": "shouted",
-                            "example": "Grito por ayuda. / I shout for help.",
+                            "example": "Grito pidiendo ayuda. / I shout for help.",
                             "type": "verb",
                             "nivel": "A1",
                             "ipa_en": "/ʃaʊt/",
@@ -8932,7 +8932,7 @@
                         },
                         {
                             "en": "wave",
-                            "es": "agitar",
+                            "es": "agitar/saludar con la mano",
                             "formPas": "waved",
                             "example": "Saludo con la mano. / I wave my hand.",
                             "type": "verb",
@@ -8990,7 +8990,7 @@
                         },
                         {
                             "en": "knock",
-                            "es": "golpear",
+                            "es": "golpear/tocar (la puerta)",
                             "formPas": "knocked",
                             "example": "Toco la puerta. / I knock on the door.",
                             "type": "verb",
@@ -9406,7 +9406,7 @@
                             "example": "Vivo en París. / I live in Paris.",
                             "type": "verb",
                             "nivel": "A1",
-                            "ipa_en": "/laɪv/",
+                            "ipa_en": "/lɪv/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -11417,7 +11417,7 @@
                         {
                             "en": "take over",
                             "es": "hacerse cargo",
-                            "example": "Él asume la empresa. / He takes over the company.",
+                            "example": "Él se hace cargo de la empresa. / He takes over the company.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/teɪk oʊvɜr/",
@@ -11497,7 +11497,7 @@
                         {
                             "en": "come up with",
                             "es": "idear",
-                            "example": "Ideo una idea. / I come up with an idea.",
+                            "example": "Se me ocurre un plan. / I come up with a plan.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/kʌm ʌp wɪð/",
@@ -11527,7 +11527,7 @@
                         {
                             "en": "run into",
                             "es": "encontrarse con",
-                            "example": "Me encuentro a mi amigo. / I run into my friend.",
+                            "example": "Me encuentro con mi amigo. / I run into my friend.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/rʌn ɪntu/",
@@ -11597,7 +11597,7 @@
                         {
                             "en": "hold off",
                             "es": "posponer",
-                            "example": "Posponemos la decisión. / We hold off the decision.",
+                            "example": "Posponemos la decisión. / We hold off on the decision.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/hoʊld ɔf/",
@@ -11647,7 +11647,7 @@
                         {
                             "en": "set back",
                             "es": "retrasar",
-                            "example": "El retraso nos afecta. / The delay sets us back.",
+                            "example": "El problema nos retrasa. / The problem sets us back.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/sɛt bæk/",
@@ -11717,7 +11717,7 @@
                         {
                             "en": "work out",
                             "es": "ejercitarse",
-                            "example": "Ejercito en el gimnasio. / I work out at the gym.",
+                            "example": "Me ejercito en el gimnasio. / I work out at the gym.",
                             "type": "phrasal verb",
                             "nivel": "A2",
                             "ipa_en": "/wɜrk aʊt/",
@@ -11777,7 +11777,7 @@
                         {
                             "en": "bring in",
                             "es": "introducir",
-                            "example": "Traigo la cosecha. / I bring in the harvest.",
+                            "example": "Introducimos una nueva norma. / We bring in a new rule.",
                             "type": "phrasal verb",
                             "nivel": "B1",
                             "ipa_en": "/brɪŋ ɪn/",
@@ -11866,7 +11866,7 @@
                         },
                         {
                             "en": "check up on",
-                            "es": "investigar",
+                            "es": "vigilar/ver cómo está",
                             "example": "Vigilo a mi mamá. / I check up on my mom.",
                             "type": "phrasal verb",
                             "nivel": "A2",
@@ -11916,7 +11916,7 @@
                         },
                         {
                             "en": "come out",
-                            "es": "publicar",
+                            "es": "salir/publicarse",
                             "example": "El libro sale pronto. / The book comes out soon.",
                             "type": "phrasal verb",
                             "nivel": "B1",
@@ -11946,7 +11946,7 @@
                         },
                         {
                             "en": "count on",
-                            "es": "depender de",
+                            "es": "contar con",
                             "example": "Cuento contigo. / I count on you.",
                             "type": "phrasal verb",
                             "nivel": "B1",
@@ -12096,7 +12096,7 @@
                         },
                         {
                             "en": "get ahead",
-                            "es": "sobresalir",
+                            "es": "progresar/salir adelante",
                             "example": "Quiero progresar. / I want to get ahead.",
                             "type": "phrasal verb",
                             "nivel": "A2",
@@ -12616,7 +12616,7 @@
                         },
                         {
                             "en": "play along",
-                            "es": "hacer caso",
+                            "es": "seguir la corriente",
                             "example": "Sigo la corriente. / I play along.",
                             "type": "phrasal verb",
                             "nivel": "B1",
@@ -12656,7 +12656,7 @@
                         },
                         {
                             "en": "pull in",
-                            "es": "entrar",
+                            "es": "llegar (un tren o carro)",
                             "example": "El tren llega. / The train pulls in.",
                             "type": "phrasal verb",
                             "nivel": "B1",
@@ -12696,7 +12696,7 @@
                         },
                         {
                             "en": "push through",
-                            "es": "lograr",
+                            "es": "abrirse paso/sacar adelante",
                             "example": "Atravieso la multitud. / I push through the crowd.",
                             "type": "phrasal verb",
                             "nivel": "B1",
@@ -12790,7 +12790,7 @@
                             "example": "La tienda cierra. / The store closes down.",
                             "type": "phrasal verb",
                             "nivel": "B1",
-                            "ipa_en": "/kloʊs daʊn/",
+                            "ipa_en": "/kloʊz daʊn/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -13297,7 +13297,7 @@
                         {
                             "en": "turn away",
                             "es": "rechazar",
-                            "example": "Rechazo la oferta. / I turn away the offer.",
+                            "example": "El portero rechaza a varias personas en la entrada. / The doorman turns away several people at the entrance.",
                             "type": "phrasal verb",
                             "nivel": "B2",
                             "ipa_en": "/tɜrn ʌweɪ/",
@@ -13495,8 +13495,8 @@
                         },
                         {
                             "en": "be supposed to",
-                            "es": "suponerse",
-                            "example": "Deberías estar aquí a las tres. / You are supposed to be here at three.",
+                            "es": "se supone que",
+                            "example": "Se supone que debes estar aquí a las tres. / You are supposed to be here at three.",
                             "type": "modal verb",
                             "nivel": "B1",
                             "ipa_en": "/bi sʌpoʊzd tu/",
@@ -13519,7 +13519,7 @@
                             "example": "Estoy acostumbrado a madrugar. / I am used to waking up early.",
                             "type": "modal verb",
                             "nivel": "B1",
-                            "ipa_en": "/bi juzd tu/",
+                            "ipa_en": "/bi just tu/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -13559,7 +13559,7 @@
                             "example": "Solía jugar al fútbol de niño. / I used to play soccer as a child.",
                             "type": "modal verb",
                             "nivel": "B1",
-                            "ipa_en": "/juzd tu/",
+                            "ipa_en": "/just tu/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -14339,7 +14339,7 @@
                             "id": "open#2",
                             "en": "open",
                             "es": "abierto",
-                            "example": "Abro la puerta. / I open the door.",
+                            "example": "La puerta está abierta. / The door is open.",
                             "type": "adjective",
                             "nivel": "A1",
                             "ipa_en": "/oʊpʌn/",
@@ -14398,8 +14398,8 @@
                         },
                         {
                             "en": "loud",
-                            "es": "ruidoso",
-                            "example": "La música es ruidosa. / The music is loud.",
+                            "es": "fuerte (sonido)",
+                            "example": "La música está muy fuerte. / The music is very loud.",
                             "type": "adjective",
                             "nivel": "A1",
                             "ipa_en": "/laʊd/",
@@ -14669,7 +14669,7 @@
                         {
                             "en": "calm",
                             "es": "sereno",
-                            "example": "Mantén la calma. / Keep calm.",
+                            "example": "El mar está sereno. / The sea is calm.",
                             "type": "adjective",
                             "nivel": "B1",
                             "ipa_en": "/kɑm/",
@@ -15073,7 +15073,7 @@
                             "example": "Es un orador elocuente. / He is an articulate speaker.",
                             "type": "adjective",
                             "nivel": "B2",
-                            "ipa_en": "/ɑrtɪkjʌleɪt/",
+                            "ipa_en": "/ɑrtɪkjʌlʌt/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -15220,7 +15220,7 @@
                         {
                             "en": "diligent",
                             "es": "diligente",
-                            "example": "Es un estudiante diligente. / She is a diligent student.",
+                            "example": "Es una estudiante diligente. / She is a diligent student.",
                             "type": "adjective",
                             "nivel": "B2",
                             "ipa_en": "/dɪlɪdʒʌnt/",
@@ -15580,7 +15580,7 @@
                         {
                             "en": "resourceful",
                             "es": "ingenioso/recursivo",
-                            "example": "Es muy ingenioso resolviendo problemas. / She is resourceful at solving problems.",
+                            "example": "Es muy ingeniosa resolviendo problemas. / She is resourceful at solving problems.",
                             "type": "adjective",
                             "nivel": "B2",
                             "ipa_en": "/risɔrsfʌl/",
@@ -16840,7 +16840,7 @@
                         {
                             "en": "female",
                             "es": "femenino/hembra",
-                            "example": "La leona es la hembra. / A lioness is a female lion.",
+                            "example": "La leona es la hembra del león. / A lioness is a female lion.",
                             "type": "adjective",
                             "nivel": "A2",
                             "ipa_en": "/fimeɪl/",
@@ -18136,7 +18136,7 @@
                         {
                             "en": "yet",
                             "es": "aún",
-                            "example": "¿Ya has comido? / Have you eaten yet?",
+                            "example": "Aún no he comido. / I haven't eaten yet.",
                             "type": "adverb",
                             "nivel": "A2",
                             "ipa_en": "/jɛt/",
@@ -19416,7 +19416,7 @@
                         {
                             "en": "obediently",
                             "es": "obedientemente",
-                            "example": "El perro obedece obedientemente. / The dog obeys obediently.",
+                            "example": "El perro se sentó obedientemente. / The dog sat down obediently.",
                             "type": "adverb",
                             "nivel": "B2",
                             "ipa_en": "/oʊbidiʌntli/",
@@ -20642,7 +20642,7 @@
                         {
                             "en": "versus",
                             "es": "contra",
-                            "example": "El equipo juega contra el rival. / The team plays versus the rival.",
+                            "example": "El partido es Brasil contra Perú. / The match is Brazil versus Peru.",
                             "type": "preposition",
                             "nivel": "B1",
                             "ipa_en": "/vɜrsʌs/",
@@ -21116,7 +21116,7 @@
                         {
                             "en": "as long as",
                             "es": "siempre y cuando",
-                            "example": "Me quedaré mientras me necesites. / I will stay as long as you need me.",
+                            "example": "Puedes quedarte siempre y cuando no hagas ruido. / You can stay as long as you don't make noise.",
                             "type": "conjunction",
                             "nivel": "A2",
                             "ipa_en": "/æz lɔŋ æz/",
@@ -21126,7 +21126,7 @@
                         {
                             "en": "in order that",
                             "es": "para que",
-                            "example": "Hablo despacio para que me entiendan. / I speak slowly in order that they understand me.",
+                            "example": "Hablo despacio para que me puedan entender. / I speak slowly in order that they can understand me.",
                             "type": "conjunction",
                             "nivel": "B1",
                             "ipa_en": "/ɪn ɔrdɜr ðæt/",
@@ -21495,7 +21495,7 @@
                             "type": "conditional",
                             "conditional_type": "second",
                             "nivel": "B1",
-                            "ipa_en": "/ɪf aɪ hæd taɪm aɪ wʊd rɛd mɔr/",
+                            "ipa_en": "/ɪf aɪ hæd taɪm aɪ wʊd rid mɔr/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -22065,7 +22065,7 @@
                             "type": "conditional",
                             "conditional_type": "second",
                             "nivel": "B1",
-                            "ipa_en": "/ɪf ʃi spoʊk frɛntʃ ʃi wʊd laɪv ɪn pɛrɪs/",
+                            "ipa_en": "/ɪf ʃi spoʊk frɛntʃ ʃi wʊd lɪv ɪn pɛrɪs/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -22423,7 +22423,7 @@
                         {
                             "en": "couple",
                             "es": "pareja",
-                            "example": "Estaré allí en un par de minutos. / I will be there in a couple of minutes.",
+                            "example": "Son una pareja muy feliz. / They are a very happy couple.",
                             "type": "number",
                             "nivel": "A2",
                             "ipa_en": "/kʌpʌl/",
@@ -22483,7 +22483,7 @@
                         {
                             "en": "percent",
                             "es": "por ciento",
-                            "example": "Di el cien por ciento. / Say one hundred percent.",
+                            "example": "Estoy cien por ciento seguro. / I am one hundred percent sure.",
                             "type": "number",
                             "nivel": "B1",
                             "ipa_en": "/pɜrsɛnt/",
@@ -22873,7 +22873,7 @@
                         {
                             "en": "a couple of",
                             "es": "un par de",
-                            "example": "Tengo un par de zapatos nuevos. / I have a couple of new shoes.",
+                            "example": "Compré un par de libros. / I bought a couple of books.",
                             "type": "number",
                             "nivel": "A2",
                             "ipa_en": "/ʌ kʌpʌl ʌv/",
@@ -23198,7 +23198,7 @@
                         },
                         {
                             "en": "grey",
-                            "es": "gris",
+                            "es": "gris (ortografía británica)",
                             "example": "El traje es gris. / The suit is grey.",
                             "type": "color",
                             "nivel": "A1",
@@ -23209,7 +23209,7 @@
                         {
                             "en": "silver",
                             "es": "plateado",
-                            "example": "Uso un anillo de plata. / I wear a silver ring.",
+                            "example": "El carro es plateado. / The car is silver.",
                             "type": "color",
                             "nivel": "A1",
                             "ipa_en": "/sɪlvɜr/",
@@ -23219,7 +23219,7 @@
                         {
                             "en": "gold",
                             "es": "dorado",
-                            "example": "El reloj es de oro. / The watch is gold.",
+                            "example": "Los zapatos son dorados. / The shoes are gold.",
                             "type": "color",
                             "nivel": "A1",
                             "ipa_en": "/ɡoʊld/",
@@ -23359,7 +23359,7 @@
                         {
                             "en": "tan",
                             "es": "marrón claro/canela",
-                            "example": "Uso zapatos tostados. / I wear tan shoes.",
+                            "example": "Uso zapatos color canela. / I wear tan shoes.",
                             "type": "color",
                             "nivel": "B1",
                             "ipa_en": "/tæn/",
@@ -23568,7 +23568,7 @@
                         },
                         {
                             "en": "russet",
-                            "es": "parduzco",
+                            "es": "rojizo/pardo rojizo",
                             "example": "Las hojas son rojizas. / The leaves are russet.",
                             "type": "color",
                             "nivel": "B1",
@@ -24050,7 +24050,7 @@
                         {
                             "en": "sweet potato",
                             "es": "batata",
-                            "example": "Me gusta la batata. / I like sweet potatos.",
+                            "example": "Me gusta la batata. / I like sweet potatoes.",
                             "type": "vegetable",
                             "nivel": "A2",
                             "ipa_en": "/swit pʌteɪtoʊ/",
@@ -24355,8 +24355,8 @@
                         },
                         {
                             "en": "banana",
-                            "es": "plátano",
-                            "example": "Me gusta el plátano. / I like bananas.",
+                            "es": "banano/plátano",
+                            "example": "Me gusta el banano. / I like bananas.",
                             "type": "fruit",
                             "nivel": "A1",
                             "ipa_en": "/bʌnænʌ/",
@@ -24854,7 +24854,7 @@
                         {
                             "en": "beef",
                             "es": "res",
-                            "example": "Me gusta la res. / I like beef.",
+                            "example": "Me gusta la carne de res. / I like beef.",
                             "type": "meat",
                             "nivel": "A1",
                             "ipa_en": "/bif/",
@@ -25353,7 +25353,7 @@
                         },
                         {
                             "en": "catfish",
-                            "es": "pez gato",
+                            "es": "bagre/pez gato",
                             "example": "Me gusta el pez gato. / I like catfish.",
                             "type": "meat",
                             "nivel": "B1",
@@ -25529,7 +25529,7 @@
                         },
                         {
                             "en": "peanuts",
-                            "es": "cacahuetes",
+                            "es": "maní/cacahuetes",
                             "example": "Me gustan los cacahuetes. / I like peanuts.",
                             "type": "grain",
                             "nivel": "A1",
@@ -25539,7 +25539,7 @@
                         },
                         {
                             "en": "cashew",
-                            "es": "anacardo",
+                            "es": "marañón/anacardo",
                             "example": "Me gusta el anacardo. / I like cashews.",
                             "type": "grain",
                             "nivel": "A2",
@@ -25599,7 +25599,7 @@
                         },
                         {
                             "en": "popcorn",
-                            "es": "palomitas de maíz",
+                            "es": "crispetas/palomitas de maíz",
                             "example": "Me gustan las palomitas de maíz. / I like popcorn.",
                             "type": "grain",
                             "nivel": "A2",
@@ -26398,7 +26398,7 @@
                         },
                         {
                             "en": "waffle",
-                            "es": "gofre",
+                            "es": "waffle/gofre",
                             "example": "Me gusta el gofre. / I like waffles.",
                             "type": "noun",
                             "gender": "masculino",
@@ -26506,10 +26506,10 @@
                         },
                         {
                             "en": "paprika",
-                            "es": "pimentón",
-                            "example": "Me gusta el pimentón. / I like paprika.",
+                            "es": "paprika/pimentón en polvo",
+                            "example": "Me gusta la paprika. / I like paprika.",
                             "type": "noun",
-                            "gender": "masculino",
+                            "gender": "femenino",
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/pæprikʌ/",
@@ -26566,7 +26566,7 @@
                         },
                         {
                             "en": "soy sauce",
-                            "es": "salsa de soja",
+                            "es": "salsa de soya/salsa de soja",
                             "example": "Me gusta la salsa de soja. / I like soy sauce.",
                             "type": "noun",
                             "gender": "femenino",
@@ -26590,7 +26590,7 @@
                         },
                         {
                             "en": "espresso",
-                            "es": "espreso",
+                            "es": "espresso/expreso",
                             "example": "Me gusta el espreso. / I like espresso.",
                             "type": "noun",
                             "gender": "masculino",
@@ -26807,7 +26807,7 @@
                         },
                         {
                             "en": "popcorn",
-                            "es": "palomitas",
+                            "es": "crispetas/palomitas",
                             "example": "Me gustan las palomitas. / I like popcorn.",
                             "type": "noun",
                             "gender": "femenino",
@@ -27669,7 +27669,7 @@
                         {
                             "en": "pan",
                             "es": "sartén",
-                            "example": "Me gusta la sartén. / I like the pan.",
+                            "example": "Me gusta el sartén. / I like the pan.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -27681,7 +27681,7 @@
                         {
                             "en": "skillet",
                             "es": "sartén",
-                            "example": "Me gusta la sartén. / I like the skillet.",
+                            "example": "Me gusta el sartén. / I like the skillet.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -27828,7 +27828,7 @@
                             "example": "Me gustan las pinzas. / I like the tongs.",
                             "type": "noun",
                             "gender": "femenino",
-                            "plural": false,
+                            "plural": true,
                             "nivel": "A2",
                             "ipa_en": "/tɑŋz/",
                             "audio_en": "",
@@ -29398,7 +29398,7 @@
                         {
                             "en": "hawk",
                             "es": "halcón/gavilán",
-                            "example": "Veo un halcón cazador. / I see a hawk.",
+                            "example": "Veo un halcón. / I see a hawk.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -30282,7 +30282,7 @@
                             "es": "tierra",
                             "example": "Vivimos en la Tierra. / We live on Earth.",
                             "type": "noun",
-                            "gender": "masculino",
+                            "gender": "femenino",
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/ɜrθ/",
@@ -31093,7 +31093,7 @@
                             "es": "noche (primeras horas)/atardecer",
                             "example": "Vemos televisión por la noche. / We watch TV in the evening.",
                             "type": "noun",
-                            "gender": "masculino",
+                            "gender": "femenino",
                             "plural": false,
                             "nivel": "A1",
                             "ipa_en": "/ivnɪŋ/",
@@ -32992,7 +32992,7 @@
                         },
                         {
                             "en": "wash the car",
-                            "es": "lavar el coche",
+                            "es": "lavar el carro/lavar el coche",
                             "example": "Lavo el coche por la mañana. / I wash the car in the morning.",
                             "type": "verb phrase",
                             "nivel": "A1",
@@ -33314,7 +33314,7 @@
                         },
                         {
                             "en": "jeans",
-                            "es": "vaqueros",
+                            "es": "jeans/bluyines/vaqueros",
                             "example": "Uso vaqueros. / I wear jeans.",
                             "type": "noun",
                             "gender": "masculino",
@@ -33531,7 +33531,7 @@
                         },
                         {
                             "en": "sneakers",
-                            "es": "zapatillas",
+                            "es": "tenis/zapatillas",
                             "example": "Uso zapatillas. / I wear sneakers.",
                             "type": "noun",
                             "gender": "femenino",
@@ -33543,7 +33543,7 @@
                         },
                         {
                             "en": "socks",
-                            "es": "calcetines",
+                            "es": "medias/calcetines",
                             "example": "Uso calcetines. / I wear socks.",
                             "type": "noun",
                             "gender": "masculino",
@@ -33567,7 +33567,7 @@
                         },
                         {
                             "en": "bra",
-                            "es": "sujetador",
+                            "es": "brasier/sostén/sujetador",
                             "example": "Uso un sujetador. / I wear a bra.",
                             "type": "noun",
                             "gender": "masculino",
@@ -33639,8 +33639,8 @@
                         },
                         {
                             "en": "purse",
-                            "es": "bolsa",
-                            "example": "Llevo una bolsa. / I carry a purse.",
+                            "es": "cartera/bolso",
+                            "example": "Llevo una cartera. / I carry a purse.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -33690,7 +33690,7 @@
                             "es": "gafas de sol",
                             "example": "Uso gafas de sol. / I wear sunglasses.",
                             "type": "noun",
-                            "gender": "masculino",
+                            "gender": "femenino",
                             "plural": true,
                             "nivel": "A2",
                             "ipa_en": "/sʌnɡlæsɪz/",
@@ -33772,54 +33772,6 @@
                             "audio_es": ""
                         },
                         {
-                            "en": "rug",
-                            "es": "alfombra",
-                            "example": "Esta es mi alfombra. / This is my rug.",
-                            "type": "noun",
-                            "gender": "femenino",
-                            "plural": false,
-                            "nivel": "A2",
-                            "ipa_en": "/rʌɡ/",
-                            "audio_en": "",
-                            "audio_es": ""
-                        },
-                        {
-                            "en": "lamp",
-                            "es": "lámpara",
-                            "example": "Esta es mi lámpara. / This is my lamp.",
-                            "type": "noun",
-                            "gender": "femenino",
-                            "plural": false,
-                            "nivel": "A2",
-                            "ipa_en": "/læmp/",
-                            "audio_en": "",
-                            "audio_es": ""
-                        },
-                        {
-                            "en": "candle",
-                            "es": "vela",
-                            "example": "Esta es mi vela. / This is my candle.",
-                            "type": "noun",
-                            "gender": "femenino",
-                            "plural": false,
-                            "nivel": "A2",
-                            "ipa_en": "/kændʌl/",
-                            "audio_en": "",
-                            "audio_es": ""
-                        },
-                        {
-                            "en": "vase",
-                            "es": "jarrón",
-                            "example": "Este es mi jarrón. / This is my vase.",
-                            "type": "noun",
-                            "gender": "masculino",
-                            "plural": false,
-                            "nivel": "A2",
-                            "ipa_en": "/veɪs/",
-                            "audio_en": "",
-                            "audio_es": ""
-                        },
-                        {
                             "en": "ankle boots",
                             "es": "botines",
                             "example": "Uso botines. / I wear ankle boots.",
@@ -33846,7 +33798,7 @@
                         {
                             "en": "bow tie",
                             "es": "corbatín/pajarita",
-                            "example": "Uso un moño de corbata. / I wear a bow tie.",
+                            "example": "Uso un corbatín. / I wear a bow tie.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -33989,8 +33941,8 @@
                         },
                         {
                             "en": "loafers",
-                            "es": "zapatos de vestir",
-                            "example": "Uso zapatos de vestir. / I wear loafers.",
+                            "es": "mocasines",
+                            "example": "Uso mocasines. / I wear loafers.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": true,
@@ -34399,7 +34351,7 @@
                         {
                             "en": "onesie",
                             "es": "pijama de una pieza",
-                            "example": "Uso un pijama de una pieza. / I wear an onesie.",
+                            "example": "Uso un pijama de una pieza. / I wear a onesie.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -35518,7 +35470,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/durnɑb/",
+                            "ipa_en": "/dɔrnɑb/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -35747,6 +35699,54 @@
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/ɛskʌleɪtɜr/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "rug",
+                            "es": "alfombra",
+                            "example": "Esta es mi alfombra. / This is my rug.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": false,
+                            "nivel": "A2",
+                            "ipa_en": "/rʌɡ/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "lamp",
+                            "es": "lámpara",
+                            "example": "Esta es mi lámpara. / This is my lamp.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": false,
+                            "nivel": "A2",
+                            "ipa_en": "/læmp/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "candle",
+                            "es": "vela",
+                            "example": "Esta es mi vela. / This is my candle.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": false,
+                            "nivel": "A2",
+                            "ipa_en": "/kændʌl/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "vase",
+                            "es": "jarrón",
+                            "example": "Este es mi jarrón. / This is my vase.",
+                            "type": "noun",
+                            "gender": "masculino",
+                            "plural": false,
+                            "nivel": "A2",
+                            "ipa_en": "/veɪs/",
                             "audio_en": "",
                             "audio_es": ""
                         }
@@ -36025,7 +36025,7 @@
                             "es": "divorcio",
                             "example": "Este es mi divorcio. / This is my divorce.",
                             "type": "noun",
-                            "gender": "femenino",
+                            "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/dɪvɔrs/",
@@ -36059,7 +36059,7 @@
                         {
                             "en": "baby",
                             "es": "bebé",
-                            "example": "Esta es mi bebé. / This is my baby.",
+                            "example": "Este es mi bebé. / This is my baby.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -36131,7 +36131,7 @@
                         {
                             "en": "in-law",
                             "es": "pariente político",
-                            "example": "Este es mi suegro. / This is my in-law.",
+                            "example": "Este es mi pariente político. / This is my in-law.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -36244,7 +36244,7 @@
                             "gender": "femenino",
                             "plural": false,
                             "nivel": "B1",
-                            "ipa_en": "/ɡreɪtɡrændmʌθɜr/",
+                            "ipa_en": "/ɡreɪtɡrændmʌðɜr/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -37975,7 +37975,7 @@
                         {
                             "en": "market",
                             "es": "mercado",
-                            "example": "Tenemos mercado. / We have a market.",
+                            "example": "Tenemos un mercado. / We have a market.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -38197,7 +38197,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "B1",
-                            "ipa_en": "/rɪzum/",
+                            "ipa_en": "/rɛzʌmeɪ/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -38517,7 +38517,7 @@
                         {
                             "en": "brand",
                             "es": "marca",
-                            "example": "Tenemos marca. / We have a brand.",
+                            "example": "Tenemos una marca. / We have a brand.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -38963,7 +38963,7 @@
                         {
                             "en": "equity",
                             "es": "patrimonio/capital propio",
-                            "example": "Tenemos capital. / We have equity.",
+                            "example": "Tenemos patrimonio. / We have equity.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -39143,9 +39143,9 @@
                         {
                             "en": "venture",
                             "es": "emprendimiento/negocio arriesgado",
-                            "example": "Tenemos una empresa. / We have a venture.",
+                            "example": "Tenemos un emprendimiento. / We have a venture.",
                             "type": "noun",
-                            "gender": "femenino",
+                            "gender": "masculino",
                             "plural": false,
                             "nivel": "B2",
                             "ipa_en": "/vɛntʃɜr/",
@@ -39617,7 +39617,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "B2",
-                            "ipa_en": "/sʌbɔrdʌneɪt/",
+                            "ipa_en": "/sʌbɔrdʌnʌt/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -39675,7 +39675,7 @@
                             "example": "Tenemos el acta de la reunión. / We have the minutes of the meeting.",
                             "type": "noun",
                             "gender": "femenino",
-                            "plural": true,
+                            "plural": false,
                             "nivel": "B1",
                             "ipa_en": "/mɪnʌts/",
                             "audio_en": "",
@@ -39821,7 +39821,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "C1",
-                            "ipa_en": "/ku/",
+                            "ipa_en": "/sioʊoʊ/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -40183,7 +40183,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/rɪfʌnd/",
+                            "ipa_en": "/rifʌnd/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -41486,7 +41486,7 @@
                             "gender": "común",
                             "plural": false,
                             "nivel": "B1",
-                            "ipa_en": "/ɪt spɛʃʌlʌst/",
+                            "ipa_en": "/aɪti spɛʃʌlʌst/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -41756,8 +41756,8 @@
                         },
                         {
                             "en": "cleaner",
-                            "es": "personal de limpieza",
-                            "example": "Él es personal de limpieza. / He is a cleaner.",
+                            "es": "aseador/personal de limpieza",
+                            "example": "Él es aseador. / He is a cleaner.",
                             "type": "noun",
                             "gender": "común",
                             "plural": false,
@@ -41960,7 +41960,7 @@
                         },
                         {
                             "en": "reporter",
-                            "es": "reportero",
+                            "es": "reportero/reportera",
                             "example": "La reportera hace preguntas. / The reporter asks questions.",
                             "type": "noun",
                             "gender": "masculino",
@@ -42080,7 +42080,7 @@
                         },
                         {
                             "en": "dancer",
-                            "es": "bailarín",
+                            "es": "bailarín/bailarina",
                             "example": "Ella es bailarina. / She is a dancer.",
                             "type": "noun",
                             "gender": "masculino",
@@ -42152,7 +42152,7 @@
                         },
                         {
                             "en": "headteacher",
-                            "es": "rector/director de escuela",
+                            "es": "rector/rectora/director de escuela",
                             "example": "La rectora habló con los padres. / The headteacher spoke to the parents.",
                             "type": "noun",
                             "gender": "masculino",
@@ -42212,7 +42212,7 @@
                         },
                         {
                             "en": "runner",
-                            "es": "corredor",
+                            "es": "corredor/corredora",
                             "example": "La corredora ganó la carrera. / The runner won the race.",
                             "type": "noun",
                             "gender": "masculino",
@@ -42927,7 +42927,7 @@
                             "es": "ancho de banda",
                             "example": "Uso ancho de banda. / I use bandwidth.",
                             "type": "noun",
-                            "gender": "femenino",
+                            "gender": "masculino",
                             "plural": false,
                             "nivel": "C1",
                             "ipa_en": "/bændwɪdθ/",
@@ -43136,7 +43136,7 @@
                             "example": "Simulo el escenario. / I simulate the scenario.",
                             "type": "noun",
                             "nivel": "C1",
-                            "ipa_en": "/sɪmjʌlʌt/",
+                            "ipa_en": "/sɪmjʌleɪt/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -43580,16 +43580,17 @@
                             "audio_es": ""
                         },
                         {
-                            "en": "USB",
+                            "en": "USB port",
                             "es": "puerto USB",
                             "example": "Uso un puerto USB. / I use a USB port.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/juɛsbi/",
+                            "ipa_en": "/ju ɛs bi pɔrt/",
                             "audio_en": "",
-                            "audio_es": ""
+                            "audio_es": "",
+                            "id": "usb"
                         },
                         {
                             "en": "HDMI cable",
@@ -43738,7 +43739,7 @@
                         {
                             "en": "user experience",
                             "es": "experiencia de usuario",
-                            "example": "Uso experiencia de usuario. / I use user experience.",
+                            "example": "La aplicación ofrece una buena experiencia de usuario. / The app offers a good user experience.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -44707,10 +44708,10 @@
                         },
                         {
                             "en": "pen",
-                            "es": "pluma",
-                            "example": "Uso una pluma. / I use a pen.",
+                            "es": "lapicero/esfero/pluma",
+                            "example": "Uso un lapicero. / I use a pen.",
                             "type": "noun",
-                            "gender": "femenino",
+                            "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/pɛn/",
@@ -44914,7 +44915,7 @@
                             "example": "Me gradúo este año. / I graduate this year.",
                             "type": "noun",
                             "nivel": "B1",
-                            "ipa_en": "/ɡrædʒʌwʌt/",
+                            "ipa_en": "/ɡrædʒueɪt/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -45013,7 +45014,7 @@
                         {
                             "en": "valedictorian",
                             "es": "mejor estudiante del año",
-                            "example": "Tengo un mejor estudiante del año. / I have a valedictorian.",
+                            "example": "Ella fue la mejor estudiante del año. / She was the valedictorian.",
                             "type": "noun",
                             "gender": "común",
                             "plural": false,
@@ -45301,7 +45302,7 @@
                         {
                             "en": "cafeteria",
                             "es": "cafetería escolar",
-                            "example": "Tengo una cafetería escolar. / I have a cafeteria.",
+                            "example": "Almuerzo en la cafetería escolar. / I have lunch in the cafeteria.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -45337,7 +45338,7 @@
                         {
                             "en": "academic year",
                             "es": "año académico",
-                            "example": "Tengo un año académico. / I have an academic year.",
+                            "example": "El año académico empieza en febrero. / The academic year starts in February.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -45397,7 +45398,7 @@
                         {
                             "en": "school board",
                             "es": "consejo escolar",
-                            "example": "Tengo un consejo escolar. / I have a school board.",
+                            "example": "El consejo escolar se reúne hoy. / The school board meets today.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -45409,7 +45410,7 @@
                         {
                             "en": "alumni",
                             "es": "exalumnos",
-                            "example": "Tengo exalumnos. / I have alumni.",
+                            "example": "Los exalumnos visitan el colegio. / The alumni visit the school.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": true,
@@ -46237,7 +46238,7 @@
                             "gender": "femenino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/ɜraɪvʌl/",
+                            "ipa_en": "/ʌraɪvʌl/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -46724,8 +46725,8 @@
                         {
                             "id": "coach#2",
                             "en": "coach",
-                            "es": "autobús de lujo",
-                            "example": "El autobús de lujo tiene wifi. / The coach has wifi.",
+                            "es": "autobús de larga distancia/bus intermunicipal",
+                            "example": "El autobús de larga distancia tiene wifi. / The coach has wifi.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -46958,8 +46959,8 @@
                         },
                         {
                             "en": "round trip",
-                            "es": "viaje redondo",
-                            "example": "Compré un viaje redondo a París. / I bought a round trip to Paris.",
+                            "es": "viaje de ida y vuelta/viaje redondo",
+                            "example": "Compré un viaje de ida y vuelta a París. / I bought a round trip to Paris.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -47259,7 +47260,7 @@
                         {
                             "en": "hotel concierge",
                             "es": "conserje del hotel",
-                            "example": "Uso un conserje del hotel. / I use a hotel concierge.",
+                            "example": "El conserje del hotel nos ayudó. / The hotel concierge helped us.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -47427,7 +47428,7 @@
                         {
                             "en": "cruise ship deck",
                             "es": "cubierta del crucero",
-                            "example": "Uso una cubierta del crucero. / I use a cruise ship deck.",
+                            "example": "Caminamos por la cubierta del crucero. / We walk on the cruise ship deck.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -47475,7 +47476,7 @@
                         {
                             "en": "checkpoint",
                             "es": "punto de control",
-                            "example": "Visito un punto de control. / I visit a checkpoint.",
+                            "example": "Paramos en el punto de control. / We stop at the checkpoint.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -47559,7 +47560,7 @@
                         {
                             "en": "local cuisine",
                             "es": "cocina local",
-                            "example": "Tengo cocina local. / I have local cuisine.",
+                            "example": "Me encanta la cocina local. / I love the local cuisine.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -47944,7 +47945,7 @@
                             "gender": "femenino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/waʊnd/",
+                            "ipa_en": "/wund/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -48314,7 +48315,7 @@
                         {
                             "en": "joint",
                             "es": "articulación",
-                            "example": "Tengo una articulación. / I have a joint.",
+                            "example": "Me duele la articulación. / My joint hurts.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -48326,7 +48327,7 @@
                         {
                             "en": "pulse",
                             "es": "pulso",
-                            "example": "Tengo un pulso. / I have a pulse.",
+                            "example": "La enfermera me toma el pulso. / The nurse takes my pulse.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -48467,7 +48468,7 @@
                         {
                             "en": "dosage",
                             "es": "dosis",
-                            "example": "Tengo una dosificación. / I have a dosage.",
+                            "example": "La dosis es de dos pastillas. / The dosage is two pills.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -48605,7 +48606,7 @@
                         {
                             "en": "physical",
                             "es": "físico",
-                            "example": "Me hago un examen físico. / I get a physical.",
+                            "example": "Necesito actividad física. / I need physical activity.",
                             "type": "noun",
                             "nivel": "B1",
                             "ipa_en": "/fɪzɪkʌl/",
@@ -48995,7 +48996,7 @@
                         {
                             "en": "gauze",
                             "es": "gasa",
-                            "example": "Tengo una gasa. / I have a gauze.",
+                            "example": "Necesito gasa. / I need gauze.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -49017,16 +49018,17 @@
                             "audio_es": ""
                         },
                         {
-                            "en": "syrup medicine",
-                            "es": "jarabe medicinal",
-                            "example": "Tengo un jarabe medicinal. / I have a syrup medicine.",
+                            "en": "cough syrup",
+                            "es": "jarabe para la tos",
+                            "example": "Tomo jarabe para la tos. / I take cough syrup.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
-                            "ipa_en": "/sɜrʌp mɛdʌsʌn/",
+                            "ipa_en": "/kɔf sɪrʌp/",
                             "audio_en": "",
-                            "audio_es": ""
+                            "audio_es": "",
+                            "id": "syrup medicine"
                         },
                         {
                             "en": "capsule",
@@ -49067,7 +49069,7 @@
                         {
                             "en": "anesthesia",
                             "es": "anestesia",
-                            "example": "Tengo una anestesia. / I have an anesthesia.",
+                            "example": "Me pusieron anestesia. / They gave me anesthesia.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -49115,7 +49117,7 @@
                         {
                             "en": "overdose",
                             "es": "sobredosis",
-                            "example": "Tengo una sobredosis. / I have an overdose.",
+                            "example": "Tuvo una sobredosis. / He had an overdose.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
@@ -49163,7 +49165,7 @@
                         {
                             "en": "vital signs",
                             "es": "signos vitales",
-                            "example": "Tengo signos vitales. / I have vital signs.",
+                            "example": "El médico revisa mis signos vitales. / The doctor checks my vital signs.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": true,
@@ -49175,7 +49177,7 @@
                         {
                             "en": "blood donor",
                             "es": "donante de sangre",
-                            "example": "Tengo un donante de sangre. / I have a blood donor.",
+                            "example": "Él es donante de sangre. / He is a blood donor.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49199,7 +49201,7 @@
                         {
                             "en": "miscarriage",
                             "es": "aborto espontáneo",
-                            "example": "Tengo un aborto espontáneo. / I have a miscarriage.",
+                            "example": "Ella tuvo un aborto espontáneo. / She had a miscarriage.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49211,7 +49213,7 @@
                         {
                             "en": "pregnancy",
                             "es": "embarazo",
-                            "example": "Tengo un embarazo. / I have a pregnancy.",
+                            "example": "El embarazo dura nueve meses. / Pregnancy lasts nine months.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49223,7 +49225,7 @@
                         {
                             "en": "childbirth",
                             "es": "parto",
-                            "example": "Está de parto. / She is in childbirth.",
+                            "example": "El parto puede ser doloroso. / Childbirth can be painful.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49391,7 +49393,7 @@
                         {
                             "en": "sneeze",
                             "es": "estornudo",
-                            "example": "Tengo un estornudo. / I have a sneeze.",
+                            "example": "Oí un estornudo. / I heard a sneeze.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49403,7 +49405,7 @@
                         {
                             "en": "hiccup",
                             "es": "hipo",
-                            "example": "Tengo un hipo. / I have a hiccup.",
+                            "example": "Tengo hipo. / I have the hiccups.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -49999,10 +50001,10 @@
                         },
                         {
                             "en": "skateboarding",
-                            "es": "patineta",
-                            "example": "Me gusta la patineta. / I like skateboarding.",
+                            "es": "montar en patineta/skateboarding",
+                            "example": "Me gusta montar en patineta. / I like skateboarding.",
                             "type": "noun",
-                            "gender": "femenino",
+                            "gender": "masculino",
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/skeɪtbɔrdɪŋ/",
@@ -50029,7 +50031,7 @@
                             "gender": "masculino",
                             "plural": false,
                             "nivel": "B1",
-                            "ipa_en": "/kɜrɑti/",
+                            "ipa_en": "/kʌrɑti/",
                             "audio_en": "",
                             "audio_es": ""
                         },
@@ -50348,8 +50350,8 @@
                         },
                         {
                             "en": "scrapbooking",
-                            "es": "álbum de recortes",
-                            "example": "Practico álbum de recortes. / I practice scrapbooking.",
+                            "es": "hacer álbumes de recortes/scrapbooking",
+                            "example": "Me gusta hacer álbumes de recortes. / I like scrapbooking.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,
@@ -50455,16 +50457,17 @@
                             "audio_es": ""
                         },
                         {
-                            "en": "astronomy hobby",
-                            "es": "afición a la astronomía",
-                            "example": "La astronomía es mi afición. / Astronomy is my hobby.",
+                            "en": "amateur astronomy",
+                            "es": "astronomía aficionada/afición a la astronomía",
+                            "example": "La astronomía aficionada es divertida. / Amateur astronomy is fun.",
                             "type": "noun",
                             "gender": "femenino",
                             "plural": false,
                             "nivel": "B1",
-                            "ipa_en": "/ʌstrɑnʌmi hɑbi/",
+                            "ipa_en": "/æmʌtʃɜr ʌstrɑnʌmi/",
                             "audio_en": "",
-                            "audio_es": ""
+                            "audio_es": "",
+                            "id": "astronomy hobby"
                         },
                         {
                             "en": "stargazing",
@@ -51978,8 +51981,8 @@
                         },
                         {
                             "en": "rickshaw",
-                            "es": "carruaje de ruedas",
-                            "example": "Tomo el carruaje de ruedas. / I take the rickshaw.",
+                            "es": "bicitaxi/rickshaw",
+                            "example": "Tomo el bicitaxi. / I take the rickshaw.",
                             "type": "noun",
                             "gender": "masculino",
                             "plural": false,

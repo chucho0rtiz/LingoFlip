@@ -1,14 +1,6 @@
-# Cabeceras para Cloudflare. Los nombres con huella cambian en cada versión y se pueden guardar siempre.
+# Cabeceras para Cloudflare. No guardar archivos por mucho tiempo: durante una publicación, uno que aún
+# no llegó se contesta con la página de inicio, y el navegador guardaría esa respuesta equivocada.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-/main-*
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
-/chunk-*
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
-/styles-*
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable

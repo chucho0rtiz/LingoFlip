@@ -1,7 +1,5 @@
 # Los audios son públicos. Al regenerarlos cambian los números: usar una carpeta nueva (v2), nunca reemplazar v1.
+# Sin guardado largo: también se aplicaría al error de un audio que aún no llegó. La aplicación ya los guarda.
 /*
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
-/v1/*
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable

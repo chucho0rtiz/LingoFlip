@@ -54,3 +54,6 @@ Thumbs.db
 # Simuladores de Firebase
 *-debug.log
 .firebase/
+
+# Cloudflare
+/.wrangler

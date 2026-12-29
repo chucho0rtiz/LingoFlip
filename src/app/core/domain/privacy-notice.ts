@@ -1,5 +1,5 @@
 /** Subir la versión vuelve a pedir la aceptación a todos antes de sincronizar. */
-export const PRIVACY_NOTICE_VERSION = 1;
+export const PRIVACY_NOTICE_VERSION = 2;
 
 export interface NoticeDetails {
   /** Quién responde por los datos y dónde escribirle. */

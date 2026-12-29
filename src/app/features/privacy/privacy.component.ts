@@ -39,7 +39,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
         <li>Se guarda en Firebase, un servicio de Google. Los datos para entrar se tratan en Estados Unidos. Tu progreso se guarda en: {{ details?.databaseRegion ?? 'pendiente' }}.</li>
         <li>Las demás personas no pueden ver tu progreso ni tu correo.</li>
         <li>Quien administra LingoFlip puede verlos en Firebase, y solo debe hacerlo para resolver un problema o atender tu solicitud.</li>
-        <li>La página se publica con Vercel, que recibe los datos técnicos de cada visita.</li>
+        <li>La página se publica con Vercel y con Cloudflare, que reciben los datos técnicos de cada visita.</li>
       </ul>
 
       <h2>Cuánto tiempo</h2>

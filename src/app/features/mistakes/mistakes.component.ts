@@ -60,7 +60,7 @@ import { TtsService } from '../../core/services/tts.service';
               <div class="flex justify-between items-start">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="text-lg font-black text-slate-800 dark:text-slate-200 break-words">{{ m.en }}</span>
-                  <button (click)="speakText(m.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Escuchar pronunciación">
+                  <button (click)="speakText(m.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + m.en">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -71,7 +71,7 @@ import { TtsService } from '../../core/services/tts.service';
                 <div class="flex flex-col items-end gap-1">
                   <div class="flex items-center gap-1">
                     <span class="bg-rose-500 text-white w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-black shadow-sm shadow-rose-200 dark:shadow-rose-900/30">{{ m.count }}</span>
-                    <button (click)="removeMistake(m.id)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Quitar de mis fallos">
+                    <button (click)="removeMistake(m.id)" [attr.aria-label]="'Quitar de los fallos: ' + m.en" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-rose-50 hover:bg-rose-100 text-rose-400 hover:text-rose-500 transition-all active:scale-90 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400" title="Quitar de mis fallos">
                       <lucide-icon [img]="Trash2" class="w-3 h-3" />
                     </button>
                   </div>
@@ -86,7 +86,7 @@ import { TtsService } from '../../core/services/tts.service';
         @if (totalPages() > 1) {
           <div class="flex items-center justify-center gap-1 mt-6 pb-20">
             <button
-              (click)="goToPage(currentPage() - 1)"
+              (click)="goToPage(currentPage() - 1)" aria-label="Página anterior"
               [disabled]="currentPage() === 1"
               class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -110,7 +110,7 @@ import { TtsService } from '../../core/services/tts.service';
               }
             }
             <button
-              (click)="goToPage(currentPage() + 1)"
+              (click)="goToPage(currentPage() + 1)" aria-label="Página siguiente"
               [disabled]="currentPage() === totalPages()"
               class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >

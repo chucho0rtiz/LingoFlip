@@ -20,7 +20,7 @@ import { TtsService } from '@app/core/services/tts.service';
             </span>
           </div>
           <button
-            (click)="toggleFav($event)"
+            (click)="toggleFav($event)" aria-label="Favorita" [attr.aria-pressed]="favoriteIds().has(currentWord().id)"
             class="absolute top-6 right-8 w-8 h-8 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
             [class.text-yellow-400]="favoriteIds().has(currentWord().id)"
             [class.text-slate-200]="!favoriteIds().has(currentWord().id)"
@@ -35,7 +35,7 @@ import { TtsService } from '@app/core/services/tts.service';
             <p class="mt-1 text-base font-bold text-slate-500 dark:text-slate-400">{{ currentWord().es }}</p>
           }
           @if (frontField() === 'en') {
-            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-500 hover:text-blue-600 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-500 hover:text-blue-600 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" aria-label="Escuchar en inglés">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -62,7 +62,7 @@ import { TtsService } from '@app/core/services/tts.service';
             <p class="mt-2 text-sm font-bold">Ojo con la tilde: se escribe «{{ hint }}».</p>
           }
           @if (backField() === 'en') {
-            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-all active:scale-90" title="Escuchar pronunciación">
+            <button (click)="speakEnglish()" class="mt-2 w-9 h-9 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-all active:scale-90" title="Escuchar pronunciación" aria-label="Escuchar en inglés">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -73,7 +73,7 @@ import { TtsService } from '@app/core/services/tts.service';
           @if (showSpanishTranslation()) {
             <div class="mt-2 flex items-center justify-center gap-2">
               <span class="text-sm md:text-base opacity-80 font-bold break-words max-w-full">{{ wordOnBack().es }}</span>
-              <button (click)="speakText(wordOnBack().en)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación en inglés">
+              <button (click)="speakText(wordOnBack().en)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().en">
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -90,7 +90,7 @@ import { TtsService } from '@app/core/services/tts.service';
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Past</span>
                     <div class="flex items-center gap-1">
                       <span class="text-sm font-bold">{{ wordOnBack().formPas }}</span>
-                      <button (click)="speakText(wordOnBack().formPas!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación">
+                      <button (click)="speakText(wordOnBack().formPas!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().formPas">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -105,7 +105,7 @@ import { TtsService } from '@app/core/services/tts.service';
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Participle</span>
                     <div class="flex items-center gap-1">
                       <span class="text-sm font-bold">{{ wordOnBack().FormPart }}</span>
-                      <button (click)="speakText(wordOnBack().FormPart!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación">
+                      <button (click)="speakText(wordOnBack().FormPart!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().FormPart">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>

@@ -1,4 +1,5 @@
 import { Component, inject, signal, computed, effect, ChangeDetectionStrategy } from '@angular/core';
+import { wordTypeLabel } from '@app/core/domain/word-type';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
@@ -181,7 +182,7 @@ const UNDO_MS = 10_000;
                 </div>
                 <span class="text-[11px] font-black text-blue-400 dark:text-blue-300 break-words min-w-0">{{ word.es }}</span>
               </div>
-              <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300 break-words max-w-full inline-block">{{ word.type }}</span>
+              <span class="px-2 py-0.5 bg-blue-50 text-[8px] font-bold text-blue-500 rounded-full uppercase tracking-wider dark:bg-blue-900/30 dark:text-blue-300 break-words max-w-full inline-block">{{ typeLabel(word.type) }}</span>
               <span class="px-2 py-0.5 bg-emerald-50 text-[10px] font-bold text-emerald-800 rounded-full dark:bg-emerald-900/30 dark:text-emerald-200">Nivel {{ word.nivel ?? 'sin clasificar' }}</span>
               @if (word.formPas || word.FormPart) {
                 <div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-700 space-y-1.5">
@@ -278,6 +279,7 @@ const UNDO_MS = 10_000;
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FavoritesComponent {
+  protected readonly typeLabel = wordTypeLabel;
   protected storageService = inject(StorageService);
   private ttsService = inject(TtsService);
   private vocabularyService = inject(VocabularyService);

@@ -1,6 +1,6 @@
 import { Injectable, computed } from '@angular/core';
 import { Word, WordResult, SectionStats, CategoryStats } from '../models';
-import { LEVEL_TOPICS } from '../data/level-sections';
+import { STUDY_TOPICS } from '../data/study-topics';
 import { officialWordId, type LegacyWord } from '../domain/word-id';
 import vocabularyData from '@/assets/vocabulary-app.json';
 
@@ -65,7 +65,7 @@ export class VocabularyService {
     { nombre: 'places', category: 'places' },
     { nombre: 'objects', category: 'objects' },
     { nombre: 'ideas', category: 'ideas' },
-    ...LEVEL_TOPICS.map(({ category }) => ({ nombre: category.replace(/-/g, '_'), category })),
+    ...STUDY_TOPICS.map(({ category }) => ({ nombre: category.replace(/-/g, '_'), category })),
   ];
 
   readonly vocabulary = computed<Word[]>(() => {

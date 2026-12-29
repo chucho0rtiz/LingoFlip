@@ -5,7 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { VocabularyListComponent } from '../../shared/components/vocabulary-list/vocabulary-list.component';
 import { VocabularyService } from '../../core/services/vocabulary.service';
-import { LEVEL_SECTIONS } from '../../core/data/level-sections';
+import { topicsOf, type StudyTopic } from '../../core/data/study-topics';
 import { Word } from '../../core/models';
 
 interface RouteEntry {
@@ -17,6 +17,8 @@ interface RouteEntry {
 }
 
 type CategoryValue = Word['category'];
+
+const toSubCategory = ({ category, label }: StudyTopic) => ({ id: category, label, category });
 
 const FOOD_SUBS: { id: string; label: string; category: CategoryValue }[] = [
   { id: 'all', label: 'Todos', category: 'kitchen-utensils' },
@@ -65,16 +67,16 @@ const CATEGORY_ROUTES: RouteEntry[] = [
   { pattern: 'ideas', category: 'ideas' },
   { pattern: 'animals', category: 'animals' },
   // Section-level
-  ...LEVEL_SECTIONS.map(({ level, name, topics }): RouteEntry => ({
-    pattern: `vocabulary/${level}`,
-    category: topics[0].category,
+  {
+    pattern: 'vocabulary/science-society',
+    category: 'science',
     isGroup: true,
-    sectionLabel: name.toUpperCase(),
+    sectionLabel: 'CIENCIA Y SOCIEDAD',
     subCategories: [
-      { id: 'all', label: 'Todos', category: topics[0].category },
-      ...topics.map(({ category, label }) => ({ id: category, label, category })),
+      { id: 'all', label: 'Todos', category: 'science' },
+      ...topicsOf('science-society').map(toSubCategory),
     ],
-  })),
+  },
   {
     pattern: 'vocabulary/basic-words',
     category: 'expressions',
@@ -159,6 +161,7 @@ const CATEGORY_ROUTES: RouteEntry[] = [
       { id: 'house', label: 'Casa y Muebles', category: 'house-furniture' },
       { id: 'family', label: 'Familia', category: 'family' },
       { id: 'body', label: 'Partes del Cuerpo', category: 'body-parts' },
+      ...topicsOf('daily-life').map(toSubCategory),
     ],
   },
   {
@@ -185,6 +188,7 @@ const CATEGORY_ROUTES: RouteEntry[] = [
       { id: 'health', label: 'Salud', category: 'health' },
       { id: 'sports', label: 'Deportes y Hobbies', category: 'sports-hobbies' },
       { id: 'transport', label: 'Transporte', category: 'transportation' },
+      ...topicsOf('travel-health').map(toSubCategory),
     ],
   },
 ];

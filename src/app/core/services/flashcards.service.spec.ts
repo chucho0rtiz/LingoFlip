@@ -55,6 +55,23 @@ describe('FlashcardsService', () => {
     }
   });
 
+  it('practica solo el nivel elegido y, si el tema no lo tiene, avisa y usa todos', () => {
+    const adjectives = () => vocabulary().filter(({ category }) => category === 'adjectives');
+    cards.setPracticeLevel('A1');
+    start({ words: adjectives, usesLevel: true });
+    expect(cards.sessionWords().every(({ nivel }) => nivel === 'A1')).toBe(true);
+    expect(cards.levelHasNoWords()).toBe(false);
+
+    start({ words: () => adjectives().filter(({ nivel }) => nivel !== 'A1'), usesLevel: true });
+    expect(cards.sessionWords()).toHaveLength(10);
+    expect(cards.levelHasNoWords()).toBe(true);
+
+    // Los fallos y favoritos no se filtran.
+    start({ words: () => adjectives().filter(({ nivel }) => nivel === 'B1').slice(0, 3) });
+    expect(cards.sessionWords()).toHaveLength(3);
+    expect(cards.levelHasNoWords()).toBe(false);
+  });
+
   it.each([20, 50, 100] as const)('una ronda de %i termina con %i aciertos', size => {
     cards.setRoundLength(size);
     start({ words: vocabulary });

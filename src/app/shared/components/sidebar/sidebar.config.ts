@@ -1,4 +1,4 @@
-import { LEVEL_SECTIONS } from '@app/core/data/level-sections';
+import { topicsOf, type StudyTopic } from '@app/core/data/study-topics';
 import { View } from '@app/core/models';
 
 export interface NavItemConfig {
@@ -14,6 +14,9 @@ export interface NavGroupConfig {
   icon: string;
   items: NavItemConfig[];
 }
+
+const toNavItem = ({ category, label }: StudyTopic): NavItemConfig =>
+  ({ view: `${category}-practice`, label, icon: 'Dumbbell', indent: 1 });
 
 export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
   { view: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
@@ -108,6 +111,7 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
       { view: 'house-furniture-practice', label: 'Casa y Muebles', icon: 'Dumbbell', indent: 1 },
       { view: 'family-practice', label: 'Familia', icon: 'Dumbbell', indent: 1 },
       { view: 'body-parts-practice', label: 'Partes del Cuerpo', icon: 'Dumbbell', indent: 1 },
+      ...topicsOf('daily-life').map(toNavItem),
     ]
   },
   {
@@ -130,18 +134,17 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
       { view: 'health-practice', label: 'Salud', icon: 'Dumbbell', indent: 1 },
       { view: 'sports-hobbies-practice', label: 'Deportes y Hobbies', icon: 'Dumbbell', indent: 1 },
       { view: 'transportation-practice', label: 'Transporte', icon: 'Dumbbell', indent: 1 },
+      ...topicsOf('travel-health').map(toNavItem),
     ]
   },
-  ...LEVEL_SECTIONS.map(({ level, name, topics }): NavGroupConfig => ({
-    label: name,
-    icon: 'BookOpen',
+  {
+    label: 'Ciencia y Sociedad',
+    icon: 'Landmark',
     items: [
-      { view: `${level}-list`, label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
-      ...topics.map(({ category, label }): NavItemConfig => ({
-        view: `${category}-practice`, label, icon: 'Dumbbell', indent: 1,
-      })),
-    ],
-  })),
+      { view: 'science-society-list', label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      ...topicsOf('science-society').map(toNavItem),
+    ]
+  },
   {
     label: 'Pronombres Personales',
     icon: 'Users',

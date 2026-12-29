@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { PracticeMode, Stats, Word } from '../models';
 import { answerVariants, checkAnswer, mainMeaning } from '../domain/answer-checker';
+import { parsePracticeLevel, type PracticeLevel } from '../domain/level';
 import { createCountedRound, createEndlessRound, parseRoundLength, type RoundLength } from '../domain/round';
 import { pickSessionItems } from '../domain/study-session';
 import { AudioService } from './audio.service';
@@ -20,9 +21,12 @@ interface SessionRequest {
   words: () => Word[];
   /** Campo que hay que escribir en vez de la traducción, por ejemplo el pasado. */
   answerField?: AnswerField;
+  /** Respeta el nivel elegido; los fallos y favoritos se repasan siempre todos. */
+  usesLevel?: boolean;
 }
 
 const ROUND_LENGTH_KEY = 'lingoflip_round_length';
+const PRACTICE_LEVEL_KEY = 'lingoflip_practice_level';
 const FLIP_MS = 400;
 const NO_ATTEMPT = 'No lo sé';
 
@@ -43,6 +47,8 @@ export class FlashcardsService {
   private readonly round = signal(createCountedRound(0));
   private readonly isEnded = signal(false);
   private readonly _roundLength = signal(parseRoundLength(localStorage.getItem(ROUND_LENGTH_KEY)));
+  private readonly _practiceLevel = signal(parsePracticeLevel(localStorage.getItem(PRACTICE_LEVEL_KEY)));
+  private readonly _levelHasNoWords = signal(false);
   private readonly backIndex = signal(0);
   private readonly fields = signal<CardFields>({ front: 'en', back: 'es' });
   private readonly _practiceMode = signal<PracticeMode>('en-es');
@@ -58,6 +64,9 @@ export class FlashcardsService {
   private flipTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly roundLength = this._roundLength.asReadonly();
+  readonly practiceLevel = this._practiceLevel.asReadonly();
+  /** El tema no tiene palabras del nivel elegido, así que la ronda usa todas. */
+  readonly levelHasNoWords = this._levelHasNoWords.asReadonly();
   readonly practiceMode = this._practiceMode.asReadonly();
   readonly sessionWords = this._sessionWords.asReadonly();
   readonly input = this._input.asReadonly();
@@ -95,6 +104,7 @@ export class FlashcardsService {
       this.request();
       this._practiceMode();
       this._roundLength();
+      this._practiceLevel();
       if (this.storageService.isLoaded()) untracked(() => this.restart());
     });
   }
@@ -105,8 +115,7 @@ export class FlashcardsService {
   }
 
   restart(): void {
-    const request = this.request();
-    const pool = request?.words() ?? [];
+    const pool = this.wordsForRound();
     if (pool.length === 0) return;
 
     const stats = this.storageService.wordStats();
@@ -141,6 +150,11 @@ export class FlashcardsService {
   setRoundLength(length: RoundLength): void {
     localStorage.setItem(ROUND_LENGTH_KEY, String(length));
     this._roundLength.set(length);
+  }
+
+  setPracticeLevel(level: PracticeLevel): void {
+    localStorage.setItem(PRACTICE_LEVEL_KEY, level);
+    this._practiceLevel.set(level);
   }
 
   setPracticeMode(mode: PracticeMode): void {
@@ -181,6 +195,19 @@ export class FlashcardsService {
 
   skip(): void {
     if (!this.isFinished()) this.goToNextCard();
+  }
+
+  private wordsForRound(): Word[] {
+    const request = this.request();
+    const words = request?.words() ?? [];
+    const level = this._practiceLevel();
+    if (!request?.usesLevel || level === 'all') {
+      this._levelHasNoWords.set(false);
+      return words;
+    }
+    const ofLevel = words.filter(({ nivel }) => nivel === level);
+    this._levelHasNoWords.set(ofLevel.length === 0);
+    return ofLevel.length > 0 ? ofLevel : words;
   }
 
   /** Si la tarjeta muestra el español, vale cualquier palabra con esa misma traducción principal. */

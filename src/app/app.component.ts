@@ -16,7 +16,7 @@ import { PersonService } from './core/services/person.service';
 import { SyncService } from './core/services/sync.service';
 import { InstallService } from './core/services/install.service';
 import { UpdateNoticeComponent } from './shared/components/update-notice/update-notice.component';
-import { LEVEL_SECTIONS, LEVEL_TOPICS, type LevelCategory, type SectionLevel } from './core/data/level-sections';
+import { STUDY_TOPICS, type TopicCategory } from './core/data/study-topics';
 import { View, PracticeMode } from './core/models';
 
 interface ViewRoute {
@@ -24,12 +24,9 @@ interface ViewRoute {
   label: string;
 }
 
-const LEVEL_ROUTES = Object.fromEntries([
-  ...LEVEL_SECTIONS.map(({ level, name }) =>
-    [`${level}-list`, { path: `vocabulary/${level}`, label: `${name.toUpperCase()} / LISTA` }]),
-  ...LEVEL_TOPICS.map(({ category, path, label, section }) =>
-    [`${category}-practice`, { path: `practice/${path}`, label: `${section.name} / ${label} / PRACTICA`.toUpperCase() }]),
-]) as Record<`${SectionLevel}-list` | `${LevelCategory}-practice`, ViewRoute>;
+const TOPIC_ROUTES = Object.fromEntries(STUDY_TOPICS.map(({ category, label }) =>
+  [`${category}-practice`, { path: `practice/${category}`, label: `${label.toUpperCase()} / PRACTICA` }],
+)) as Record<`${TopicCategory}-practice`, ViewRoute>;
 
 @Component({
   selector: 'app-root',
@@ -112,7 +109,7 @@ const LEVEL_ROUTES = Object.fromEntries([
 })
 export class AppComponent {
   private static readonly ROUTE_CONFIG: Record<View, ViewRoute> = {
-    ...LEVEL_ROUTES,
+    ...TOPIC_ROUTES,
     'dashboard': { path: '', label: 'DASHBOARD' },
     'profile': { path: 'profile', label: 'CUENTA Y OPCIONES' },
     'privacy': { path: 'privacy', label: 'AVISO DE PRIVACIDAD' },
@@ -208,6 +205,7 @@ export class AppComponent {
     'daily-life-list': { path: 'vocabulary/daily-life', label: 'VIDA DIARIA / LISTA' },
     'professional-list': { path: 'vocabulary/professional', label: 'PROFESIONAL Y EDUCACIÓN / LISTA' },
     'travel-health-list': { path: 'vocabulary/travel-health', label: 'VIAJES Y SALUD / LISTA' },
+    'science-society-list': { path: 'vocabulary/science-society', label: 'CIENCIA Y SOCIEDAD / LISTA' },
     'pronouns-practice': { path: 'pronouns/practice', label: 'PRONOMBRES / PRACTICAR' },
     'pronouns-reference': { path: 'pronouns/reference', label: 'PRONOMBRES / REFERENCIA' },
     'favorites': { path: 'favorites', label: 'FAVORITOS' },

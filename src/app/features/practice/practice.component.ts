@@ -9,17 +9,18 @@ import { InputAreaComponent } from '../../shared/components/input-area/input-are
 import { SessionCompleteComponent } from '../../shared/components/session-complete/session-complete.component';
 import { WordExampleComponent } from '../../shared/components/word-example/word-example.component';
 import { RoundLengthSelectComponent } from '../../shared/components/round-length-select/round-length-select.component';
+import { PracticeLevelSelectComponent } from '../../shared/components/practice-level-select/practice-level-select.component';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
 import { WordExamplesService } from '../../core/services/word-examples.service';
-import { findLevelTopic } from '../../core/data/level-sections';
+import { findStudyTopic } from '../../core/data/study-topics';
 import { STARTER_VERBS } from '../../core/data/starter-verbs';
 import { Word } from '../../core/models';
 
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [CommonModule, RoundLengthSelectComponent, FlashcardComponent, InputAreaComponent, SessionCompleteComponent, WordExampleComponent],
+  imports: [CommonModule, RoundLengthSelectComponent, FlashcardComponent, InputAreaComponent, SessionCompleteComponent, WordExampleComponent, PracticeLevelSelectComponent],
   template: `
     @if (isFinished()) {
       <app-session-complete
@@ -32,7 +33,7 @@ import { Word } from '../../core/models';
         (restart)="flashcardsService.restart()"
       />
     } @else if (currentWord(); as word) {
-      <div class="flex flex-col items-center justify-center gap-3 md:gap-5 w-full pt-2">
+      <div class="flex flex-col items-center justify-center gap-3 md:gap-4 w-full pt-2">
         <div class="text-center">
           <h2 class="text-lg md:text-2xl font-black text-blue-900 uppercase tracking-wider dark:text-blue-300">{{ pageTitle() }}</h2>
           <p class="text-[10px] font-bold text-blue-400 mt-1 dark:text-blue-500">{{ pageDescription() }}</p>
@@ -94,7 +95,11 @@ import { Word } from '../../core/models';
             </button>
           }
           <app-round-length-select [confirmsRestart]="true" />
+          <app-practice-level-select [confirmsRestart]="true" />
         </div>
+        @if (flashcardsService.levelHasNoWords()) {
+          <p class="text-sm text-center text-slate-600 dark:text-slate-300">Aquí no hay palabras de nivel {{ flashcardsService.practiceLevel() }}: salen las de todos los niveles.</p>
+        }
         @if (shortRoundNote(); as note) {
           <p class="text-sm text-center text-slate-600 dark:text-slate-300">{{ note }}</p>
         }
@@ -139,7 +144,7 @@ export class PracticeComponent {
     const { total } = this.stats();
     const length = this.flashcardsService.roundLength();
     if (total === null || length === 'endless' || total === 0 || total >= length) return null;
-    return `Esta ronda es de ${total} porque aquí no hay más palabras.`;
+    return `Esta ronda es de ${total} porque aquí no hay más palabras${this.flashcardsService.practiceLevel() === 'all' ? '' : ' de ese nivel'}.`;
   });
 
   private isFavoritesRoute = computed(() => this.url().includes('favorites/practice'));
@@ -150,8 +155,8 @@ export class PracticeComponent {
 
   pageTitle = computed(() => {
     const path = this.routePath();
-    const levelTopic = findLevelTopic(path);
-    if (levelTopic) return `${levelTopic.section.name} / ${levelTopic.label}`;
+    const topic = findStudyTopic(path);
+    if (topic) return topic.label;
     if (path.includes('practice/starter')) return 'Verbos en pasado';
     if (path.includes('favorites/practice')) return 'Favoritos';
     if (path.includes('mistakes/practice')) return 'Corregir Fallos';
@@ -263,13 +268,13 @@ export class PracticeComponent {
   private syncWithRoute(path: string): void {
     if (path.includes('mistakes') || path.includes('favorites')) return;
     const words = this.getVocabularyForRoute(path) ?? this.vocabularyService.vocabulary();
-    this.flashcardsService.start({ words: () => words, answerField: this.getAnswerFieldForRoute() });
+    this.flashcardsService.start({ words: () => words, answerField: this.getAnswerFieldForRoute(), usesLevel: true });
   }
 
   private getVocabularyForRoute(path: string): Word[] | null {
     const allVocab = this.vocabularyService.vocabulary();
-    const levelTopic = findLevelTopic(path.split('?')[0]);
-    if (levelTopic) return allVocab.filter(w => w.category === levelTopic.category);
+    const topic = findStudyTopic(path.split('?')[0]);
+    if (topic) return allVocab.filter(w => w.category === topic.category);
     
     if (path.includes('practice/starter')) {
       return allVocab.filter(w => w.category === 'verbs-irregular' && STARTER_VERBS.has(w.en));

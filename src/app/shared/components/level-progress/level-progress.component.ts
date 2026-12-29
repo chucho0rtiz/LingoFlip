@@ -34,7 +34,7 @@ export class LevelProgressComponent {
     const stats = this.storageService.wordStats();
     return LEVELS.map(level => {
       const inLevel = words.filter(word => word.nivel === level);
-      return { level, total: inLevel.length, learned: inLevel.filter(({ en }) => (stats[en]?.correct ?? 0) > 0).length };
+      return { level, total: inLevel.length, learned: inLevel.filter(({ id }) => (stats[id]?.correct ?? 0) > 0).length };
     }).filter(({ total }) => total > 0);
   });
 }

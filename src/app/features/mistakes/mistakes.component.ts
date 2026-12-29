@@ -1,4 +1,5 @@
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { wordTypeLabel } from '@app/core/domain/word-type';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
@@ -75,7 +76,7 @@ import { TtsService } from '../../core/services/tts.service';
                       <lucide-icon [img]="Trash2" class="w-3 h-3" />
                     </button>
                   </div>
-                  <span class="text-[8px] font-bold text-rose-400 uppercase tracking-widest leading-none bg-rose-50 px-2 py-1 rounded-lg dark:bg-rose-900/30 dark:text-rose-300 break-words max-w-28 text-right">{{ m.type }}</span>
+                  <span class="text-[8px] font-bold text-rose-400 uppercase tracking-widest leading-none bg-rose-50 px-2 py-1 rounded-lg dark:bg-rose-900/30 dark:text-rose-300 break-words max-w-28 text-right">{{ typeLabel(m.type) }}</span>
                 </div>
               </div>
               <div class="h-px w-full bg-rose-50 my-2 dark:bg-rose-800/20"></div>
@@ -124,6 +125,7 @@ import { TtsService } from '../../core/services/tts.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MistakesComponent {
+  protected readonly typeLabel = wordTypeLabel;
   private storageService = inject(StorageService);
   private ttsService = inject(TtsService);
   private router = inject(Router);

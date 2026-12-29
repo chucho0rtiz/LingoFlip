@@ -2,14 +2,13 @@ import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/c
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X, MessageCircle } from 'lucide-angular';
+import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X, MessageCircle, Landmark } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { countRecentDays } from '@app/core/domain/practice-days';
 import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
 import { LevelProgressComponent } from '@app/shared/components/level-progress/level-progress.component';
 import { RoundLengthSelectComponent } from '@app/shared/components/round-length-select/round-length-select.component';
-import { LEVEL_SECTIONS } from '@app/core/data/level-sections';
 import { SectionStats, CategoryStats } from '@app/core/models';
 
 const SECTION_ICONS: Record<string, any> = {
@@ -22,7 +21,7 @@ const SECTION_ICONS: Record<string, any> = {
   'Vida Diaria': Sun,
   'Profesiones y Educación': Briefcase,
   'Viajes y Salud': Plane,
-  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name }) => [name, BookOpen])),
+  'Ciencia y Sociedad': Landmark,
 };
 
 const SECTION_ROUTES: Record<string, string> = {
@@ -35,7 +34,7 @@ const SECTION_ROUTES: Record<string, string> = {
   'Vida Diaria': 'daily-life',
   'Profesiones y Educación': 'professional',
   'Viajes y Salud': 'travel-health',
-  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name, level }) => [name, level])),
+  'Ciencia y Sociedad': 'science-society',
 };
 
 const SECTION_COLORS: Record<string, string> = {
@@ -48,7 +47,7 @@ const SECTION_COLORS: Record<string, string> = {
   'Vida Diaria': '#0D9488',
   'Profesiones y Educación': '#9333EA',
   'Viajes y Salud': '#E11D48',
-  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name, color }) => [name, color])),
+  'Ciencia y Sociedad': '#7C3AED',
 };
 
 @Component({

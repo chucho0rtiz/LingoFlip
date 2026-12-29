@@ -2,6 +2,8 @@ import { Component, input, signal, computed, inject, effect, ChangeDetectorRef, 
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
+import { LEVELS } from '@app/core/domain/level';
+import { wordTypeLabel } from '@app/core/domain/word-type';
 import { StorageService } from '@app/core/services/storage.service';
 import { TtsService } from '@app/core/services/tts.service';
 import { AudioPanelComponent } from '../audio-panel/audio-panel.component';
@@ -72,6 +74,20 @@ interface SubFilter {
             }
           </div>
         }
+        <div class="flex flex-wrap gap-3 justify-center text-sm font-bold text-slate-600 dark:text-slate-300">
+          <label class="flex items-center gap-2">Nivel
+            <select (change)="level.set($any($event.target).value)" class="min-h-11 px-3 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100">
+              <option value="" [selected]="level() === ''">Todos</option>
+              @for (option of levels(); track option) { <option [value]="option" [selected]="option === level()">{{ option }}</option> }
+            </select>
+          </label>
+          <label class="flex items-center gap-2">Tipo
+            <select (change)="type.set($any($event.target).value)" class="min-h-11 px-3 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100">
+              <option value="" [selected]="type() === ''">Todos</option>
+              @for (option of types(); track option) { <option [value]="option" [selected]="option === type()">{{ option }}</option> }
+            </select>
+          </label>
+        </div>
       </div></div>
 
       <app-audio-panel class="block mb-4" label="Guardar audio de esta sección" [texts]="sectionTexts()" />
@@ -133,6 +149,7 @@ interface SubFilter {
                   </span>
                 }
               </div>
+              <span class="mr-1.5 px-2 py-0.5 bg-blue-50 text-[10px] font-bold text-blue-800 rounded-full dark:bg-blue-900/30 dark:text-blue-200">{{ typeLabel(v.type) }}</span>
               <span class="px-2 py-0.5 bg-emerald-50 text-[10px] font-bold text-emerald-800 rounded-full dark:bg-emerald-900/30 dark:text-emerald-200">Nivel {{ v.nivel ?? 'sin clasificar' }}</span>
               @if (v.formPas || v.FormPart) {
                 <div class="space-y-2 mt-2 pt-2 border-t border-slate-50 dark:border-slate-700">
@@ -219,6 +236,9 @@ export class VocabularyListComponent {
 
   searchTerm = signal('');
   activeFilter = signal<string>('all');
+  /** Nivel y tipo elegidos; vacío para verlos todos. */
+  protected readonly level = signal('');
+  protected readonly type = signal('');
   pageSize = signal<number>(10);
   currentPage = signal<number>(1);
 
@@ -232,6 +252,8 @@ export class VocabularyListComponent {
     effect(() => {
       this.searchTerm();
       this.activeFilter();
+      this.level();
+      this.type();
       this.baseItems();
       this.currentPage.set(1);
     });
@@ -246,9 +268,16 @@ export class VocabularyListComponent {
   protected readonly sectionTexts = computed(() =>
     this.baseItems().flatMap(({ en, formPas, FormPart }) => [en, formPas ?? '', FormPart ?? '']));
 
+  protected readonly typeLabel = wordTypeLabel;
+  protected readonly levels = computed(() => LEVELS.filter(level => this.baseItems().some(({ nivel }) => nivel === level)));
+  protected readonly types = computed(() => [...new Set(this.baseItems().map(({ type }) => wordTypeLabel(type)))].sort());
+
   filteredItems = computed(() => {
-    let result = this.baseItems();
-    
+    const level = this.level();
+    const type = this.type();
+    let result = this.baseItems().filter(word =>
+      (!level || word.nivel === level) && (!type || wordTypeLabel(word.type) === type));
+
     if (this.showSubFilters() && this.activeFilter() !== 'all') {
       const filter = this.subFilters().find(f => f.id === this.activeFilter());
       if (filter?.category) {

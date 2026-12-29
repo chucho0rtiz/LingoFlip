@@ -1,5 +1,6 @@
 import { Component, input, inject, computed, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Word } from '@app/core/models';
+import { wordTypeLabel } from '@app/core/domain/word-type';
 import { StorageService } from '@app/core/services/storage.service';
 import { TtsService } from '@app/core/services/tts.service';
 
@@ -196,7 +197,7 @@ export class FlashcardComponent {
   }
 
   getTypeLabel(word: Word): string {
-    return word?.type?.split(/,\s*/).join(' / ') || 'WORD';
+    return wordTypeLabel(word?.type);
   }
 
   getFrontText(): string {

@@ -1,5 +1,5 @@
 import type { Word } from '../models';
-import { cleanWordText } from './word-text';
+import { cleanWordText, sharesMeaning } from './word-text';
 
 /** Una palabra tal como la guardaban las versiones anteriores, sin identificador. */
 export type LegacyWord = Omit<Word, 'id'>;
@@ -36,6 +36,8 @@ export function createWordIdResolver(official: readonly Word[]): (word: WordClue
     const meanings = byText.get(wordKey(en)) ?? [];
     const match = meanings.find(word => category !== undefined && word.category === category)
       ?? meanings.find(word => word.es === es)
+      // La traducción pudo corregirse después: "gato hidráulico" ahora es "gato (para carro)/gato hidráulico".
+      ?? (es === undefined ? undefined : meanings.find(word => sharesMeaning(word, { es })))
       // Sin traducción no hay cómo distinguir: cuenta para el primer significado.
       ?? (es === undefined ? meanings[0] : undefined);
     return match?.id ?? ownWordId(en);

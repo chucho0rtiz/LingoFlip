@@ -35,6 +35,17 @@ describe('checkAnswer', () => {
     expect(spanish('rosa (tono)', 'rosa (tono)').correct).toBe(true);
   });
 
+  it('acepta lo que va entre paréntesis como parte de la respuesta', () => {
+    for (const given of ['convertirse', 'convertirse en']) expect(spanish(given, 'convertirse (en)').correct).toBe(true);
+  });
+
+  it('no exige la puntuación ni los guiones', () => {
+    expect(english('both and', 'both... and').correct).toBe(true);
+    expect(english('flip flops', 'flip-flops').correct).toBe(true);
+    expect(spanish('si ella estudia aprobará', 'Si (ella) estudia, aprobará.').correct).toBe(true);
+    expect(english('...', 'both... and').correct).toBe(false);
+  });
+
   it('acepta el apóstrofo curvo del teclado del teléfono', () =>
     expect(english('don\u2019t', "don't").correct).toBe(true));
 

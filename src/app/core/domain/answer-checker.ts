@@ -17,11 +17,14 @@ export interface AnswerRule {
 /** Tilde aguda y diéresis. La virgulilla de la "ñ" no está: "ano" no es "año". */
 const ACCENT_MARKS = /[\u0301\u0308]/g;
 
+/** La puntuación y los guiones no se evalúan: "flip flops" vale por "flip-flops". */
 export function normalizeAnswer(text: string): string {
   return text
     .normalize('NFC')
     .toLowerCase()
     .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\.{2,}|[\u2026-]/g, ' ')
+    .replace(/[.,;:!?\u00a1\u00bf]/g, '')
     .replace(/\s*\/\s*/g, '/')
     .replace(/\s+/g, ' ')
     .trim();
@@ -31,11 +34,12 @@ function removeAccents(text: string): string {
   return text.normalize('NFD').replace(ACCENT_MARKS, '').normalize('NFC');
 }
 
-/** Todas las formas de escribir una respuesta: completa, cada opción y sin aclaraciones entre paréntesis. */
+/** Todas las formas de escribir una respuesta: completa, cada opción y con o sin lo que va entre paréntesis. */
 export function answerVariants(answer: string): string[] {
   const options = [answer, ...answer.split('/')];
+  const withoutBrackets = options.map(option => option.replace(/[()]/g, ''));
   const withoutNotes = options.map(option => option.replace(/\([^)]*\)/g, ' '));
-  return [...new Set([...options, ...withoutNotes].map(normalizeAnswer))].filter(Boolean);
+  return [...new Set([...options, ...withoutBrackets, ...withoutNotes].map(normalizeAnswer))].filter(Boolean);
 }
 
 /** Primera opción sin aclaraciones: el significado principal de "alguien/alguna persona" es "alguien". */

@@ -21,7 +21,7 @@ describe('identificador por significado', () => {
     const synonyms = [...byId].filter(([, list]) => new Set(list.map(w => w.es)).size > 1).map(([id]) => id);
     expect(mixed).toEqual([]);
     // Revisadas una por una: son la misma cosa con dos traducciones.
-    expect(synonyms.sort()).toEqual(['nurse', 'popcorn', 'watch#2']);
+    expect(synonyms.sort()).toEqual(['mouse', 'nurse', 'popcorn', 'watch#2']);
     expect(words.filter(({ id }) => isOwnWordId(id))).toEqual([]);
   });
 

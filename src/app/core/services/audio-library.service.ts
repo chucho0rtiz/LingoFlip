@@ -128,8 +128,17 @@ export class AudioLibraryService {
   }
 }
 
+function withoutPunctuation(text: string): string {
+  return text.replace(/[-.]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+const RECORDED_KEYS: ReadonlyMap<string, string> =
+  new Map(Object.keys(TTS_AUDIO_INDEX).map(key => [withoutPunctuation(key), key]));
+
+/** "flip-flops" suena igual que la grabación de "flip flops". */
 function audioKey(text: string): string {
-  return text.toLowerCase();
+  const key = text.toLowerCase();
+  return key in TTS_AUDIO_INDEX ? key : RECORDED_KEYS.get(withoutPunctuation(key)) ?? key;
 }
 
 /** Solo sirve de llave en la memoria del navegador: nunca se pide a internet. */

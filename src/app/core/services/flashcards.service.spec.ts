@@ -124,7 +124,7 @@ describe('FlashcardsService', () => {
         accepted: [word[field]!], language: field === 'es' ? 'es' : 'en', knownWords,
       }).correct)
       .map(field => `${word.en}:${field}`));
-    expect(words).toHaveLength(8313);
+    expect(words).toHaveLength(8312);
     expect(rejected).toEqual([]);
   });
 

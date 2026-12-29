@@ -17,7 +17,7 @@ const AVERAGE_MEGABYTES = 31 / 3840;
   selector: 'app-audio-panel',
   standalone: true,
   template: `
-    @if (library.isSupported && texts().length > 0) {
+    @if (library.isSupported && hasRecordings()) {
       <div class="flex flex-wrap items-center gap-2">
         @if (library.download(); as progress) {
           <span class="text-sm font-bold text-slate-700 dark:text-slate-200">Guardando audio: {{ progress.done }} de {{ progress.total }}</span>
@@ -61,6 +61,8 @@ export class AudioPanelComponent {
     if (result === null) return '';
     return result === 'complete' && this.isAppSaving() ? APP_NOT_SAVED_YET : RESULT_MESSAGES[result];
   });
+  /** Hay palabras sin grabación: usan la voz del equipo y no hay nada que guardar. */
+  protected readonly hasRecordings = computed(() => this.texts().some(text => this.library.has(text)));
   protected readonly missing = computed(() => this.library.countMissing(this.texts()));
   protected readonly size = computed(() => {
     const megabytes = this.missing() * AVERAGE_MEGABYTES;

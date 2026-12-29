@@ -1,3 +1,4 @@
+import { LEVEL_SECTIONS } from '@app/core/data/level-sections';
 import { View } from '@app/core/models';
 
 export interface NavItemConfig {
@@ -131,6 +132,16 @@ export const NAV_ITEMS: (NavItemConfig | NavGroupConfig)[] = [
       { view: 'transportation-practice', label: 'Transporte', icon: 'Dumbbell', indent: 1 },
     ]
   },
+  ...LEVEL_SECTIONS.map(({ level, name, topics }): NavGroupConfig => ({
+    label: name,
+    icon: 'BookOpen',
+    items: [
+      { view: `${level}-list`, label: 'Lista', icon: 'LayoutDashboard', indent: 1 },
+      ...topics.map(({ category, label }): NavItemConfig => ({
+        view: `${category}-practice`, label, icon: 'Dumbbell', indent: 1,
+      })),
+    ],
+  })),
   {
     label: 'Pronombres Personales',
     icon: 'Users',

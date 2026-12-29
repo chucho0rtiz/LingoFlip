@@ -16,7 +16,20 @@ import { PersonService } from './core/services/person.service';
 import { SyncService } from './core/services/sync.service';
 import { InstallService } from './core/services/install.service';
 import { UpdateNoticeComponent } from './shared/components/update-notice/update-notice.component';
+import { LEVEL_SECTIONS, LEVEL_TOPICS, type LevelCategory, type SectionLevel } from './core/data/level-sections';
 import { View, PracticeMode } from './core/models';
+
+interface ViewRoute {
+  path: string;
+  label: string;
+}
+
+const LEVEL_ROUTES = Object.fromEntries([
+  ...LEVEL_SECTIONS.map(({ level, name }) =>
+    [`${level}-list`, { path: `vocabulary/${level}`, label: `${name.toUpperCase()} / LISTA` }]),
+  ...LEVEL_TOPICS.map(({ category, path, label, section }) =>
+    [`${category}-practice`, { path: `practice/${path}`, label: `${section.name} / ${label} / PRACTICA`.toUpperCase() }]),
+]) as Record<`${SectionLevel}-list` | `${LevelCategory}-practice`, ViewRoute>;
 
 @Component({
   selector: 'app-root',
@@ -88,7 +101,7 @@ import { View, PracticeMode } from './core/models';
       @if (storageService.saveError(); as err) {
         <div class="fixed top-20 right-4 z-50 px-4 py-3 rounded-lg shadow-2xl border text-sm font-bold flex items-center gap-3 animate-fade-in bg-rose-600 text-white border-rose-400">
           <span>{{ err }}</span>
-          <button (click)="storageService.saveError.set(null)" class="p-0.5 hover:bg-white/20 rounded transition-colors">
+          <button (click)="storageService.saveError.set(null)" aria-label="Cerrar aviso" class="p-0.5 hover:bg-white/20 rounded transition-colors">
             <lucide-icon [img]="X" class="w-3.5 h-3.5" />
           </button>
         </div>
@@ -98,7 +111,8 @@ import { View, PracticeMode } from './core/models';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
-  private static readonly ROUTE_CONFIG: Record<View, { path: string; label: string }> = {
+  private static readonly ROUTE_CONFIG: Record<View, ViewRoute> = {
+    ...LEVEL_ROUTES,
     'dashboard': { path: '', label: 'DASHBOARD' },
     'profile': { path: 'profile', label: 'CUENTA Y OPCIONES' },
     'privacy': { path: 'privacy', label: 'AVISO DE PRIVACIDAD' },

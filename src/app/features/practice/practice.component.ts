@@ -10,6 +10,7 @@ import { SessionCompleteComponent } from '../../shared/components/session-comple
 import { RoundLengthSelectComponent } from '../../shared/components/round-length-select/round-length-select.component';
 import { FlashcardsService } from '../../core/services/flashcards.service';
 import { VocabularyService } from '../../core/services/vocabulary.service';
+import { findLevelTopic } from '../../core/data/level-sections';
 import { STARTER_VERBS } from '../../core/data/starter-verbs';
 import { Word } from '../../core/models';
 
@@ -141,6 +142,8 @@ export class PracticeComponent {
 
   pageTitle = computed(() => {
     const path = this.routePath();
+    const levelTopic = findLevelTopic(path);
+    if (levelTopic) return `${levelTopic.section.name} / ${levelTopic.label}`;
     if (path.includes('practice/starter')) return 'Verbos en pasado';
     if (path.includes('favorites/practice')) return 'Favoritos';
     if (path.includes('mistakes/practice')) return 'Corregir Fallos';
@@ -257,6 +260,8 @@ export class PracticeComponent {
 
   private getVocabularyForRoute(path: string): Word[] | null {
     const allVocab = this.vocabularyService.vocabulary();
+    const levelTopic = findLevelTopic(path.split('?')[0]);
+    if (levelTopic) return allVocab.filter(w => w.category === levelTopic.category);
     
     if (path.includes('practice/starter')) {
       return allVocab.filter(w => w.category === 'verbs-irregular' && STARTER_VERBS.has(w.en));

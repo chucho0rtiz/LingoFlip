@@ -12,6 +12,7 @@
     "cap:build": "ng build --configuration production && npx cap copy",
     "cap:open": "npx cap open android",
     "cap:run": "npx cap run android",
+    "build-vocabulary": "node scripts/build-vocabulary.js",
     "generate-tts": "node --env-file=.env scripts/generate-tts-audio.js --force"
   },
   "private": true,

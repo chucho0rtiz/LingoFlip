@@ -9,6 +9,7 @@ import { countRecentDays } from '@app/core/domain/practice-days';
 import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
 import { LevelProgressComponent } from '@app/shared/components/level-progress/level-progress.component';
 import { RoundLengthSelectComponent } from '@app/shared/components/round-length-select/round-length-select.component';
+import { LEVEL_SECTIONS } from '@app/core/data/level-sections';
 import { SectionStats, CategoryStats } from '@app/core/models';
 
 const SECTION_ICONS: Record<string, any> = {
@@ -21,6 +22,7 @@ const SECTION_ICONS: Record<string, any> = {
   'Vida Diaria': Sun,
   'Profesiones y Educación': Briefcase,
   'Viajes y Salud': Plane,
+  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name }) => [name, BookOpen])),
 };
 
 const SECTION_ROUTES: Record<string, string> = {
@@ -33,6 +35,7 @@ const SECTION_ROUTES: Record<string, string> = {
   'Vida Diaria': 'daily-life',
   'Profesiones y Educación': 'professional',
   'Viajes y Salud': 'travel-health',
+  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name, level }) => [name, level])),
 };
 
 const SECTION_COLORS: Record<string, string> = {
@@ -45,6 +48,7 @@ const SECTION_COLORS: Record<string, string> = {
   'Vida Diaria': '#0D9488',
   'Profesiones y Educación': '#9333EA',
   'Viajes y Salud': '#E11D48',
+  ...Object.fromEntries(LEVEL_SECTIONS.map(({ name, color }) => [name, color])),
 };
 
 @Component({

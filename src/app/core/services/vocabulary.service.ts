@@ -1,7 +1,8 @@
 import { Injectable, computed } from '@angular/core';
 import { Word, WordResult, SectionStats, CategoryStats } from '../models';
+import { LEVEL_TOPICS } from '../data/level-sections';
 import { officialWordId, type LegacyWord } from '../domain/word-id';
-import vocabularyData from '@/assets/vocabularyV7.json';
+import vocabularyData from '@/assets/vocabulary-app.json';
 
 interface SeccionRaw {
   nombre: string;
@@ -64,6 +65,7 @@ export class VocabularyService {
     { nombre: 'places', category: 'places' },
     { nombre: 'objects', category: 'objects' },
     { nombre: 'ideas', category: 'ideas' },
+    ...LEVEL_TOPICS.map(({ category }) => ({ nombre: category.replace(/-/g, '_'), category })),
   ];
 
   readonly vocabulary = computed<Word[]>(() => {
@@ -77,7 +79,7 @@ export class VocabularyService {
     return this.entries.flatMap(({ nombre, category }) => {
       const items = map.get(nombre);
       if (!items) {
-        console.warn(`VocabularyService: missing category "${nombre}" in vocabularyV7.json`);
+        console.warn(`VocabularyService: missing category "${nombre}" in vocabulary-app.json`);
         return [];
       }
       return items.map(w => ({ ...w, id: officialWordId(w), category }));

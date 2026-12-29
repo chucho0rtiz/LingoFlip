@@ -13,7 +13,7 @@ import { NavBadgeComponent } from './nav-badge.component';
       (click)="onClick()"
       [disabled]="disabled()"
       [attr.aria-label]="label()"
-      class="relative w-full flex items-center gap-3 px-4 py-2 rounded-xl transition-all duration-200 group"
+      class="relative w-full flex items-center gap-3 px-4 py-2 text-left rounded-xl transition-all duration-200 group"
       [class.bg-blue-600]="active()"
       [class.dark:bg-blue-500]="active()"
       [class.text-white]="active()"

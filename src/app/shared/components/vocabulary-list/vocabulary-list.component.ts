@@ -38,7 +38,7 @@ interface SubFilter {
           />
           @if (searchTerm()) {
             <button
-              (click)="searchTerm.set('')"
+              (click)="searchTerm.set('')" aria-label="Borrar la búsqueda"
               class="absolute inset-y-0 right-5 flex items-center text-slate-300 hover:text-slate-500 transition-colors dark:text-slate-500 dark:hover:text-slate-300"
             >
               <lucide-icon [img]="X" class="w-4 h-4" />
@@ -105,7 +105,7 @@ interface SubFilter {
           @for (v of pagedItems(); track v; let idx = $index) {
             <div class="p-5 bg-white rounded-3xl border border-blue-50 shadow-sm hover:shadow-md hover:border-blue-100 transition-all group animate-fade-in relative overflow-hidden dark:bg-slate-800 dark:border-slate-700 dark:hover:border-slate-600 dark:shadow-slate-900/50" [style.animation-delay.ms]="idx * 5">
               <button
-                (click)="toggleFav(v)"
+                (click)="toggleFav(v)" [attr.aria-label]="'Favorita: ' + v.en" [attr.aria-pressed]="favoriteIds().has(v.id)"
                 class="absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full hover:bg-yellow-50 transition-colors dark:hover:bg-yellow-900/20"
                 [class.text-yellow-400]="favoriteIds().has(v.id)"
                 [class.text-slate-200]="!favoriteIds().has(v.id)"
@@ -118,7 +118,7 @@ interface SubFilter {
               <div class="flex items-baseline justify-between gap-2 mb-3 pr-7 flex-wrap">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="text-xl font-black text-blue-900 dark:text-blue-200 break-words">{{ v.en }}</span>
-                  <button (click)="speakText(v.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                  <button (click)="speakText(v.en)" class="shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.en">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -141,7 +141,7 @@ interface SubFilter {
                       <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Pasado</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ v.formPas }}</span>
-                        <button (click)="speakText(v.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                        <button (click)="speakText(v.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.formPas">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -156,7 +156,7 @@ interface SubFilter {
                       <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Participio</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ v.FormPart }}</span>
-                        <button (click)="speakText(v.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación">
+                        <button (click)="speakText(v.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.FormPart">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -174,7 +174,7 @@ interface SubFilter {
         @if (totalPages() > 1) {
           <div class="flex items-center justify-center gap-1 mt-6 pb-20">
             <button
-              (click)="goToPage(currentPage() - 1)"
+              (click)="goToPage(currentPage() - 1)" aria-label="Página anterior"
               [disabled]="currentPage() === 1"
               class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -198,7 +198,7 @@ interface SubFilter {
               }
             }
             <button
-              (click)="goToPage(currentPage() + 1)"
+              (click)="goToPage(currentPage() + 1)" aria-label="Página siguiente"
               [disabled]="currentPage() === totalPages()"
               class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -316,6 +316,7 @@ export class VocabularyListComponent {
   ChevronRight = ChevronRight;
 
   getCategoryLabel(cat?: string): string {
-    return cat?.replace(/^(kitchen-|)/, '') || '';
+    const filter = this.subFilters().find(({ id, category }) => id !== 'all' && category === cat);
+    return filter?.label ?? cat?.replace(/^kitchen-/, '') ?? '';
   }
 }

@@ -1,3 +1,4 @@
+import type { LevelCategory, SectionLevel } from '../data/level-sections';
 import type { Level } from '../domain/level';
 
 export type PracticeMode = 'en-es' | 'es-en' | 'mixed';
@@ -89,6 +90,8 @@ export type View =
   | 'objects-list'
   | 'ideas-practice'
   | 'ideas-list'
+  | `${LevelCategory}-practice`
+  | `${SectionLevel}-list`
   // Section-level list views
   | 'basic-words-list'
   | 'verbs-list'
@@ -121,6 +124,7 @@ export interface Word {
     | 'business' | 'professions' | 'technology' | 'school-education'
     | 'travel' | 'health' | 'sports-hobbies' | 'transportation'
     | 'expressions' | 'determiners' | 'people' | 'places' | 'objects' | 'ideas'
+    | LevelCategory
     | 'general';
   forms?: string;
   formPas?: string;

@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { VocabularyListComponent } from '../../shared/components/vocabulary-list/vocabulary-list.component';
 import { VocabularyService } from '../../core/services/vocabulary.service';
+import { LEVEL_SECTIONS } from '../../core/data/level-sections';
 import { Word } from '../../core/models';
 
 interface RouteEntry {
@@ -64,6 +65,16 @@ const CATEGORY_ROUTES: RouteEntry[] = [
   { pattern: 'ideas', category: 'ideas' },
   { pattern: 'animals', category: 'animals' },
   // Section-level
+  ...LEVEL_SECTIONS.map(({ level, name, topics }): RouteEntry => ({
+    pattern: `vocabulary/${level}`,
+    category: topics[0].category,
+    isGroup: true,
+    sectionLabel: name.toUpperCase(),
+    subCategories: [
+      { id: 'all', label: 'Todos', category: topics[0].category },
+      ...topics.map(({ category, label }) => ({ id: category, label, category })),
+    ],
+  })),
   {
     pattern: 'vocabulary/basic-words',
     category: 'expressions',

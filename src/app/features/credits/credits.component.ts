@@ -14,7 +14,7 @@ const SOURCES: readonly CreditSource[] = [
     name: 'The CEFR-J Wordlist Version 1.5',
     url: 'https://github.com/openlanguageprofiles/olp-en-cefrj',
     authors: 'Yukio Tono, Tokyo University of Foreign Studies (cefr-j.org), publicada por Open Language Profiles. Consultada en diciembre de 2026.',
-    use: 'Con ella elegimos las palabras básicas que faltaban y su nivel, A1 o A2, y revisamos los demás niveles hasta B2.',
+    use: 'Con ella elegimos las palabras que faltaban y su nivel, de A1 a B2, y revisamos los niveles de las demás.',
     license: 'Uso gratuito citando la fuente',
     licenseUrl: 'https://github.com/openlanguageprofiles/olp-en-cefrj#readme',
   },

@@ -31,7 +31,7 @@ describe('FlashcardsService', () => {
     cards.submit();
   };
 
-  it('con las 4.654 palabras, 10 aciertos terminan la sesión y quedan guardados', async () => {
+  it('con todo el vocabulario, 10 aciertos terminan la sesión y quedan guardados', async () => {
     start({ words: vocabulary });
     for (let i = 0; i < 10; i++) {
       expect(cards.isFinished()).toBe(false);
@@ -124,7 +124,7 @@ describe('FlashcardsService', () => {
         accepted: [word[field]!], language: field === 'es' ? 'es' : 'en', knownWords,
       }).correct)
       .map(field => `${word.en}:${field}`));
-    expect(words).toHaveLength(4654);
+    expect(words).toHaveLength(8313);
     expect(rejected).toEqual([]);
   });
 

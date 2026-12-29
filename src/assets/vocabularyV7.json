@@ -196,6 +196,16 @@
                             "ipa_en": "/wɛlkʌm/",
                             "audio_en": "",
                             "audio_es": ""
+                        },
+                        {
+                            "en": "thanks",
+                            "es": "gracias",
+                            "example": "Gracias por tu ayuda. / Thanks for your help.",
+                            "type": "expression",
+                            "nivel": "A1",
+                            "ipa_en": "/θæŋks/",
+                            "audio_en": "",
+                            "audio_es": ""
                         }
                     ]
                 },
@@ -2910,6 +2920,18 @@
                             "plural": false,
                             "nivel": "A2",
                             "ipa_en": "/wʊl/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "card",
+                            "es": "tarjeta/carta",
+                            "example": "Escribí mi nombre en la tarjeta. / I wrote my name on the card.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": false,
+                            "nivel": "A1",
+                            "ipa_en": "/kɑrd/",
                             "audio_en": "",
                             "audio_es": ""
                         }
@@ -5700,6 +5722,30 @@
                             "plural": false,
                             "nivel": "A1",
                             "ipa_en": "/smoʊkɪŋ/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "news",
+                            "es": "noticias",
+                            "example": "Tengo buenas noticias. / I have good news.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": true,
+                            "nivel": "A1",
+                            "ipa_en": "/nuz/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "custom",
+                            "es": "costumbre",
+                            "example": "Es una costumbre antigua. / It is an old custom.",
+                            "type": "noun",
+                            "gender": "femenino",
+                            "plural": false,
+                            "nivel": "A2",
+                            "ipa_en": "/kʌstʌm/",
                             "audio_en": "",
                             "audio_es": ""
                         }
@@ -18044,6 +18090,16 @@
                             "type": "adjective",
                             "nivel": "A2",
                             "ipa_en": "/wɛst/",
+                            "audio_en": "",
+                            "audio_es": ""
+                        },
+                        {
+                            "en": "tight",
+                            "es": "apretado/ajustado",
+                            "example": "Estos zapatos están muy apretados. / These shoes are very tight.",
+                            "type": "adjective",
+                            "nivel": "A1",
+                            "ipa_en": "/taɪt/",
                             "audio_en": "",
                             "audio_es": ""
                         }

@@ -14,7 +14,7 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
   offline: 'Sin conexión con la nube. Tu progreso se guarda en este equipo y se enviará después.',
   cancelled: 'No se completó la entrada con Google.',
   blocked: 'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes y vuelve a tocar el botón.',
-  denied: 'Esta cuenta no está invitada, así que no se guardó nada en la nube.',
+  denied: 'Por ahora no se aceptan registros nuevos, así que no se guardó nada en la nube.',
   quota: 'La nube llegó a su límite gratuito. Tu progreso se guarda en este equipo y se enviará cuando se renueve.',
   'signed-out': 'Vuelve a entrar para sincronizar. Tu progreso sigue en este equipo.',
   consent: 'Antes de sincronizar hace falta que aceptes el aviso de privacidad. Tu progreso sigue en este equipo.',
@@ -36,7 +36,7 @@ const FAILURE_MESSAGES: Record<CloudFailure, string> = {
           }
           @case ('signed-out') {
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Es opcional. Si entras, tu progreso será el mismo en el celular y en el computador.
+              Es opcional: puedes practicar sin cuenta a cualquier edad. Con ella, tu progreso será el mismo en el celular y en el computador. La primera vez que entras se crea tu cuenta.
             </p>
             <app-consent-check [(accepted)]="hasAccepted" />
             <button type="button" [disabled]="isBusy()" (click)="signInAccepting()" [class]="primaryButton">Entrar con Google</button>

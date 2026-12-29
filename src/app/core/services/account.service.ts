@@ -53,9 +53,7 @@ export class AccountService {
    */
   signIn(acceptsNotice: boolean): Promise<CloudFailure | null> {
     return this.attempt(async () => {
-      const cloud = await this.openCloud!();
-      const user = await cloud.signIn();
-      if (acceptsNotice) await cloud.acceptNotice();
+      const user = await (await this.openCloud!()).signIn(acceptsNotice);
       const progress = await this.repository.load(LOCAL_PERSON);
       const hasLocalProgress = PROGRESS_STORES.some(store => progress[store].length > 0);
       if (this.person === LOCAL_PERSON && hasLocalProgress) this._state.set({ kind: 'found-progress', user });

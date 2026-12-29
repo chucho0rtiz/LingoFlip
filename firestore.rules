@@ -6,10 +6,9 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == person;
     }
 
-    // La lista de invitados solo se cambia desde la consola de Firebase.
-    function isInvited() {
-      return request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/invited/$(request.auth.token.email));
+    // Interruptor de la consola de Firebase: cerrarlo impide registros nuevos, no el uso de los que ya hay.
+    function isRegistrationOpen() {
+      return get(/databases/$(database)/documents/settings/registration).data.open == true;
     }
 
     function isDeleted(person) {
@@ -26,10 +25,12 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['deletedAt'])
         && request.resource.data.deletedAt == request.time;
 
-      // Mayoría de edad y aceptación del aviso de privacidad. Sin esto no se guarda avance.
+      // Registro: mayoría de edad y aceptación del aviso de privacidad. Sin esto no se guarda avance.
       match /consent/privacy {
         allow get, delete: if isOwner(person);
-        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person)
+        allow create, update: if isOwner(person) && !isDeleted(person)
+          && request.auth.token.email_verified == true
+          && (resource != null || isRegistrationOpen())
           && request.resource.data.keys().hasOnly(['version', 'isAdult', 'acceptedAt'])
           && request.resource.data.version is int && request.resource.data.version > 0
           && request.resource.data.isAdult == true
@@ -37,15 +38,13 @@ service cloud.firestore {
       }
 
       match /progress/{shard} {
-        allow get: if isOwner(person) && isInvited();
-        allow create, update: if isOwner(person) && isInvited() && !isDeleted(person) && hasConsent(person)
+        allow get, delete: if isOwner(person);
+        allow create, update: if isOwner(person) && !isDeleted(person) && hasConsent(person)
           && shard.matches('^[0-7]$')
           && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
           && request.resource.data.data is string
           && request.resource.data.data.size() < 1000000
           && request.resource.data.updatedAt == request.time;
-        // Quien deja de estar invitado también puede borrar lo suyo.
-        allow delete: if isOwner(person);
       }
     }
   }

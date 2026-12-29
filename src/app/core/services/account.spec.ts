@@ -154,7 +154,7 @@ describe('cuenta y sincronización', () => {
     expect(cloud.hasAccepted).toBe(accepts);
   });
 
-  it('a quien no está invitado no se le cambia nada', async () => {
+  it('con el registro cerrado no cambia nada', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
     cloud.failure = 'denied';

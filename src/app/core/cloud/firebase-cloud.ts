@@ -5,7 +5,7 @@ import {
   type Auth, type User,
 } from 'firebase/auth';
 import {
-  connectFirestoreEmulator, doc, getDoc, getFirestore, runTransaction, serverTimestamp, setDoc,
+  connectFirestoreEmulator, doc, getFirestore, runTransaction, serverTimestamp, setDoc,
   type DocumentReference, type Firestore,
 } from 'firebase/firestore/lite';
 import { PRIVACY_NOTICE_VERSION } from '../domain/privacy-notice';
@@ -52,13 +52,13 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  signIn(): Promise<CloudUser> {
+  signIn(acceptsNotice: boolean): Promise<CloudUser> {
     return translateErrors(async () => {
       const credential = await signInWithPopup(this.auth, createGoogleProvider(), browserPopupRedirectResolver);
       try {
-        await getDoc(this.shard(credential.user.uid, 0));
+        if (acceptsNotice) await this.saveAcceptance(credential.user);
       } catch (error) {
-        // Google ya registró a quien entró: si no está invitado, ese registro no debe quedarse.
+        // Google ya registró a quien entró: con el registro cerrado, eso no debe quedarse.
         if (isDenied(error) && getAdditionalUserInfo(credential)?.isNewUser) await deleteUser(credential.user);
         else await signOut(this.auth);
         throw error;
@@ -71,7 +71,7 @@ class FirebaseCloud implements Cloud {
     return translateErrors(async () => {
       const user = this.auth.currentUser;
       if (!user) throw new CloudError('signed-out');
-      await setDoc(this.consent(user.uid), { version: PRIVACY_NOTICE_VERSION, isAdult: true, acceptedAt: serverTimestamp() });
+      await this.saveAcceptance(user);
     });
   }
 
@@ -111,6 +111,10 @@ class FirebaseCloud implements Cloud {
       });
       await deleteUser(user);
     });
+  }
+
+  private saveAcceptance({ uid }: User): Promise<void> {
+    return setDoc(this.consent(uid), { version: PRIVACY_NOTICE_VERSION, isAdult: true, acceptedAt: serverTimestamp() });
   }
 
   private consent(userId: string): DocumentReference {

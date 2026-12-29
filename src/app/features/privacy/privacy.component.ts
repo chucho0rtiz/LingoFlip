@@ -48,8 +48,8 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
         <li>Presentar una queja ante la Superintendencia de Industria y Comercio, si estás en Colombia.</li>
       </ul>
 
-      <h2>Solo para mayores de edad</h2>
-      <p>Durante esta prueba, la cuenta es solo para personas mayores de edad invitadas.</p>
+      <h2>Edad</h2>
+      <p>Practicar sin cuenta no tiene edad mínima. Por ahora, la cuenta es solo para mayores de edad.</p>
 
       <p class="text-sm text-slate-500 dark:text-slate-400">Versión {{ version }}. Si el aviso cambia, te pediremos aceptarlo de nuevo antes de sincronizar.</p>
       <a routerLink="/profile" class="mt-4 inline-flex items-center min-h-11 px-5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700">Volver a mi cuenta</a>

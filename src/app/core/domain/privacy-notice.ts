@@ -8,5 +8,5 @@ export interface NoticeDetails {
   databaseRegion: string;
 }
 
-/** Mientras falte, el aviso se muestra como borrador y no se debe invitar a nadie. */
+/** Mientras falte, el aviso se muestra como borrador y no se debe abrir el registro. */
 export const NOTICE_DETAILS: NoticeDetails | null = null;

@@ -9,6 +9,8 @@ const as = (uid, email = `${uid}@example.com`, verified = true) =>
   env.authenticatedContext(uid, { email, email_verified: verified }).firestore();
 const shard = (db, person, id = '0') => doc(db, 'people', person, 'progress', id);
 const consent = (db, person) => doc(db, 'people', person, 'consent', 'privacy');
+const registration = db => doc(db, 'settings', 'registration');
+const closeRegistration = () => env.withSecurityRulesDisabled(context => setDoc(registration(context.firestore()), { open: false }));
 const acceptance = (extra = {}) => ({ version: 1, isAdult: true, acceptedAt: serverTimestamp(), ...extra });
 const content = (extra = {}) => ({ data: '{}', updatedAt: serverTimestamp(), ...extra });
 
@@ -21,13 +23,13 @@ before(async () => {
 beforeEach(async () => {
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async context => {
-    for (const name of ['ana', 'luis', 'sara']) await setDoc(doc(context.firestore(), 'invited', `${name}@example.com`), {});
-    for (const name of ['ana', 'luis', 'eva']) await setDoc(consent(context.firestore(), name), { version: 1 });
+    await setDoc(registration(context.firestore()), { open: true });
+    for (const name of ['ana', 'luis']) await setDoc(consent(context.firestore(), name), { version: 1 });
   });
 });
 after(() => env.cleanup());
 
-test('una persona invitada lee y guarda lo suyo, las ocho partes a la vez', async () => {
+test('una persona registrada lee y guarda lo suyo, las ocho partes a la vez', async () => {
   const db = as('ana');
   await assertSucceeds(getDoc(shard(db, 'ana')));
   const batch = writeBatch(db);
@@ -45,10 +47,24 @@ test('sin aceptar el aviso no se guarda avance', async () => {
   await assertSucceeds(setDoc(shard(db, 'sara'), content()));
 });
 
-test('nadie acepta por otra persona, ni sin invitación', async () => {
+test('nadie acepta por otra persona, ni con un correo sin verificar', async () => {
   await assertFails(setDoc(consent(as('luis'), 'sara'), acceptance()));
   await assertFails(getDoc(consent(as('luis'), 'ana')));
-  await assertFails(setDoc(consent(as('eva'), 'eva'), acceptance()));
+  await assertFails(setDoc(consent(as('sara', 'sara@example.com', false), 'sara'), acceptance()));
+  await assertFails(setDoc(consent(env.unauthenticatedContext().firestore(), 'sara'), acceptance()));
+});
+
+test('con el registro cerrado no entra nadie nuevo, y quien ya estaba sigue', async () => {
+  await closeRegistration();
+  await assertFails(setDoc(consent(as('sara'), 'sara'), acceptance()));
+  await assertFails(setDoc(shard(as('sara'), 'sara'), content()));
+  await assertSucceeds(setDoc(shard(as('ana'), 'ana'), content()));
+  await assertSucceeds(setDoc(consent(as('ana'), 'ana'), acceptance({ version: 2 })));
+});
+
+test('si falta el interruptor, el registro está cerrado', async () => {
+  await env.withSecurityRulesDisabled(context => deleteDoc(registration(context.firestore())));
+  await assertFails(setDoc(consent(as('sara'), 'sara'), acceptance()));
 });
 
 test('nadie ve, cambia ni borra lo ajeno', async () => {
@@ -62,27 +78,11 @@ test('nadie ve, cambia ni borra lo ajeno', async () => {
   }
 });
 
-test('quien no está invitado, o no verificó su correo, no lee ni guarda', async () => {
-  for (const [person, db] of [['eva', as('eva')], ['ana', as('ana', 'ana@example.com', false)]]) {
-    await assertFails(getDoc(shard(db, person)));
-    await assertFails(setDoc(shard(db, person), content()));
+test('nadie abre ni cierra el registro desde la aplicación', async () => {
+  for (const db of [as('ana'), env.unauthenticatedContext().firestore()]) {
+    await assertFails(getDoc(registration(db)));
+    await assertFails(setDoc(registration(db), { open: true }));
   }
-});
-
-test('la lista de invitados no se puede leer ni cambiar', async () => {
-  const db = as('ana');
-  await assertFails(getDoc(doc(db, 'invited', 'luis@example.com')));
-  await assertFails(getDocs(collection(db, 'invited')));
-  await assertFails(setDoc(doc(db, 'invited', 'eva@example.com'), {}));
-});
-
-test('retirar la invitación corta el acceso, pero deja borrar lo propio', async () => {
-  const db = as('ana');
-  await setDoc(shard(db, 'ana'), content());
-  await env.withSecurityRulesDisabled(context => deleteDoc(doc(context.firestore(), 'invited', 'ana@example.com')));
-  await assertFails(getDoc(shard(db, 'ana')));
-  await assertFails(setDoc(shard(db, 'ana'), content()));
-  await assertSucceeds(deleteDoc(shard(db, 'ana')));
 });
 
 test('tras borrar la cuenta, otro equipo no puede volver a subir el avance', async () => {

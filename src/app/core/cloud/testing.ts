@@ -25,8 +25,9 @@ export class FakeCloud implements Cloud {
     return this.user;
   }
 
-  async signIn(): Promise<CloudUser> {
+  async signIn(acceptsNotice: boolean): Promise<CloudUser> {
     this.failIfNeeded();
+    if (acceptsNotice) this.hasAccepted = true;
     return this.user = { id: 'ana', email: 'ana@example.com' };
   }
 

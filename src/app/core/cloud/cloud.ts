@@ -19,8 +19,11 @@ export class CloudError extends Error {
 /** Lo único que la aplicación sabe del proveedor. Todos los errores llegan como `CloudError`. */
 export interface Cloud {
   currentUser(): Promise<CloudUser | null>;
-  /** Rechaza con `denied`, y no deja una cuenta creada, a quien no está invitado. */
-  signIn(): Promise<CloudUser>;
+  /**
+   * La primera vez registra a la persona, si marcó que acepta el aviso (`acceptsNotice`).
+   * Con el registro cerrado rechaza con `denied` y no deja una cuenta creada.
+   */
+  signIn(acceptsNotice: boolean): Promise<CloudUser>;
   /** Guarda que la persona es mayor de edad y aceptó la versión actual del aviso de privacidad. */
   acceptNotice(): Promise<void>;
   signOut(): Promise<void>;

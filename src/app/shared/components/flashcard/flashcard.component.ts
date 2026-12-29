@@ -120,6 +120,7 @@ import { TtsService } from '@app/core/services/tts.service';
             </div>
           }
           <div class="mt-2 md:mt-6 bg-white/10 px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-white/20 text-[10px] md:text-xs font-bold uppercase tracking-widest"
+               [class.max-md:hidden]="hasVerbForms()"
                [style.opacity]="isFlipped() ? 1 : 0"
                [style.transform]="isFlipped() ? 'translateY(0)' : 'translateY(10px)'"
                style="transition: opacity 0.3s, transform 0.3s">

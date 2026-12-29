@@ -263,12 +263,18 @@ export class DashboardComponent {
     return this.sectionStats().reduce((sum, s) => sum + s.total, 0);
   }
 
+  /** Por palabra y no por sección: algunas palabras están en dos. */
+  private readonly answerTotals = computed(() => Object.values(this.storageService.wordStats()).reduce(
+    (total, { correct, incorrect }) => ({ correct: total.correct + correct, incorrect: total.incorrect + incorrect }),
+    { correct: 0, incorrect: 0 },
+  ));
+
   protected get totalCorrect(): number {
-    return this.sectionStats().reduce((sum, s) => sum + s.correct, 0);
+    return this.answerTotals().correct;
   }
 
   protected get totalIncorrect(): number {
-    return this.sectionStats().reduce((sum, s) => sum + s.incorrect, 0);
+    return this.answerTotals().incorrect;
   }
 
   protected get studiedWords(): number {

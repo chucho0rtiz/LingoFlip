@@ -7,6 +7,7 @@ import { serializeBackup } from '../domain/backup';
 import type { OldProgressChoice, OldProgressConflict } from '../domain/progress';
 import { dayKey } from '../domain/practice-days';
 import { FileExportService } from './file-export.service';
+import { NameService } from './name.service';
 import { PersonService } from './person.service';
 import { SyncService } from './sync.service';
 
@@ -27,6 +28,7 @@ export class AccountService {
   private readonly person = inject(PERSON);
   private readonly persons = inject(PersonService);
   private readonly repository = inject(ProgressRepository);
+  private readonly names = inject(NameService);
   private readonly sync = inject(SyncService);
   private readonly fileExport = inject(FileExportService);
   private readonly _state = signal<AccountState>({ kind: 'loading' });
@@ -42,8 +44,11 @@ export class AccountService {
     const isLocal = this.person === LOCAL_PERSON;
     try {
       const user = await (await this.openCloud()).currentUser();
-      if (user && user.id === this.person) this._state.set({ kind: 'signed-in', user });
-      else if (user && isLocal) this._state.set({ kind: 'found-progress', user });
+      if (user && user.id === this.person) {
+        this._state.set({ kind: 'signed-in', user });
+        if (this.names.isPending()) await this.sendName();
+        else this.names.adopt(user.name);
+      } else if (user && isLocal) this._state.set({ kind: 'found-progress', user });
       else this._state.set({ kind: isLocal ? 'signed-out' : 'expired' });
     } catch {
       this._state.set({ kind: isLocal ? 'signed-out' : 'expired' });
@@ -60,8 +65,18 @@ export class AccountService {
       const progress = await this.repository.load(LOCAL_PERSON);
       const hasLocalProgress = PROGRESS_STORES.some(store => progress[store].length > 0);
       if (this.person === LOCAL_PERSON && hasLocalProgress) this._state.set({ kind: 'found-progress', user });
-      else this.persons.switchTo(user.id);
+      else {
+        // Quien se registra trae el nombre que ya escribió aquí; quien ya tenía cuenta conserva el suyo.
+        if (ageRange && this.person === LOCAL_PERSON) this.names.moveTo(user.id);
+        this.persons.switchTo(user.id);
+      }
     });
+  }
+
+  /** Guarda el nombre en este equipo y, si hay cuenta, también en ella. Devuelve por qué no llegó a la cuenta. */
+  async saveName(name: string): Promise<CloudFailure | null> {
+    this.names.choose(name);
+    return this.names.isPending() ? this.sendName() : null;
   }
 
   acceptNotice(ageRange: AgeRange): Promise<CloudFailure | null> {
@@ -86,7 +101,10 @@ export class AccountService {
   /** Lleva a la cuenta el avance de este equipo. Si devuelve un conflicto, no cambió nada. */
   async bringProgress(user: CloudUser, choice?: OldProgressChoice): Promise<OldProgressConflict | null> {
     const conflict = await this.repository.moveTo(user.id, choice);
-    if (!conflict) this.persons.switchTo(user.id);
+    if (!conflict) {
+      this.names.moveTo(user.id);
+      this.persons.switchTo(user.id);
+    }
     return conflict;
   }
 
@@ -128,7 +146,16 @@ export class AccountService {
       this.fileExport.download(`lingoflip-avance-anterior-${dayKey(new Date())}`, other);
       await this.repository.moveTo(LOCAL_PERSON, 'theirs');
     }
+    this.names.moveTo(LOCAL_PERSON);
     this.persons.switchTo(LOCAL_PERSON);
+  }
+
+  private sendName(): Promise<CloudFailure | null> {
+    const name = this.names.name();
+    return this.attempt(async () => {
+      await (await this.openCloud!()).saveName(name);
+      this.names.markSent(name);
+    });
   }
 
   private async attempt(action: () => Promise<void>): Promise<CloudFailure | null> {

@@ -1,6 +1,7 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { RotateCcw, RefreshCcw } from 'lucide-angular';
+import { NameService } from '@app/core/services/name.service';
 
 @Component({
   selector: 'app-session-complete',
@@ -16,7 +17,7 @@ import { RotateCcw, RefreshCcw } from 'lucide-angular';
         </div>
       </div>
       <div class="space-y-4">
-        <h2 class="text-3xl font-black text-blue-900 tracking-tight leading-tight dark:text-blue-300">{{ title() }}</h2>
+        <h2 class="text-3xl font-black text-blue-900 tracking-tight leading-tight max-w-full break-words dark:text-blue-300">{{ names.addressTo(title()) }}</h2>
         <p class="text-slate-500 font-bold uppercase tracking-widest text-[10px] bg-slate-100 px-4 py-2 rounded-full inline-block dark:bg-slate-800 dark:text-slate-400">Sesión Completa</p>
         <p class="text-slate-600 font-medium text-lg leading-relaxed dark:text-slate-400">{{ message() }}</p>
       </div>
@@ -41,6 +42,7 @@ import { RotateCcw, RefreshCcw } from 'lucide-angular';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SessionCompleteComponent {
+  protected readonly names = inject(NameService);
   message = input.required<string>();
   buttonLabel = input('Regresar al Inicio');
   title = input('¡Logro Desbloqueado!');

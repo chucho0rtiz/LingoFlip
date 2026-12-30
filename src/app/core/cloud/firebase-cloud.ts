@@ -1,7 +1,7 @@
 import { FirebaseError, initializeApp } from 'firebase/app';
 import {
   browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, deleteUser, getAdditionalUserInfo,
-  GoogleAuthProvider, indexedDBLocalPersistence, initializeAuth, reauthenticateWithPopup, signInWithPopup, signOut,
+  GoogleAuthProvider, indexedDBLocalPersistence, initializeAuth, reauthenticateWithPopup, signInWithPopup, signOut, updateProfile,
   type Auth, type User,
 } from 'firebase/auth';
 import {
@@ -9,6 +9,7 @@ import {
   type DocumentReference, type Firestore,
 } from 'firebase/firestore/lite';
 import type { AgeRange } from '../domain/age-range';
+import { firstName } from '../domain/person-name';
 import { PRIVACY_NOTICE_VERSION } from '../domain/privacy-notice';
 import type { Progress } from '../domain/progress';
 import { parseShards, serializeShards, SHARD_COUNT } from '../domain/progress-shards';
@@ -82,6 +83,14 @@ class FirebaseCloud implements Cloud {
     return translateErrors(() => updateDoc(doc(this.db, 'stats', 'audience'), { under18: increment(1) }));
   }
 
+  saveName(name: string): Promise<void> {
+    return translateErrors(async () => {
+      await this.auth.authStateReady();
+      if (!this.auth.currentUser) throw new CloudError('signed-out');
+      await updateProfile(this.auth.currentUser, { displayName: name });
+    });
+  }
+
   signOut(): Promise<void> {
     return translateErrors(() => signOut(this.auth));
   }
@@ -142,8 +151,11 @@ function createGoogleProvider(): GoogleAuthProvider {
   return new GoogleAuthProvider().setCustomParameters({ prompt: 'select_account' }) as GoogleAuthProvider;
 }
 
-function toCloudUser({ uid, email }: User): CloudUser {
-  return { id: uid, email: email ?? '' };
+function toCloudUser({ uid, email, displayName, providerData }: User): CloudUser {
+  // Mientras no elija otro, la cuenta trae el nombre completo de Google: para saludar basta el primero.
+  const isFromGoogle = providerData.some(provider => provider.displayName === displayName);
+  const name = displayName ?? '';
+  return { id: uid, email: email ?? '', name: isFromGoogle ? firstName(name) : name };
 }
 
 async function translateErrors<T>(action: () => Promise<T>): Promise<T> {

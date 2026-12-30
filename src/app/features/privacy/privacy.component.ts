@@ -12,7 +12,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       @if (!details) {
         <p role="note" class="p-3 rounded-xl bg-amber-100 font-bold text-amber-900">Borrador: falta indicar quién responde por los datos y cómo contactarlo.</p>
       }
-      <p>La cuenta es opcional. Sin ella puedes practicar igual y tu progreso se queda en tu equipo.</p>
+      <p>La cuenta es opcional. Sin ella puedes practicar igual, y tu progreso y tu nombre o alias se quedan en tu equipo.</p>
 
       <h2>Quién responde por tus datos</h2>
       <p>{{ details?.responsible ?? 'Pendiente' }}. Contacto: {{ details?.contact ?? 'pendiente' }}.</p>
@@ -20,6 +20,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       <h2>Qué se guarda si entras</h2>
       <ul>
         <li>Tu correo, tu nombre y tu foto de la cuenta de Google. No recibimos tu contraseña.</li>
+        <li>El nombre o alias que elijas en «Mi perfil», para saludarte. Es opcional y puedes cambiarlo o quitarlo.</li>
         <li>Tu rango de edad, por ejemplo 25 a 34 años. No guardamos la edad exacta.</li>
         <li>Tu progreso: aciertos y fallos por palabra, días de práctica, palabras por corregir, favoritas y las que agregues.</li>
         <li>Un código por equipo, para sumar tu progreso sin repetirlo.</li>
@@ -28,7 +29,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       </ul>
 
       <h2>Menores de 18 años</h2>
-      <p>Solo guardamos información de personas de 18 años en adelante. Los menores pueden practicar sin cuenta, y su progreso se queda en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
+      <p>Solo guardamos información de personas de 18 años en adelante. Los menores pueden practicar sin cuenta, y su progreso y su alias se quedan en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
 
       <h2>Para qué se usa</h2>
       <p>Para que entres y tengas el mismo progreso en todos tus equipos. El rango de edad sirve para saber a qué público le interesa LingoFlip. Tus datos no se venden ni se usan para entrenar inteligencia artificial.</p>
@@ -37,7 +38,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       <h2>Dónde está y quién puede verlo</h2>
       <ul>
         <li>Se guarda en Firebase, un servicio de Google. Los datos para entrar se tratan en Estados Unidos. Tu progreso se guarda en: {{ details?.databaseRegion ?? 'pendiente' }}.</li>
-        <li>Las demás personas no pueden ver tu progreso ni tu correo.</li>
+        <li>Las demás personas no pueden ver tu progreso, tu nombre ni tu correo.</li>
         <li>Quien administra LingoFlip puede verlos en Firebase, y solo debe hacerlo para resolver un problema o atender tu solicitud.</li>
         <li>La página se publica con Vercel y con Cloudflare, que reciben los datos técnicos de cada visita.</li>
       </ul>

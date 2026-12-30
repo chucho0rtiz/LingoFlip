@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { Languages, BookText, Utensils, Mountain, Sun, Briefcase, Plane, ChevronRight, ChevronDown, Hash, BookOpen, Book, Check, X, MessageCircle, Landmark } from 'lucide-angular';
 import { VocabularyService } from '@app/core/services/vocabulary.service';
+import { NameService } from '@app/core/services/name.service';
 import { StorageService } from '@app/core/services/storage.service';
 import { countRecentDays } from '@app/core/domain/practice-days';
 import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
@@ -58,8 +59,11 @@ const SECTION_COLORS: Record<string, string> = {
     <div class="flex flex-col w-full max-w-4xl mx-auto px-4 pb-8 md:px-8 pt-0 gap-5">
 
       <header class="py-4">
-        <h1 class="text-3xl md:text-4xl font-black text-blue-900 tracking-tight dark:text-blue-300">Dashboard</h1>
+        <h1 class="text-3xl md:text-4xl font-black text-blue-900 tracking-tight break-words dark:text-blue-300">{{ names.name() ? names.addressTo('¡Hola!') : 'Dashboard' }}</h1>
         <p class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.3em] dark:text-blue-500">Progreso general de tu estudio</p>
+        @if (!names.name()) {
+          <a routerLink="/profile" class="inline-flex items-center min-h-11 text-sm font-bold text-blue-700 underline dark:text-blue-300">Dinos cómo quieres que te llamemos</a>
+        }
       </header>
 
       <div class="bg-white rounded-3xl border border-blue-50 p-5 dark:bg-slate-800 dark:border-slate-700">
@@ -246,6 +250,7 @@ export class DashboardComponent {
   private vocabularyService = inject(VocabularyService);
   private storageService = inject(StorageService);
   private router = inject(Router);
+  protected readonly names = inject(NameService);
 
   protected readonly practicedDays = computed(() => this.storageService.practiceDays().length);
   protected readonly recentDays = computed(() =>

@@ -30,7 +30,7 @@ export class FakeCloud implements Cloud {
   async signIn(ageRange: AgeRange | null): Promise<CloudUser> {
     this.failIfNeeded();
     if (ageRange) this.hasAccepted = true;
-    return this.user = { id: 'ana', email: 'ana@example.com' };
+    return this.user = { id: 'ana', email: 'ana@example.com', name: 'Ana' };
   }
 
   async acceptNotice(): Promise<void> {
@@ -41,6 +41,12 @@ export class FakeCloud implements Cloud {
   async countUnderage(): Promise<void> {
     this.failIfNeeded();
     this.underage++;
+  }
+
+  async saveName(name: string): Promise<void> {
+    this.failIfNeeded();
+    if (!this.user) throw new CloudError('signed-out');
+    this.user = { ...this.user, name };
   }
 
   async signOut(): Promise<void> {

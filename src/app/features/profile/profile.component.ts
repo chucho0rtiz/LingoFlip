@@ -5,6 +5,7 @@ import { AudioLibraryService } from '@app/core/services/audio-library.service';
 import { WordExamplesService } from '@app/core/services/word-examples.service';
 import { AccountPanelComponent } from '@app/shared/components/account-panel/account-panel.component';
 import { AudioPanelComponent } from '@app/shared/components/audio-panel/audio-panel.component';
+import { NamePanelComponent } from '@app/shared/components/name-panel/name-panel.component';
 import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
 import { InstallPanelComponent } from '@app/shared/components/install-panel/install-panel.component';
 import { OfflineStatusComponent } from '@app/shared/components/offline-status/offline-status.component';
@@ -13,7 +14,7 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [AccountPanelComponent, AudioPanelComponent, BackupPanelComponent, InstallPanelComponent, OfflineStatusComponent, RouterLink],
+  imports: [AccountPanelComponent, AudioPanelComponent, BackupPanelComponent, InstallPanelComponent, NamePanelComponent, OfflineStatusComponent, RouterLink],
   template: `
     <div class="flex flex-col w-full max-w-2xl mx-auto px-1 md:px-4 gap-5">
       <header class="pt-4">
@@ -21,6 +22,7 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Tu cuenta y las opciones de este equipo.</p>
       </header>
 
+      <app-name-panel />
       <app-account-panel />
       <app-install-panel class="[&:not(:has(*))]:hidden" />
 

@@ -7,6 +7,8 @@ import { CLOUD_CONFIG } from './cloud-config';
 export interface CloudUser {
   id: string;
   email: string;
+  /** Cómo quiere que la llamen; vacío si no lo dijo. */
+  name: string;
 }
 
 export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'not-registered' | 'unknown';
@@ -29,6 +31,8 @@ export interface Cloud {
   acceptNotice(ageRange: AgeRange): Promise<void>;
   /** Suma uno al número de menores que usan la aplicación. No envía ningún dato de la persona. */
   countUnderage(): Promise<void>;
+  /** Cambia el nombre o alias de la cuenta. */
+  saveName(name: string): Promise<void>;
   signOut(): Promise<void>;
   /**
    * Entrega lo guardado y guarda lo que devuelva `merge`, sin que otro equipo pueda escribir en medio.

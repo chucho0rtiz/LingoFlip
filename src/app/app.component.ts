@@ -215,7 +215,8 @@ export class AppComponent {
   flashcardsService = inject(FlashcardsService);
   storageService = inject(StorageService);
   protected readonly syncService = inject(SyncService);
-  protected readonly profileLabel = inject(AccountService).profileLabel;
+  private readonly account = inject(AccountService);
+  protected readonly profileLabel = this.account.profileLabel;
   router = inject(Router);
   X = X;
 
@@ -247,6 +248,8 @@ export class AppComponent {
     // Si otra pestaña cambia de persona, esta también debe cambiar.
     inject(PersonService);
     this.syncService.start();
+    // Trae el nombre si se cambió en otro equipo.
+    if (this.syncService.hasAccount) void this.account.load();
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),

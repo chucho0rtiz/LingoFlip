@@ -7,6 +7,7 @@ import { openTestDb } from '../db/testing';
 import { oldProgressDevice, summarize } from '../domain/progress';
 import { AccountService } from './account.service';
 import { FileExportService } from './file-export.service';
+import { NameService } from './name.service';
 import { PersonService } from './person.service';
 import { StorageService } from './storage.service';
 import { SyncService } from './sync.service';
@@ -61,7 +62,7 @@ describe('cuenta y sincronización', () => {
   });
 
   it('suma lo de otro equipo, y repetir no cambia nada', async () => {
-    cloud.user = { id: 'ana', email: '' };
+    cloud.user = { id: 'ana', email: '', name: 'Ana' };
     cloud.addFromOtherDevice(answer('celular', 2, 1));
     const { storage, sync } = await open('ana');
     await storage.recordAnswer(go, true);
@@ -130,7 +131,7 @@ describe('cuenta y sincronización', () => {
     expect(account.state().kind).toBe('found-progress');
     expect(switchTo).not.toHaveBeenCalled();
 
-    await account.bringProgress({ id: 'ana', email: '' });
+    await account.bringProgress({ id: 'ana', email: '', name: 'Ana' });
     expect(switchTo).toHaveBeenCalledWith('ana');
     expect((await open(LOCAL_PERSON)).storage.wordStats()).toEqual({});
     expect((await open('ana')).storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
@@ -177,7 +178,7 @@ describe('cuenta y sincronización', () => {
 
   it('Ana sale y Luis entra: no ve ni envía nada de Ana', async () => {
     const ana = await open('ana');
-    cloud.user = { id: 'ana', email: '' };
+    cloud.user = { id: 'ana', email: '', name: 'Ana' };
     await ana.storage.recordAnswer(go, true);
     await ana.account.signOut();
     expect(switchTo).toHaveBeenCalledWith(LOCAL_PERSON);
@@ -192,7 +193,7 @@ describe('cuenta y sincronización', () => {
 
   it('borrar la cuenta limpia la nube y deja el avance en el equipo', async () => {
     const { storage, account, sync } = await open('ana');
-    cloud.user = { id: 'ana', email: '' };
+    cloud.user = { id: 'ana', email: '', name: 'Ana' };
     await storage.recordAnswer(go, true);
     await sync.sync();
     expect(await account.deleteAccount()).toBeNull();
@@ -208,5 +209,64 @@ describe('cuenta y sincronización', () => {
     expect(await ana.account.leaveAccount()).toBeNull();
     expect(download.mock.calls[0][1]).toContain('anterior:x');
     expect((await open(LOCAL_PERSON)).storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 4 });
+  });
+
+  describe('nombre o alias', () => {
+    const account = async (person: string) => {
+      const app = await open(person);
+      return { ...app, names: TestBed.inject(NameService) };
+    };
+
+    it('sin cuenta queda solo en este equipo', async () => {
+      const { account: local } = await account(LOCAL_PERSON);
+      expect(await local.saveName('  Lola ')).toBeNull();
+      expect((await account(LOCAL_PERSON)).names.name()).toBe('Lola');
+      expect((await account('ana')).names.name()).toBe('');
+    });
+
+    it('con cuenta se ve en otro equipo, y se puede quitar', async () => {
+      cloud.user = { id: 'ana', email: '', name: 'Ana' };
+      await (await account('ana')).account.saveName('Lola');
+      localStorage.clear();
+      const other = await account('ana');
+      await other.account.load();
+      expect(other.names.name()).toBe('Lola');
+      await other.account.saveName('');
+      expect(cloud.user.name).toBe('');
+    });
+
+    it('sin internet no se pierde y se envía después', async () => {
+      cloud.user = { id: 'ana', email: '', name: 'Ana' };
+      cloud.failure = 'offline';
+      expect(await (await account('ana')).account.saveName('Lola')).toBe('offline');
+      cloud.failure = null;
+      const again = await account('ana');
+      await again.account.load();
+      expect(again.names.name()).toBe('Lola');
+      expect(cloud.user.name).toBe('Lola');
+    });
+
+    it('quien se registra lleva el que ya escribió, y quien ya tenía cuenta conserva el suyo', async () => {
+      const first = await account(LOCAL_PERSON);
+      await first.account.saveName('Lola');
+      await first.account.signIn(null);
+      expect((await account('ana')).names.name()).toBe('');
+      await (await account(LOCAL_PERSON)).account.signIn('25-34');
+      expect((await account('ana')).names.name()).toBe('Lola');
+      expect((await account(LOCAL_PERSON)).names.name()).toBe('');
+    });
+
+    it('va con el avance: al llevarlo a la cuenta y al borrarla', async () => {
+      const local = await account(LOCAL_PERSON);
+      await local.storage.recordAnswer(go, true);
+      await local.account.saveName('Lola');
+      await local.account.bringProgress({ id: 'ana', email: '', name: 'Ana' });
+      cloud.user = { id: 'ana', email: '', name: 'Ana' };
+      const ana = await account('ana');
+      expect(ana.names.name()).toBe('Lola');
+      await ana.account.deleteAccount();
+      expect((await account(LOCAL_PERSON)).names.name()).toBe('Lola');
+      expect((await account('ana')).names.name()).toBe('');
+    });
   });
 });

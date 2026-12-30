@@ -36404,7 +36404,7 @@
                         },
                         {
                             "en": "pepper",
-                            "es": "pimiento",
+                            "es": "pimiento/pimentón",
                             "example": "Quiero pimiento verde en mi pizza. / I want green pepper on my pizza.",
                             "type": "vegetable",
                             "nivel": "A1",
@@ -36454,7 +36454,7 @@
                         },
                         {
                             "en": "pumpkin",
-                            "es": "calabaza",
+                            "es": "calabaza/ahuyama",
                             "example": "Los niños tallaron una cara en la calabaza. / The kids carved a face into the pumpkin.",
                             "type": "vegetable",
                             "nivel": "B1",
@@ -36654,7 +36654,7 @@
                         },
                         {
                             "en": "bell pepper",
-                            "es": "pimiento morrón",
+                            "es": "pimiento morrón/pimentón",
                             "example": "Rellenó un pimiento morrón con arroz. / She stuffed a bell pepper with rice.",
                             "type": "vegetable",
                             "nivel": "A2",
@@ -36804,7 +36804,7 @@
                         },
                         {
                             "en": "squash",
-                            "es": "calabaza",
+                            "es": "calabaza/ahuyama",
                             "example": "Mamá asó una calabaza para la cena. / Mom baked a squash for dinner.",
                             "type": "vegetable",
                             "nivel": "B1",
@@ -37002,7 +37002,7 @@
                         {
                             "id": "lime#2",
                             "en": "lime",
-                            "es": "lima",
+                            "es": "lima/limón",
                             "example": "El cocinero echó jugo de lima al pescado. / The cook put lime juice on the fish.",
                             "type": "fruit",
                             "nivel": "A1",
@@ -37558,7 +37558,7 @@
                         },
                         {
                             "en": "sirloin",
-                            "es": "lomo de res/lomo",
+                            "es": "lomo de res/lomo/punta de anca",
                             "example": "El chef asó el lomo de res. / The chef grilled the sirloin.",
                             "type": "meat",
                             "nivel": "A2",
@@ -37778,7 +37778,7 @@
                         },
                         {
                             "en": "tenderloin",
-                            "es": "solomillo",
+                            "es": "solomillo/lomo fino",
                             "example": "El solomillo se corta con mucha facilidad. / The tenderloin cuts very easily.",
                             "type": "meat",
                             "nivel": "B1",
@@ -38745,7 +38745,7 @@
                         },
                         {
                             "en": "pie",
-                            "es": "tarta (de masa rellena)",
+                            "es": "tarta (de masa rellena)/pie",
                             "example": "La tarta de manzana salió del horno. / The apple pie came out of the oven.",
                             "type": "noun",
                             "gender": "femenino",
@@ -39250,7 +39250,7 @@
                         },
                         {
                             "en": "dumpling",
-                            "es": "empanadilla (al vapor o hervida)",
+                            "es": "empanadilla (al vapor o hervida)/dumpling",
                             "example": "Atrapó una empanadilla con los palillos. / He picked up a dumpling with his chopsticks.",
                             "type": "noun",
                             "gender": "femenino",
@@ -49819,7 +49819,7 @@
                         },
                         {
                             "en": "polo shirt",
-                            "es": "camisa de polo",
+                            "es": "camisa de polo/camiseta tipo polo/camiseta polo",
                             "example": "Los empleados usan una camisa de polo azul. / The workers wear a blue polo shirt.",
                             "type": "noun",
                             "gender": "femenino",
@@ -50978,7 +50978,7 @@
                         },
                         {
                             "en": "roof",
-                            "es": "tejado",
+                            "es": "tejado/techo",
                             "example": "El gato está durmiendo en el tejado. / The cat is sleeping on the roof.",
                             "type": "noun",
                             "gender": "masculino",
@@ -51230,7 +51230,7 @@
                         },
                         {
                             "en": "nightstand",
-                            "es": "mesita de noche",
+                            "es": "mesita de noche/mesa de noche/nochero",
                             "example": "Dejé el celular en la mesita de noche. / I left my phone on the nightstand.",
                             "type": "noun",
                             "gender": "femenino",
@@ -51326,7 +51326,7 @@
                         },
                         {
                             "en": "blanket",
-                            "es": "manta",
+                            "es": "manta/cobija",
                             "example": "Tápate con una manta si tienes frío. / Cover up with a blanket if you're cold.",
                             "type": "noun",
                             "gender": "femenino",
@@ -51458,7 +51458,7 @@
                         },
                         {
                             "en": "hanger",
-                            "es": "percha",
+                            "es": "percha/gancho (de ropa)",
                             "example": "Pon tu camisa en una percha. / Put your shirt on a hanger.",
                             "type": "noun",
                             "gender": "femenino",
@@ -51509,7 +51509,7 @@
                         },
                         {
                             "en": "trash can",
-                            "es": "cubo de basura",
+                            "es": "cubo de basura/caneca (de basura)",
                             "example": "Bota la cáscara en el cubo de basura. / Throw the peel in the trash can.",
                             "type": "noun",
                             "gender": "masculino",
@@ -51594,7 +51594,7 @@
                         },
                         {
                             "en": "doormat",
-                            "es": "felpudo",
+                            "es": "felpudo/tapete (de entrada)",
                             "example": "Límpiate los zapatos en el felpudo. / Wipe your shoes on the doormat.",
                             "type": "noun",
                             "gender": "masculino",
@@ -52062,7 +52062,7 @@
                         },
                         {
                             "en": "rug",
-                            "es": "alfombra",
+                            "es": "alfombra/tapete",
                             "example": "El gato duerme sobre la alfombra. / The cat sleeps on the rug.",
                             "type": "noun",
                             "gender": "femenino",
@@ -60333,7 +60333,7 @@
                         },
                         {
                             "en": "resume",
-                            "es": "currículum",
+                            "es": "currículum/hoja de vida",
                             "example": "Actualiza tu currículum antes de buscar trabajo. / Update your resume before you look for work.",
                             "type": "noun",
                             "gender": "masculino",
@@ -60357,7 +60357,7 @@
                         },
                         {
                             "en": "promotion",
-                            "es": "promoción",
+                            "es": "promoción/ascenso",
                             "example": "Celebramos su promoción a gerente. / We celebrated her promotion to manager.",
                             "type": "noun",
                             "gender": "femenino",
@@ -61500,7 +61500,7 @@
                         },
                         {
                             "en": "paycheck",
-                            "es": "cheque de pago",
+                            "es": "cheque de pago/sueldo/pago de nómina",
                             "example": "Recibo mi cheque de pago los viernes. / I get my paycheck on Fridays.",
                             "type": "noun",
                             "gender": "masculino",
@@ -65186,7 +65186,7 @@
                         },
                         {
                             "en": "influencer",
-                            "es": "influenciador",
+                            "es": "influenciador/influencer",
                             "example": "La influenciadora comparte recetas fáciles. / The influencer shares easy recipes.",
                             "type": "noun",
                             "gender": "masculino",
@@ -69275,7 +69275,7 @@
                         },
                         {
                             "en": "kindergarten",
-                            "es": "jardín de infantes",
+                            "es": "jardín de infantes/jardín infantil",
                             "example": "Mi hermanita empieza el jardín de infantes en febrero. / My little sister starts kindergarten in February.",
                             "type": "noun",
                             "gender": "masculino",
@@ -70297,7 +70297,7 @@
                         },
                         {
                             "en": "bachelor's degree",
-                            "es": "licenciatura",
+                            "es": "licenciatura/pregrado",
                             "example": "Se necesita una licenciatura para este trabajo. / You need a bachelor's degree for this job.",
                             "type": "noun",
                             "gender": "femenino",
@@ -71732,7 +71732,7 @@
                         },
                         {
                             "en": "boarding pass",
-                            "es": "tarjeta de embarque",
+                            "es": "tarjeta de embarque/pasabordo",
                             "example": "Muestra tu tarjeta de embarque en la puerta. / Show your boarding pass at the gate.",
                             "type": "noun",
                             "gender": "femenino",
@@ -79260,7 +79260,7 @@
                         },
                         {
                             "en": "boat",
-                            "es": "barco",
+                            "es": "barco/bote/lancha",
                             "example": "Fuimos a la isla en un barco pequeño. / We went to the island in a small boat.",
                             "type": "noun",
                             "gender": "masculino",
@@ -79272,7 +79272,7 @@
                         },
                         {
                             "en": "ship",
-                            "es": "buque",
+                            "es": "buque/barco",
                             "example": "El buque llegó al puerto de noche. / The ship reached the port at night.",
                             "type": "noun",
                             "gender": "masculino",
@@ -79633,7 +79633,7 @@
                         },
                         {
                             "en": "cargo ship",
-                            "es": "buque de carga",
+                            "es": "buque de carga/barco de carga",
                             "example": "El buque de carga lleva cientos de contenedores. / The cargo ship carries hundreds of containers.",
                             "type": "noun",
                             "gender": "masculino",
@@ -79994,7 +79994,7 @@
                         },
                         {
                             "en": "speed bump",
-                            "es": "reductor de velocidad/tope",
+                            "es": "reductor de velocidad/tope/policía acostado",
                             "example": "Frena antes del reductor de velocidad. / Slow down before the speed bump.",
                             "type": "noun",
                             "gender": "masculino",

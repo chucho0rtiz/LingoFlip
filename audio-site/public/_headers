@@ -1,4 +1,4 @@
-# Los audios son públicos. Al regenerarlos cambian los números: usar una carpeta nueva (v2), nunca reemplazar v1.
+# Los audios son públicos. Los nuevos se agregan al final de v1: nunca cambiar el audio de un número ya publicado.
 # Sin guardado largo: también se aplicaría al error de un audio que aún no llegó. La aplicación ya los guarda.
 /*
   Access-Control-Allow-Origin: *

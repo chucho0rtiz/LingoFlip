@@ -13,7 +13,10 @@
     "cap:open": "npx cap open android",
     "cap:run": "npx cap run android",
     "build-vocabulary": "node scripts/build-vocabulary.js",
-    "generate-tts": "node --env-file=.env scripts/generate-tts-audio.js --force"
+    "audio:plan": "node scripts/generate-tts-audio.js",
+    "audio:sample": "node --env-file=.env scripts/generate-tts-audio.js --sample",
+    "audio:record": "node --env-file=.env scripts/generate-tts-audio.js --record",
+    "test:audio": "node --test tests/audio-recording.test.mjs"
   },
   "private": true,
   "dependencies": {

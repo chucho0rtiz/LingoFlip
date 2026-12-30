@@ -58,5 +58,8 @@ Thumbs.db
 # Cloudflare
 .wrangler/
 
+# Muestra de audios para escuchar
+/audio-muestra/
+
 # Los audios viven en Cloudflare y en el computador, no en GitHub
 /audio-site/public/v1/

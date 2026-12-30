@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { pastRecordingName } from '../domain/recording-name';
 import { pickVoice } from '../domain/voice';
 import { AudioLibraryService } from './audio-library.service';
 import { FlashcardsService } from './flashcards.service';
@@ -15,13 +16,19 @@ export class TtsService {
   private playingUrl: string | null = null;
   private lastRequest = 0;
 
-  async speak(text: string, lang = 'en-US'): Promise<void> {
+  /** Un pasado o participio: "read" no suena igual que en presente. */
+  speakPast(text: string): Promise<void> {
+    const name = pastRecordingName(text);
+    return this.speak(text, 'en-US', this.library.has(name) ? name : text);
+  }
+
+  async speak(text: string, lang = 'en-US', recordingName = text): Promise<void> {
     if (this.flashcardsService.isMuted()) return;
 
     const request = ++this.lastRequest;
     window.speechSynthesis?.cancel();
     const player = this.unlockPlayer();
-    const audio = await this.library.get(text);
+    const audio = await this.library.get(recordingName);
     // Mientras cargaba se pidió otra palabra: solo suena la última.
     if (request !== this.lastRequest) return;
     if (audio && await this.play(player, audio)) return;

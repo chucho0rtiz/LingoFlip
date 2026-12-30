@@ -10,7 +10,7 @@ const RESULT_MESSAGES: Record<AudioDownloadResult | 'deleted', string> = {
   deleted: 'Audio borrado. Tu progreso sigue igual.',
 };
 const APP_NOT_SAVED_YET = 'Audio guardado. Deja LingoFlip abierta unos segundos: falta guardar la aplicación para abrirla sin internet.';
-const AVERAGE_MEGABYTES = 31 / 3840;
+const BYTES_PER_MEGABYTE = 1_000_000;
 
 /** Guarda la pronunciación para oírla sin internet: la de unas palabras o la de toda la aplicación. */
 @Component({
@@ -65,7 +65,7 @@ export class AudioPanelComponent {
   protected readonly hasRecordings = computed(() => this.texts().some(text => this.library.has(text)));
   protected readonly missing = computed(() => this.library.countMissing(this.texts()));
   protected readonly size = computed(() => {
-    const megabytes = this.missing() * AVERAGE_MEGABYTES;
+    const megabytes = this.library.missingBytes(this.texts()) / BYTES_PER_MEGABYTE;
     return megabytes >= 10 ? String(Math.round(megabytes)) : Math.max(0.1, megabytes).toFixed(1).replace('.', ',');
   });
 

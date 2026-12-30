@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AccountService } from '@app/core/services/account.service';
 import { AudioLibraryService } from '@app/core/services/audio-library.service';
+import { WordExamplesService } from '@app/core/services/word-examples.service';
 import { AccountPanelComponent } from '@app/shared/components/account-panel/account-panel.component';
 import { AudioPanelComponent } from '@app/shared/components/audio-panel/audio-panel.component';
 import { BackupPanelComponent } from '@app/shared/components/backup-panel/backup-panel.component';
@@ -28,7 +29,13 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
         <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-300">
           Lo que escuchas se guarda solo. También puedes guardarlo todo de una vez, mejor con wifi.
         </p>
-        <app-audio-panel label="Guardar todo el audio" [texts]="allAudioTexts" [canDelete]="true" />
+        @if (library.sentenceTexts().length > 0) {
+          <label class="flex items-center gap-3 min-h-11 mb-2 text-sm font-bold text-slate-700 dark:text-slate-200">
+            <input type="checkbox" class="w-5 h-5 accent-blue-600" [checked]="includesSentences()" (change)="includesSentences.set($any($event.target).checked)" />
+            Incluir las frases de ejemplo
+          </label>
+        }
+        <app-audio-panel label="Guardar todo el audio" [texts]="audioTexts()" [canDelete]="true" />
       </section>
 
       <app-backup-panel />
@@ -40,5 +47,13 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
 })
 export class ProfileComponent {
   protected readonly title = inject(AccountService).profileLabel;
-  protected readonly allAudioTexts = inject(AudioLibraryService).allTexts;
+  protected readonly library = inject(AudioLibraryService);
+  protected readonly includesSentences = signal(false);
+  protected readonly audioTexts = computed(() =>
+    this.includesSentences() ? [...this.library.wordTexts, ...this.library.sentenceTexts()] : this.library.wordTexts);
+
+  constructor() {
+    // Al crearse carga los ejemplos, que traen la lista de frases grabadas.
+    inject(WordExamplesService);
+  }
 }

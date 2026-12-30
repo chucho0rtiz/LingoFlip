@@ -18,6 +18,7 @@ describe('AudioPanelComponent', () => {
           download: () => null,
           savedCount: () => 0,
           countMissing: (texts: string[]) => texts.filter(text => recorded.has(text)).length,
+          missingBytes: (texts: string[]) => texts.length * 8000,
         },
       },
     ],

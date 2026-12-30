@@ -191,7 +191,7 @@ const UNDO_MS = 10_000;
                       <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Pasado</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ word.formPas }}</span>
-                        <button (click)="speakText(word.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + word.formPas">
+                        <button (click)="speakPast(word.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + word.formPas">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -206,7 +206,7 @@ const UNDO_MS = 10_000;
                       <span class="text-slate-400 font-bold text-[9px] uppercase tracking-tighter dark:text-slate-500">Participio</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ word.FormPart }}</span>
-                        <button (click)="speakText(word.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + word.FormPart">
+                        <button (click)="speakPast(word.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + word.FormPart">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -391,6 +391,10 @@ export class FavoritesComponent {
 
   speakText(text: string): void {
     if (text) this.ttsService.speak(text);
+  }
+
+  speakPast(text: string): void {
+    this.ttsService.speakPast(text);
   }
 
   remove(word: Word): void {

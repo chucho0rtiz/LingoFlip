@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { Word } from '@app/core/models';
 import { LEVELS } from '@app/core/domain/level';
+import { pastRecordingName } from '@app/core/domain/recording-name';
 import { wordTypeLabel } from '@app/core/domain/word-type';
 import { StorageService } from '@app/core/services/storage.service';
 import { TtsService } from '@app/core/services/tts.service';
@@ -158,7 +159,7 @@ interface SubFilter {
                       <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Pasado</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ v.formPas }}</span>
-                        <button (click)="speakText(v.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.formPas">
+                        <button (click)="speakPast(v.formPas!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.formPas">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -173,7 +174,7 @@ interface SubFilter {
                       <span class="text-slate-400 font-bold uppercase tracking-tighter dark:text-slate-500">Participio</span>
                       <div class="flex items-center gap-1">
                         <span class="text-blue-600 font-black dark:text-blue-400">{{ v.FormPart }}</span>
-                        <button (click)="speakText(v.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.FormPart">
+                        <button (click)="speakPast(v.FormPart!)" class="shrink-0 w-4 h-4 flex items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 text-blue-400 hover:text-blue-500 transition-all active:scale-90 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + v.FormPart">
                           <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -266,7 +267,7 @@ export class VocabularyListComponent {
   });
 
   protected readonly sectionTexts = computed(() =>
-    this.baseItems().flatMap(({ en, formPas, FormPart }) => [en, formPas ?? '', FormPart ?? '']));
+    this.baseItems().flatMap(({ en, formPas, FormPart }) => [en, pastRecordingName(formPas ?? ''), pastRecordingName(FormPart ?? '')]));
 
   protected readonly typeLabel = wordTypeLabel;
   protected readonly levels = computed(() => LEVELS.filter(level => this.baseItems().some(({ nivel }) => nivel === level)));
@@ -331,6 +332,10 @@ export class VocabularyListComponent {
 
   speakText(text: string): void {
     if (text) this.ttsService.speak(text);
+  }
+
+  speakPast(text: string): void {
+    this.ttsService.speakPast(text);
   }
 
   toggleFav(word: Word): void {

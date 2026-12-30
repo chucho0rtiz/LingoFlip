@@ -95,7 +95,7 @@ describe('AudioLibraryService', () => {
   it('sin conexión deja de insistir pronto', async () => {
     fetchMock.mockRejectedValue(new TypeError('sin internet'));
     const audio = open();
-    expect(await audio.downloadAll(audio.allTexts)).toBe('incomplete');
+    expect(await audio.downloadAll(audio.wordTexts)).toBe('incomplete');
     expect(fetchMock.mock.calls.length).toBeLessThan(30);
   });
 
@@ -104,5 +104,25 @@ describe('AudioLibraryService', () => {
     await audio.downloadAll(WORDS);
     await audio.deleteAll();
     expect(audio.savedCount()).toBe(0);
+  });
+
+  it('las frases se escuchan y se guardan aparte de las palabras', async () => {
+    const audio = open();
+    expect(audio.has('I read a book.')).toBe(false);
+    audio.addSentences([['I read a book.', 9000]], 12_000);
+    expect(await audio.get('I read a book.')).not.toBeNull();
+    expect(fetchMock.mock.calls[0][0]).toContain('/9000.mp3');
+    expect(audio.sentenceTexts()).toEqual(['i read a book.']);
+    expect(audio.missingBytes(['I read a book.'])).toBe(0);
+    expect(audio.missingBytes(['water'])).toBeGreaterThan(0);
+  });
+
+  it('una grabación nueva no usa la anterior que quedó guardada', async () => {
+    const audio = open();
+    audio.addSentences([['Hello there.', 9000]], 12_000);
+    await audio.get('Hello there.');
+    audio.addSentences([['Hello there.', 9001]], 12_000);
+    await audio.get('Hello there.');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

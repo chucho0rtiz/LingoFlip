@@ -91,7 +91,7 @@ import { TtsService } from '@app/core/services/tts.service';
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Past</span>
                     <div class="flex items-center gap-1">
                       <span class="text-sm font-bold">{{ wordOnBack().formPas }}</span>
-                      <button (click)="speakText(wordOnBack().formPas!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().formPas">
+                      <button (click)="speakPast(wordOnBack().formPas!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().formPas">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -106,7 +106,7 @@ import { TtsService } from '@app/core/services/tts.service';
                     <span class="text-[8px] opacity-70 uppercase tracking-tighter">Participle</span>
                     <div class="flex items-center gap-1">
                       <span class="text-sm font-bold">{{ wordOnBack().FormPart }}</span>
-                      <button (click)="speakText(wordOnBack().FormPart!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().FormPart">
+                      <button (click)="speakPast(wordOnBack().FormPart!)" class="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-all active:scale-90" title="Escuchar pronunciación" [attr.aria-label]="'Escuchar en inglés: ' + wordOnBack().FormPart">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -195,6 +195,10 @@ export class FlashcardComponent {
     if (text) {
       this.ttsService.speak(text);
     }
+  }
+
+  speakPast(text: string): void {
+    this.ttsService.speakPast(text);
   }
 
   getTypeLabel(word: Word): string {

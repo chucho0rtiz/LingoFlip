@@ -29,7 +29,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       </ul>
 
       <h2>Menores de 18 años</h2>
-      <p>Solo guardamos información de personas de 18 años en adelante. Los menores pueden practicar sin cuenta, y su progreso y su alias se quedan en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
+      <p>Las cuentas son para personas de 18 años en adelante. Preguntamos la edad después de entrar con Google: si es menor de 18, borramos enseguida el correo, el nombre y la foto que llegaron. Los menores pueden practicar sin cuenta, y su progreso y su alias se quedan en su equipo. Solo sumamos uno a un contador general, sin nombre, correo ni edad, para saber que también usan LingoFlip.</p>
 
       <h2>Para qué se usa</h2>
       <p>Para que entres y tengas el mismo progreso en todos tus equipos. El rango de edad sirve para saber a qué público le interesa LingoFlip. Tus datos no se venden ni se usan para entrenar inteligencia artificial.</p>
@@ -44,7 +44,7 @@ import { NOTICE_DETAILS, PRIVACY_NOTICE_VERSION, type NoticeDetails } from '@app
       </ul>
 
       <h2>Cuánto tiempo</h2>
-      <p>Hasta que borres tu cuenta o pidas que se borre. Google puede tardar hasta 180 días en quitar de sus copias los datos para entrar. Después del borrado queda un código sin tu nombre ni tu correo, para que otro equipo no vuelva a subir tu progreso.</p>
+      <p>Si entras con Google y no completas tu perfil, puedes borrar esos datos con «Cancelar registro». Hasta que borres tu cuenta o pidas que se borre. Google puede tardar hasta 180 días en quitar de sus copias los datos para entrar. Después del borrado queda un código sin tu nombre ni tu correo, para que otro equipo no vuelva a subir tu progreso.</p>
 
       <h2>Qué puedes hacer</h2>
       <ul>

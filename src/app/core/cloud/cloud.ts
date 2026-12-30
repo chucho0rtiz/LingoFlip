@@ -11,7 +11,7 @@ export interface CloudUser {
   name: string;
 }
 
-export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'not-registered' | 'unknown';
+export type CloudFailure = 'offline' | 'cancelled' | 'blocked' | 'denied' | 'quota' | 'signed-out' | 'consent' | 'incomplete' | 'unknown';
 
 export class CloudError extends Error {
   constructor(readonly reason: CloudFailure, cause?: unknown) {
@@ -22,13 +22,14 @@ export class CloudError extends Error {
 /** Lo único que la aplicación sabe del proveedor. Todos los errores llegan como `CloudError`. */
 export interface Cloud {
   currentUser(): Promise<CloudUser | null>;
-  /**
-   * Con rango de edad registra a la persona, que acepta el aviso; sin él solo entra quien ya tiene cuenta.
-   * Si rechaza con `denied` (registro cerrado) o `not-registered`, no deja una cuenta creada.
-   */
-  signIn(ageRange: AgeRange | null): Promise<CloudUser>;
-  /** Guarda que la persona aceptó la versión actual del aviso de privacidad. */
-  acceptNotice(ageRange: AgeRange): Promise<void>;
+  /** Entra con Google. Si la persona es nueva, su registro queda incompleto hasta que diga su edad. */
+  signIn(): Promise<CloudUser>;
+  /** Si quien entró ya dijo su edad. */
+  isRegistered(): Promise<boolean>;
+  /** Guarda que la persona aceptó la versión actual del aviso. Sin rango de edad conserva el que ya dio. */
+  acceptNotice(ageRange: AgeRange | null): Promise<void>;
+  /** Borra lo que llegó de Google de un registro sin completar. */
+  discardRegistration(): Promise<void>;
   /** Suma uno al número de menores que usan la aplicación. No envía ningún dato de la persona. */
   countUnderage(): Promise<void>;
   /** Cambia el nombre o alias de la cuenta. */
@@ -37,7 +38,7 @@ export interface Cloud {
   /**
    * Entrega lo guardado y guarda lo que devuelva `merge`, sin que otro equipo pueda escribir en medio.
    * `merge` puede llamarse varias veces; si devuelve null no se guarda nada.
-   * Rechaza con `consent` a quien no ha aceptado la versión actual del aviso.
+   * Rechaza con `incomplete` a quien no ha dicho su edad y con `consent` a quien no ha aceptado la versión actual del aviso.
    */
   exchange(userId: string, merge: (saved: Progress) => Progress | null): Promise<void>;
   /** Borra el avance guardado y la cuenta. Vuelve a pedir la identidad antes. */

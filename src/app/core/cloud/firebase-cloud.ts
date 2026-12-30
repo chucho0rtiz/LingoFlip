@@ -1,11 +1,11 @@
 import { FirebaseError, initializeApp } from 'firebase/app';
 import {
-  browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, deleteUser, getAdditionalUserInfo,
+  browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, deleteUser,
   GoogleAuthProvider, indexedDBLocalPersistence, initializeAuth, reauthenticateWithPopup, signInWithPopup, signOut, updateProfile,
   type Auth, type User,
 } from 'firebase/auth';
 import {
-  connectFirestoreEmulator, doc, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc, increment,
+  connectFirestoreEmulator, doc, getDoc, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc, increment,
   type DocumentReference, type Firestore,
 } from 'firebase/firestore/lite';
 import type { AgeRange } from '../domain/age-range';
@@ -15,6 +15,9 @@ import type { Progress } from '../domain/progress';
 import { parseShards, serializeShards, SHARD_COUNT } from '../domain/progress-shards';
 import { CloudError, type Cloud, type CloudFailure, type CloudUser } from './cloud';
 import type { CloudConfig } from './cloud-config.model';
+
+/** Firebase solo deja borrar una cuenta si se entró hace menos de cinco minutos. */
+const RECENT_SIGN_IN_MS = 4 * 60_000;
 
 const FAILURES: Record<string, CloudFailure> = {
   'auth/popup-closed-by-user': 'cancelled',
@@ -54,28 +57,31 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  signIn(ageRange: AgeRange | null): Promise<CloudUser> {
-    return translateErrors(async () => {
-      const credential = await signInWithPopup(this.auth, createGoogleProvider(), browserPopupRedirectResolver);
-      const isNew = getAdditionalUserInfo(credential)?.isNewUser === true;
-      try {
-        if (ageRange) await this.saveAcceptance(credential.user, ageRange);
-        else if (isNew) throw new CloudError('not-registered');
-      } catch (error) {
-        // Google ya registró a quien entró: si no se completó el registro, eso no debe quedarse.
-        if (isNew) await deleteUser(credential.user);
-        else await signOut(this.auth);
-        throw error;
-      }
-      return toCloudUser(credential.user);
+  signIn(): Promise<CloudUser> {
+    return translateErrors(async () =>
+      toCloudUser((await signInWithPopup(this.auth, createGoogleProvider(), browserPopupRedirectResolver)).user));
+  }
+
+  isRegistered(): Promise<boolean> {
+    return translateErrors(async () => Boolean((await getDoc(this.consent(this.signedInUser().uid))).get('ageRange')));
+  }
+
+  acceptNotice(ageRange: AgeRange | null): Promise<void> {
+    return translateErrors(() => {
+      const consent = this.consent(this.signedInUser().uid);
+      const acceptance = { version: PRIVACY_NOTICE_VERSION, acceptedAt: serverTimestamp() };
+      return ageRange ? setDoc(consent, { ...acceptance, ageRange }) : updateDoc(consent, acceptance);
     });
   }
 
-  acceptNotice(ageRange: AgeRange): Promise<void> {
+  discardRegistration(): Promise<void> {
     return translateErrors(async () => {
-      const user = this.auth.currentUser;
-      if (!user) throw new CloudError('signed-out');
-      await this.saveAcceptance(user, ageRange);
+      const user = this.signedInUser();
+      const signedInAt = Date.parse(user.metadata.lastSignInTime ?? '');
+      if (!(Date.now() - signedInAt < RECENT_SIGN_IN_MS)) {
+        await reauthenticateWithPopup(user, createGoogleProvider(), browserPopupRedirectResolver);
+      }
+      await deleteUser(user);
     });
   }
 
@@ -86,8 +92,7 @@ class FirebaseCloud implements Cloud {
   saveName(name: string): Promise<void> {
     return translateErrors(async () => {
       await this.auth.authStateReady();
-      if (!this.auth.currentUser) throw new CloudError('signed-out');
-      await updateProfile(this.auth.currentUser, { displayName: name });
+      await updateProfile(this.signedInUser(), { displayName: name });
     });
   }
 
@@ -103,8 +108,9 @@ class FirebaseCloud implements Cloud {
       await runTransaction(this.db, async transaction => {
         const saved = (await Promise.all(shards.map(shard => transaction.get(shard))))
           .map(snapshot => snapshot.exists() ? String(snapshot.get('data')) : null);
-        const accepted = (await transaction.get(this.consent(userId))).get('version') ?? 0;
-        if (accepted < PRIVACY_NOTICE_VERSION) throw new CloudError('consent');
+        const consent = await transaction.get(this.consent(userId));
+        if (!consent.get('ageRange')) throw new CloudError('incomplete');
+        if (consent.get('version') < PRIVACY_NOTICE_VERSION) throw new CloudError('consent');
         const merged = merge(parseShards(saved.filter(text => text !== null)));
         if (!merged) return;
         serializeShards(merged).forEach((data, index) => {
@@ -116,8 +122,7 @@ class FirebaseCloud implements Cloud {
 
   deleteAccount(): Promise<void> {
     return translateErrors(async () => {
-      const user = this.auth.currentUser;
-      if (!user) throw new CloudError('signed-out');
+      const user = this.signedInUser();
       await reauthenticateWithPopup(user, createGoogleProvider(), browserPopupRedirectResolver);
       await runTransaction(this.db, async transaction => {
         for (const shard of this.shards(user.uid)) transaction.delete(shard);
@@ -129,8 +134,9 @@ class FirebaseCloud implements Cloud {
     });
   }
 
-  private saveAcceptance({ uid }: User, ageRange: AgeRange): Promise<void> {
-    return setDoc(this.consent(uid), { version: PRIVACY_NOTICE_VERSION, ageRange, acceptedAt: serverTimestamp() });
+  private signedInUser(): User {
+    if (!this.auth.currentUser) throw new CloudError('signed-out');
+    return this.auth.currentUser;
   }
 
   private consent(userId: string): DocumentReference {

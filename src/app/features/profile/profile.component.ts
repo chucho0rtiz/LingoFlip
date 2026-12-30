@@ -18,11 +18,13 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
   template: `
     <div class="flex flex-col w-full max-w-2xl mx-auto px-1 md:px-4 gap-5">
       <header class="pt-4">
-        <h1 class="text-3xl font-black text-blue-900 tracking-tight dark:text-blue-300">{{ title }}</h1>
+        <h1 class="text-3xl font-black text-blue-900 tracking-tight dark:text-blue-300">{{ title() }}</h1>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Tu cuenta y las opciones de este equipo.</p>
       </header>
 
-      <app-name-panel />
+      @if (!account.isIncomplete()) {
+        <app-name-panel />
+      }
       <app-account-panel />
       <app-install-panel class="[&:not(:has(*))]:hidden" />
 
@@ -48,7 +50,8 @@ import { OfflineStatusComponent } from '@app/shared/components/offline-status/of
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProfileComponent {
-  protected readonly title = inject(AccountService).profileLabel;
+  protected readonly account = inject(AccountService);
+  protected readonly title = this.account.profileLabel;
   protected readonly library = inject(AudioLibraryService);
   protected readonly includesSentences = signal(false);
   protected readonly audioTexts = computed(() =>

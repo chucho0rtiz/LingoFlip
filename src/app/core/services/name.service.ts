@@ -43,11 +43,17 @@ export class NameService {
     if (this.name() === name) this.save({ name, isPending: false });
   }
 
-  /** Lo pasa a otra persona del equipo, junto con su avance. */
+  /** Deja listo el de otra persona, antes de cambiar a ella. */
+  prepare(person: string, name: string, isPending: boolean): void {
+    write(person, { name: cleanName(name), isPending });
+  }
+
+  /** Lo pasa a otra persona del equipo, junto con su avance, si ella no tiene ya uno. */
   moveTo(person: string): void {
     const name = this.name();
     if (!name) return;
-    write(person, { name, isPending: person !== LOCAL_PERSON });
+    const theirs = read(person);
+    if (!theirs.name && !theirs.isPending) this.prepare(person, name, person !== LOCAL_PERSON);
     this.save(NO_NAME);
   }
 

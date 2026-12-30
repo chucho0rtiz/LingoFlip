@@ -49,8 +49,8 @@ describe('cuenta y sincronización', () => {
   });
 
   it('el menú dice «Iniciar sesión» hasta que se entra', async () => {
-    expect((await open(LOCAL_PERSON)).account.profileLabel).toBe('Iniciar sesión');
-    expect((await open('ana')).account.profileLabel).toBe('Mi perfil');
+    expect((await open(LOCAL_PERSON)).account.profileLabel()).toBe('Iniciar sesión');
+    expect((await open('ana')).account.profileLabel()).toBe('Mi perfil');
   });
 
   it('sin cuenta no se envía nada', async () => {
@@ -127,7 +127,7 @@ describe('cuenta y sincronización', () => {
   it('al entrar pregunta de quién es el avance del equipo, y lo lleva solo si se acepta', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
-    expect(await account.signIn('25-34')).toBeNull();
+    expect(await account.signIn()).toBeNull();
     expect(account.state().kind).toBe('found-progress');
     expect(switchTo).not.toHaveBeenCalled();
 
@@ -145,14 +145,73 @@ describe('cuenta y sincronización', () => {
     expect(sync.state()).toEqual({ kind: 'failed', reason: 'consent' });
     expect(sync.needsAttention()).toBe(true);
     expect(cloud.read().answers).toEqual([]);
-    expect(await account.acceptNotice('25-34')).toBeNull();
+    expect(await account.acceptNotice(null)).toBeNull();
     expect(cloudTotal()).toEqual({ correct: 1, incorrect: 0 });
   });
 
-  it.each([['18-24', true], [null, false]] as const)('al entrar con rango de edad %s se guarda la aceptación: %s', async (range, accepts) => {
-    cloud.hasAccepted = false;
-    await (await open(LOCAL_PERSON)).account.signIn(range);
-    expect(cloud.hasAccepted).toBe(accepts);
+  describe('registro nuevo', () => {
+    beforeEach(() => {
+      cloud.hasAge = false;
+      cloud.hasAccepted = false;
+    });
+
+    it('queda incompleto hasta decir la edad, también al volver a abrir', async () => {
+      const { account, sync } = await open(LOCAL_PERSON);
+      expect(await account.signIn()).toBeNull();
+      expect(account.state().kind).toBe('incomplete');
+      expect(switchTo).not.toHaveBeenCalled();
+      expect(cloud.exchanges).toBe(0);
+      expect(sync.hasAccount).toBe(false);
+
+      const again = (await open(LOCAL_PERSON)).account;
+      expect(again.isIncomplete()).toBe(true);
+      await again.load();
+      expect(again.state()).toMatchObject({ kind: 'incomplete', user: { name: 'Ana' } });
+
+      expect(await again.completeRegistration(cloud.user!, '25-34', 'Lola')).toBeNull();
+      expect(again.isIncomplete()).toBe(false);
+      expect(switchTo).toHaveBeenCalledWith('ana');
+      await (await open('ana')).account.load();
+      expect(cloud.user!.name).toBe('Lola');
+    });
+
+    it('después de completarlo pregunta por el avance del equipo', async () => {
+      const { storage, account } = await open(LOCAL_PERSON);
+      await storage.recordAnswer(go, true);
+      await account.signIn();
+      await account.completeRegistration(cloud.user!, '25-34', 'Ana');
+      expect(account.state().kind).toBe('found-progress');
+    });
+
+    it('un menor o quien cancela no deja nada en la nube, y su avance sigue', async () => {
+      const { storage, account } = await open(LOCAL_PERSON);
+      await storage.recordAnswer(go, true);
+      await account.signIn();
+      expect(await account.discardRegistration()).toBeNull();
+      expect(cloud.user).toBeNull();
+      expect(account.isIncomplete()).toBe(false);
+      expect(account.state().kind).toBe('signed-out');
+      expect(storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
+    });
+
+    it('con el registro cerrado tampoco queda nada', async () => {
+      const { account } = await open(LOCAL_PERSON);
+      await account.signIn();
+      cloud.failure = 'denied';
+      expect(await account.completeRegistration(cloud.user!, '25-34', 'Ana')).toBe('denied');
+      expect(cloud.user).toBeNull();
+      expect(switchTo).not.toHaveBeenCalled();
+    });
+
+    it('a una cuenta sin edad se le pide antes de enviar', async () => {
+      const { storage, sync, account } = await open('ana');
+      await storage.recordAnswer(go, true);
+      await sync.sync();
+      expect(sync.state()).toEqual({ kind: 'failed', reason: 'incomplete' });
+      expect(sync.needsAttention()).toBe(true);
+      await account.acceptNotice('25-34');
+      expect(cloudTotal()).toEqual({ correct: 1, incorrect: 0 });
+    });
   });
 
   it('cuenta a un menor una sola vez por equipo, y reintenta si falló', async () => {
@@ -167,11 +226,11 @@ describe('cuenta y sincronización', () => {
     expect(switchTo).not.toHaveBeenCalled();
   });
 
-  it('con el registro cerrado no cambia nada', async () => {
+  it('si no se puede entrar no cambia nada', async () => {
     const { storage, account } = await open(LOCAL_PERSON);
     await storage.recordAnswer(go, true);
     cloud.failure = 'denied';
-    expect(await account.signIn('25-34')).toBe('denied');
+    expect(await account.signIn()).toBe('denied');
     expect(switchTo).not.toHaveBeenCalled();
     expect(storage.wordStats()['go']).toEqual({ correct: 1, incorrect: 0 });
   });
@@ -246,13 +305,13 @@ describe('cuenta y sincronización', () => {
       expect(cloud.user.name).toBe('Lola');
     });
 
-    it('quien se registra lleva el que ya escribió, y quien ya tenía cuenta conserva el suyo', async () => {
-      const first = await account(LOCAL_PERSON);
-      await first.account.saveName('Lola');
-      await first.account.signIn(null);
-      expect((await account('ana')).names.name()).toBe('');
-      await (await account(LOCAL_PERSON)).account.signIn('25-34');
-      expect((await account('ana')).names.name()).toBe('Lola');
+    it('quien ya tenía cuenta conserva el suyo aunque en el equipo hubiera otro', async () => {
+      const local = await account(LOCAL_PERSON);
+      await local.storage.recordAnswer(go, true);
+      await local.account.saveName('Lola');
+      await local.account.signIn();
+      await local.account.bringProgress(cloud.user!);
+      expect((await account('ana')).names.name()).toBe('Ana');
       expect((await account(LOCAL_PERSON)).names.name()).toBe('');
     });
 

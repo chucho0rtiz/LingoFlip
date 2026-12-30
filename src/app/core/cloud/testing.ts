@@ -9,6 +9,7 @@ export class FakeCloud implements Cloud {
   failure: CloudFailure | null = null;
   exchanges = 0;
   hasAccepted = true;
+  hasAge = true;
   underage = 0;
   /** Se ejecuta entre la lectura y la escritura, como si otro equipo o pestaña actuara en medio. */
   meanwhile: () => Promise<void> = async () => undefined;
@@ -27,15 +28,24 @@ export class FakeCloud implements Cloud {
     return this.user;
   }
 
-  async signIn(ageRange: AgeRange | null): Promise<CloudUser> {
+  async signIn(): Promise<CloudUser> {
     this.failIfNeeded();
-    if (ageRange) this.hasAccepted = true;
     return this.user = { id: 'ana', email: 'ana@example.com', name: 'Ana' };
   }
 
-  async acceptNotice(): Promise<void> {
+  async isRegistered(): Promise<boolean> {
     this.failIfNeeded();
+    return this.hasAge;
+  }
+
+  async acceptNotice(ageRange: AgeRange | null): Promise<void> {
+    this.failIfNeeded();
+    if (ageRange) this.hasAge = true;
     this.hasAccepted = true;
+  }
+
+  async discardRegistration(): Promise<void> {
+    this.user = null;
   }
 
   async countUnderage(): Promise<void> {
@@ -56,6 +66,7 @@ export class FakeCloud implements Cloud {
   async exchange(userId: string, merge: (saved: Progress) => Progress | null): Promise<void> {
     this.exchanges++;
     this.failIfNeeded();
+    if (!this.hasAge) throw new CloudError('incomplete');
     if (!this.hasAccepted) throw new CloudError('consent');
     const merged = merge(this.read(userId));
     await this.meanwhile();

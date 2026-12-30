@@ -31,7 +31,7 @@ export class SyncService {
   /** La sincronización está parada hasta que la persona haga algo en su perfil. */
   readonly needsAttention = computed(() => {
     const state = this._state();
-    return state.kind === 'conflict' || (state.kind === 'failed' && ['signed-out', 'denied', 'consent'].includes(state.reason));
+    return state.kind === 'conflict' || (state.kind === 'failed' && ['signed-out', 'denied', 'consent', 'incomplete'].includes(state.reason));
   });
   readonly hasAccount = this.openCloud !== null && this.person !== LOCAL_PERSON;
 

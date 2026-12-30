@@ -39,8 +39,8 @@ const TOPIC_ROUTES = Object.fromEntries(STUDY_TOPICS.map(({ category, label }) =
         [isSidebarOpen]="isSidebarOpen()" 
         (toggleSidebar)="toggleSidebar()" 
         [currentView]="currentView()"
-        [needsAttention]="syncService.needsAttention()"
-        [profileLabel]="profileLabel"
+        [needsAttention]="needsAttention()"
+        [profileLabel]="profileLabel()"
         (openProfile)="onViewChange('profile')"
         [isDarkMode]="storageService.isDarkMode()"
         (toggleTheme)="storageService.toggleTheme()" />
@@ -52,8 +52,8 @@ const TOPIC_ROUTES = Object.fromEntries(STUDY_TOPICS.map(({ category, label }) =
           [mistakesList]="flashcardsService.mistakesList()" 
           [generalMistakes]="storageService.mistakes()" 
           [isOpen]="isSidebarOpen()" 
-          [profileLabel]="profileLabel"
-          [needsAttention]="syncService.needsAttention()"
+          [profileLabel]="profileLabel()"
+          [needsAttention]="needsAttention()"
           [currentView]="currentView()" 
           [practiceMode]="flashcardsService.practiceMode()" 
           (onViewChange)="onViewChange($event)" 
@@ -217,6 +217,7 @@ export class AppComponent {
   protected readonly syncService = inject(SyncService);
   private readonly account = inject(AccountService);
   protected readonly profileLabel = this.account.profileLabel;
+  protected readonly needsAttention = computed(() => this.syncService.needsAttention() || this.account.isIncomplete());
   router = inject(Router);
   X = X;
 
